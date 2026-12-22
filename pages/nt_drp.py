@@ -1,0 +1,65 @@
+import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
+def cdoc(x,y,s=1,hl=(),n=5):
+    # a document; lines in hl are changed (orange), the rest grey
+    o=f'<g filter="url(#sh)"><path d="M{x} {y} H{x+70*s:.0f} L{x+94*s:.0f} {y+24*s:.0f} V{y+130*s:.0f} H{x}Z" fill="#fff"/></g><path d="M{x+70*s:.0f} {y} V{y+24*s:.0f} H{x+94*s:.0f}" fill="#e3e9f0"/>'
+    for k in range(n):
+        c=R if k in hl else "#b8c3cf"
+        o+=f'<rect x="{x+12*s:.0f}" y="{y+(32+k*19)*s:.0f}" width="{[64,52,68,44,58][k%5]*s:.0f}" height="{9*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'
+    return o
+def cal(x,y,s=1,marks=(2,9)):
+    o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{120*s:.0f}" height="{110*s:.0f}" rx="{10*s:.0f}" fill="#fff"/></g><rect x="{x}" y="{y}" width="{120*s:.0f}" height="{26*s:.0f}" rx="{10*s:.0f}" fill="{B}"/><rect x="{x}" y="{y+14*s:.0f}" width="{120*s:.0f}" height="{12*s:.0f}" fill="{B}"/>'
+    for k in range(12):
+        cx,cy=x+(20+(k%4)*27)*s,y+(44+(k//4)*24)*s
+        o+=f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{(10 if k in marks else 5)*s:.0f}" fill="{R if k in marks else "#c7d3df"}"/>'
+    return o
+def bubble(x,y,s=1,c=Y): return f'<path d="M{x-30*s:.0f} {y-22*s:.0f} H{x+30*s:.0f} V{y+14*s:.0f} H{x-2*s:.0f} L{x-16*s:.0f} {y+28*s:.0f} V{y+14*s:.0f} H{x-30*s:.0f}Z" fill="{c}" stroke="{B}" stroke-width="{5*s:.1f}" stroke-linejoin="round"/>'
+
+# ---------- header: document under review, three reviewers, sign-off ----------
+o=cdoc(690,190,2.3,hl=(1,3))
+o+=mag(980,330,62,B)
+o+=seal(920,560,48)
+for x,c in ((520,SKIN[0]),(800,P),(1080,SKIN[2])): o+=person(x,660,1.3,c)
+o+=bubble(560,560,1.1,BL)+bubble(1120,560,1.1,LG)
+header('document-review-process-illustration',o)
+
+# ---------- swimlane panel ----------
+o=''
+LY=(150,370,590)            # lane centres: author, review manager, reviewers
+for k,y in enumerate(LY):
+    o+=f'<rect x="20" y="{y-100}" width="1160" height="200" rx="18" fill="{["#eef3f8","#fdf0e8","#f1f7ea"][k]}"/>'
+o+=person(90,LY[0]-30,1.05,SKIN[0])+person(90,LY[1]-30,1.05,P)
+o+=person(70,LY[2]-30,.85,SKIN[2])+person(115,LY[2]-20,.85,SKIN[1])
+COL=(250,450,650,850,1040)
+# 1 prepare
+o+=cdoc(210,LY[0]-65,.95)+cal(195,LY[1]-55,.95)
+# 2 first review: author presents, reviewers listen
+o+=screen(380,LY[0]-60,140,100)+cdoc(425,LY[0]-50,.55)
+o+=person(420,LY[2]-30,.75,SKIN[2])+person(480,LY[2]-30,.75,SKIN[1])
+# 3 parallel feedback
+for k,dx in enumerate((-70,0,70)): o+=cdoc(COL[2]+dx-28,LY[2]-55,.6)+bubble(COL[2]+dx+20,LY[2]-62,.55,[BL,LG,Y][k])
+o+=cdoc(COL[2]-45,LY[0]-65,.95,hl=(1,3))
+o+=arrow(COL[2],LY[2]-90,COL[2],LY[0]+80,"#9aa7b5",7)
+# 4 second review: only the changes
+o+=cdoc(COL[3]-45,LY[0]-65,.95,hl=(1,3))+mag(COL[3]+40,LY[0]+5,26,B)
+o+=plist(COL[3]-50,LY[1]-55,100,110)
+o+=ok(COL[3],LY[2],34)
+# 5 sign-off
+o+=diamond(COL[4]-50,LY[1],50)+arrow(COL[4]+4,LY[1],COL[4]+40,LY[1],G,7)+seal(COL[4]+86,LY[1],36)
+o+=f'<path d="M{COL[4]-50} {LY[1]-50} V{LY[0]}" {st(6,R)}/>'+arrow(COL[4]-50,LY[0],COL[4]+10,LY[0],R,6)+cdoc(COL[4]+25,LY[0]-60,.8,hl=(2,))
+# timeline: short, long, short
+for x1,x2,c in ((390,510,BL),(560,790,OR),(810,900,BL)):
+    o+=f'<rect x="{x1}" y="722" width="{x2-x1}" height="34" rx="17" fill="{c}"/>'
+o+=ptimer(450,739,24,.15,B)+ptimer(855,739,24,.4,B)+cal(650,700,.48,marks=(5,6,7))
+panel('document-review-process-lanes',o)
+
+# ---------- second-review panel ----------
+o=cdoc(380,90,4.6,hl=(1,3))
+o+=mag(840,320,90,B)+ok(880,620,50)
+panel('document-review-process-changes',o)
+
+# ---------- stages ----------
+stage('document-review-process-present', screen(150,55,170,120)+cdoc(212,68,.7)+person(90,110,1.0,SKIN[0]))
+stage('document-review-process-parallel', ''.join(cdoc(70+k*100,70,.75)+bubble(140+k*100,60,.55,[BL,LG,Y][k]) for k in range(3)))
+stage('document-review-process-second', cdoc(140,55,1.15,hl=(1,3))+mag(290,150,36,B))
+stage('document-review-process-signoff', plist(80,60,120,140)+arrow(220,130,260,130,G,7)+seal(310,130,44))
+print('ok')
