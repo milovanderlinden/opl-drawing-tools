@@ -16,6 +16,7 @@ The drawings follow a few rules:
 | `lib.py` | The drawing library: colours, shapes (people, notes, gears, charts, arrows …) and `header`, `panel` and `stage`, which render an image. |
 | `pages/` | One script per page, such as `nt_tnv.py` for Team Net Value, that draws all images of that page. |
 | `svg/` | The SVG source of every drawing, written by `lib.py` when an image is rendered. |
+| `render-svg.py` | Renders SVG files edited by hand to the website's images, without running the page scripts. |
 | `crops.py` | A contact sheet that shows how a header image is cropped on a practice page. |
 | `alt.py` | Sets the alt text of the images of a practice page. |
 | `pdfE.py` | Draws a printable canvas as a PDF. |
@@ -29,6 +30,17 @@ cd openpracticelibrary
 python3 ../opl-drawing-tools/pages/nt_tnv.py      # writes static/images/team-net-value-*.webp
 python3 ../opl-drawing-tools/crops.py check.png team-net-value-illustration
 ```
+
+### Editing a drawing by hand
+
+A page script writes its SVG files again from code, so running it overwrites changes made by hand. To change a drawing by hand, edit its file in `svg/` and render it with `render-svg.py`:
+
+```sh
+python3 ../opl-drawing-tools/render-svg.py --changed            # all SVG files changed since the last commit
+python3 ../opl-drawing-tools/render-svg.py hd_team-net-value-illustration
+```
+
+Then commit the SVG here and the image in the website. A drawing changed by hand no longer matches its page script, so don't run that script again, or make the same change in the script first.
 
 Contact sheets and other scratch output go to `opl-drawing` in the system's temp folder.
 
