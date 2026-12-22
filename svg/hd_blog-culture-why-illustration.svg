@@ -1,1 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#154273" flood-opacity=".2"/></filter><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#f5f7f9"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#bg)"/><g transform="translate(800 480) scale(1.25) translate(-800 -480)"><circle cx="800" cy="460" r="250" fill="#e3f1fb" stroke="#154273" stroke-width="6"/><circle cx="800" cy="460" r="170" fill="#dff0d0" stroke="#154273" stroke-width="6"/><circle cx="800" cy="460" r="90" fill="#ffd166" stroke="#154273" stroke-width="6"/><path d="M769 419 Q769 380 800 380 Q834 380 834 414 Q834 436 808 447 Q800 453 800 470" fill="none" stroke="#154273" stroke-width="15.399999999999999" stroke-linecap="round" stroke-linejoin="round"/><circle cx="800" cy="503" r="10" fill="#154273"/><circle cx="470" cy="620" r="20" fill="#5d7a99"/><path d="M438 692 Q438 647 470 647 Q502 647 502 692Z" fill="#5d7a99"/><circle cx="1130" cy="620" r="20" fill="#8aa2bb"/><path d="M1098 692 Q1098 647 1130 647 Q1162 647 1162 692Z" fill="#8aa2bb"/><circle cx="460" cy="330" r="20" fill="#3f5f80"/><path d="M428 402 Q428 357 460 357 Q492 357 492 402Z" fill="#3f5f80"/><circle cx="1140" cy="330" r="20" fill="#7d93ab"/><path d="M1108 402 Q1108 357 1140 357 Q1172 357 1172 402Z" fill="#7d93ab"/></g></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1600"
+   height="1000"
+   viewBox="0 0 1600 1000"
+   version="1.1"
+   id="svg9"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2">
+    <filter
+       id="sh"
+       x="-20%"
+       y="-20%"
+       width="140%"
+       height="150%">
+      <feDropShadow
+         dx="0"
+         dy="4"
+         stdDeviation="5"
+         flood-color="#154273"
+         flood-opacity=".2" />
+    </filter>
+    <linearGradient
+       id="bg"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1">
+      <stop
+         offset="0"
+         stop-color="#dfe8f1"
+         id="stop1" />
+      <stop
+         offset="1"
+         stop-color="#f5f7f9"
+         id="stop2" />
+    </linearGradient>
+  </defs>
+  <rect
+     width="1600"
+     height="1000"
+     fill="url(#bg)"
+     id="rect2" />
+  <g
+     transform="translate(800 480) scale(1.25) translate(-800 -480)"
+     id="g9">
+    <circle
+       cx="800"
+       cy="460"
+       r="250"
+       fill="#e3f1fb"
+       stroke="#154273"
+       stroke-width="6"
+       id="circle2" />
+    <circle
+       cx="800"
+       cy="460"
+       r="170"
+       fill="#dff0d0"
+       stroke="#154273"
+       stroke-width="6"
+       id="circle3" />
+    <circle
+       cx="800"
+       cy="460"
+       r="90"
+       fill="#ffd166"
+       stroke="#154273"
+       stroke-width="6"
+       id="circle4" />
+    <path
+       d="m 767.74755,436.53425 q 0,-39 31,-39 34,0 34,34 0,22 -26,33 -8,6 -8,23"
+       fill="none"
+       stroke="#154273"
+       stroke-width="15.4"
+       stroke-linecap="round"
+       stroke-linejoin="round"
+       id="path4" />
+    <circle
+       cx="798.74756"
+       cy="520.53424"
+       r="10"
+       fill="#154273"
+       id="circle5" />
+    <circle
+       cx="470"
+       cy="620"
+       r="20"
+       fill="#5d7a99"
+       id="circle6" />
+    <path
+       d="M438 692 Q438 647 470 647 Q502 647 502 692Z"
+       fill="#5d7a99"
+       id="path6" />
+    <circle
+       cx="1130"
+       cy="620"
+       r="20"
+       fill="#8aa2bb"
+       id="circle7" />
+    <path
+       d="M1098 692 Q1098 647 1130 647 Q1162 647 1162 692Z"
+       fill="#8aa2bb"
+       id="path7" />
+    <circle
+       cx="460"
+       cy="330"
+       r="20"
+       fill="#3f5f80"
+       id="circle8" />
+    <path
+       d="M428 402 Q428 357 460 357 Q492 357 492 402Z"
+       fill="#3f5f80"
+       id="path8" />
+    <circle
+       cx="1140"
+       cy="330"
+       r="20"
+       fill="#7d93ab"
+       id="circle9" />
+    <path
+       d="M1108 402 Q1108 357 1140 357 Q1172 357 1172 402Z"
+       fill="#7d93ab"
+       id="path9" />
+  </g>
+</svg>
