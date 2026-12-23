@@ -21,8 +21,8 @@ s2=note(70,60,70,56,OR,-3,2)+note(80,130,70,56,OR,4,2)+note(165,60,70,56,BL,3,2)
 s2+=''.join(f'<rect x="{x-10}" y="48" width="{94}" height="152" rx="14" fill="none" stroke="{B}" stroke-width="4" stroke-dasharray="10 8"/>' for x in (68,160,255))
 s3=f'<rect x="80" y="40" width="240" height="180" rx="10" fill="#fff" filter="url(#sh)"/>'+sig(110,120,2.2,B)+sig(110,180,1.6,R)+marker(270,190,1.0,35)
 s4=f'<rect x="40" y="200" width="320" height="16" fill="#c7d3df"/>'+poster(140,30,120,165,4,3)+person(70,140,.8,SKIN[0])+person(330,140,.8,SKIN[3])
-s5=poster(130,40,140,180,4,3)+f'<path d="M300 70 A70 70 0 1 1 290 210" {st(8,G)}/><path d="M276 196 L292 212 L272 228" {st(8,G)}/>'
-for n,b in (('write',s1),('group',s2),('sign',s3),('display',s4),('revisit',s5)): stage('social-contract-'+n,b)
+s5=poster(130,40,140,180,4,3)+carrow(335,130,58,-95,103,G,8)
+for n,b in (('write',s1),('group',s2),('sign',s3),('display',s4),('revisit',s5)): (fitstage if n=='revisit' else stage)('social-contract-'+n,b)
 # panel: remote session
 o=f'<rect x="120" y="110" width="960" height="560" rx="24" fill="{B}" filter="url(#sh)"/><rect x="144" y="134" width="912" height="512" rx="12" fill="#eef2f6"/>'
 o+=poster(420,160,360,460,6,5)

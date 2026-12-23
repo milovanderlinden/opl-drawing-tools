@@ -36,5 +36,5 @@ def col(x,y,n,fill):
     return s
 stage('limit-work-in-progress-set', group(120,150,B,.8)+col(280,130,3,1))
 stage('limit-work-in-progress-keep', col(200,140,3,3)+f'<path d="M140 40 H260" {st(8,D)}/>'+sn(320,40,PK,.8)+bad(320,100,20))
-stage('limit-work-in-progress-review', f'<path d="M150 70 A70 70 0 1 1 90 160" {st(10,B)}/><path d="M78 140 L90 172 L118 152" {st(10,B)}/>'+col(300,130,3,2))
+stage('limit-work-in-progress-review', carrow(160,138,70,-60,210,B)+col(300,130,3,2))
 print('ok')

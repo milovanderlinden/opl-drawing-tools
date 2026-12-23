@@ -21,7 +21,7 @@ for k,(c,mood) in enumerate(((MG,1),(MY,0),(MR,-1))):
 panel('mood-marbles-colours',o)
 # stages
 stage('mood-marbles-jar', jar(200,140,.6,M[:3]))
-stage('mood-marbles-colours-stage', ''.join(f'<rect x="{90+k*80}" y="90" width="60" height="60" rx="6" fill="{c}"/>' for k,c in enumerate((MG,MY,MR)))+person(330,200,.7,"#7c4dff"))
+fitstage('mood-marbles-colours-stage', ''.join(f'<rect x="{90+k*80}" y="90" width="60" height="60" rx="6" fill="{c}"/>' for k,c in enumerate((MG,MY,MR)))+person(330,200,.7,"#7c4dff"))
 stage('mood-marbles-anytime', jar(140,140,.55,M[:4])+f'<circle cx="290" cy="80" r="22" fill="{MY}"/>'+arrow(270,95,190,90,"#9aa7b5",5)+ptimer(320,180,30,.6,"#ec6624"))
 stage('mood-marbles-watch', jar(130,140,.55,M[:4]+[(0,0,MR)])+f'<path d="M240 130 Q290 90 340 130 Q290 170 240 130Z" fill="#fff" stroke="{B}" stroke-width="6"/><circle cx="290" cy="130" r="14" fill="{B}"/>')
 stage('mood-marbles-address', group(130,170,B,.9)+speech(270,90,.9,"#fff",B)+f'<circle cx="270" cy="86" r="14" fill="{MR}"/>')

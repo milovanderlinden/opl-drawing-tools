@@ -32,6 +32,6 @@ stg('brief',person(120,120,1.0,P)+speech(210,60,.9,"#fff",B)+screen_note(260,60,
 stg('sketch',ptimer(110,130,55,.25)+screen_note(200,40,70,.5,1,Y,-4)+screen_note(290,50,70,.5,2,Y,4))
 stg('playback',''.join(screen_note(60+k*70,40,56,.4,k,Y,(-3,2,-2)[k]) for k in range(3))+person(320,150,.9,SKIN[1]))
 stg('feedback',screen_note(80,40,80,.55,0,Y,-3)+note(200,60,70,60,LG,3,0)+note(280,130,70,60,PK,-3,0))
-stg('again',screen_note(90,40,70,.5,2,Y,-3)+screen_note(190,40,70,.5,0,Y,3)+f'<path d="M300 70 A40 40 0 1 1 290 160" {st(7,G)}/><path d="M276 150 L292 164 L276 178" {st(7,G)}/>')
+stg('again',screen_note(90,40,70,.5,2,Y,-3)+screen_note(190,40,70,.5,0,Y,3)+f''+carrow(303,116,46,-94,107,G,7)+f'')
 stg('vote',''.join(screen_note(60+k*100,40,70,.5,k,Y,(-3,2,-2)[k]) for k in range(3))+dot(95,215,11,R)+dot(195,215,11,R)+dot(220,215,11,R)+dot(245,215,11,R)+dot(305,215,11,R))
 print('ok')

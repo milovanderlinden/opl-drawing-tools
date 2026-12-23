@@ -22,5 +22,5 @@ stg('groups',''.join(f'<circle cx="{c[0]}" cy="{c[1]}" r="60" fill="{c[2]}" opac
 stg('define',card(60,40,280,180,.4,SKIN[1],R))
 stg('scenario',card(40,60,170,120,.25,SKIN[3],R,False)+arrow(220,120,250,120,G,6)+f'<rect x="260" y="70" width="100" height="100" rx="10" fill="{B}"/><rect x="270" y="80" width="80" height="80" fill="{BL}"/>')
 stg('share',card(130,50,160,110,.25,SKIN[2],R,False)+group(200,190,SKIN[1],.9))
-stg('update',f'<path d="M260 60 A80 80 0 1 1 140 60" {st(10,G)}/><path d="M246 36 L266 62 L236 72" {st(10,G)}/>'+card(150,100,100,70,.15,SKIN[1],R,False))
+stg('update',f''+carrow(200,113,80,-41,221,G,10)+f''+card(150,100,100,70,.15,SKIN[1],R,False))
 print('ok')

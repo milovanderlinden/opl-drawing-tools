@@ -50,5 +50,5 @@ stg('visible',f'<rect x="60" y="30" width="280" height="160" rx="10" fill="#fff"
 stg('prioritise',f'<path d="M200 30 V230 M70 130 H330" {st(6,B)}/>'+''.join(f'<circle cx="{x}" cy="{y}" r="14" fill="{P}"/>' for x,y in ((120,70),(250,90),(160,180),(290,200),(240,170)))+ok(290,200,22))
 stg('plan',''.join(f'<rect x="120" y="{40+j*40}" width="160" height="28" rx="6" fill="{[BL,P,BL,BL,P][j]}"/>' for j in range(5)))
 stg('paydown',blocks(150,220,5,1.1)+f'<path d="M280 70 V180" {st(8,G)}/><path d="M262 160 L280 182 L298 160" {st(8,G)}/>'+blocks(310,220,1,.9,P) if False else blocks(110,220,5,1.1)+f'<path d="M230 100 H280" {st(8,G)}/><path d="M264 84 L284 100 L264 116" {st(8,G)}/>'+blocks(300,220,2,1.1))
-stg('repeat',f'<path d="M260 60 A80 80 0 1 1 140 60" {st(10,G)}/><path d="M246 36 L266 62 L236 72" {st(10,G)}/>'+ball(200,140,40))
+stg('repeat',f''+carrow(200,113,80,-41,221,G,10)+f''+ball(200,140,40))
 print('ok')

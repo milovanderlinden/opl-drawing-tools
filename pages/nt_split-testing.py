@@ -23,7 +23,7 @@ s2=crowd(90,90,.8)+f'<path d="M150 130 Q200 130 220 80" {st(6,B)}/><path d="M150
 s3=page(50,60,110,140,CA,0)+ptimer(200,130,50,.4)+page(250,60,110,140,CB,1)
 s4=bars(130,200,70,140,1.1)
 s5=page(110,40,150,185,CB,1)+ok(280,60,30)+f'<g opacity=".35">'+page(40,90,90,110,CA,0)+'</g>'
-s6=rocket(160,130,1.0,G)+f'<path d="M260 70 A70 70 0 1 1 250 200" {st(8,B)}/><path d="M236 186 L252 202 L232 218" {st(8,B)}/>'
+s6=rocket(160,130,1.0,G)+f''+carrow(280,137,70,-107,116,B,8)+f''
 for n,b in (('variants',s1),('split',s2),('run',s3),('measure',s4),('choose',s5),('repeat',s6)): stage('split-testing-'+n,b)
 # panel: one change only
 o=page(130,140,380,440,CA,0)+page(690,140,380,440,CB,1)

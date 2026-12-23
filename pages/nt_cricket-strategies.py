@@ -20,5 +20,5 @@ o+=lap(1020,560,1.0)+f'<path d="M600 760 H1180" {st(6,"#c7e1a8")}/>'
 header('cricket-strategies-illustration',safe(o,.8,815,555))
 stage('cricket-strategies-team', group(200,100,SKIN[0],1.6)+speech(110,55,.6)+speech(295,50,.6,"#fff",G))
 stage('cricket-strategies-plan', flag(150,140,.9,R)+f'<path d="M180 200 C240 200 220 110 300 110" {st(5,"#9aa7b5")} stroke-dasharray="10 8"/>'+f'<circle cx="300" cy="110" r="26" fill="{G}"/>'+check(300,110,.9,"#fff",6))
-stage('cricket-strategies-improve', ''.join(f'<rect x="{90+j*50}" y="{200-h}" width="36" height="{h}" rx="5" fill="{B if j<4 else G}"/>' for j,h in enumerate((40,60,70,95,125)))+f'<path d="M80 205 H340" {st(4,D)}/>'+f'<path d="M120 70 A34 34 0 1 1 86 104" {st(6,OR)}/><path d="M76 90 L86 106 L102 96" {st(6,OR)}/>')
+stage('cricket-strategies-improve', ''.join(f'<rect x="{90+j*50}" y="{200-h}" width="36" height="{h}" rx="5" fill="{B if j<4 else G}"/>' for j,h in enumerate((40,60,70,95,125)))+f'<path d="M80 205 H340" {st(4,D)}/>'+f''+carrow(120,104,34,-90,180,OR,6)+f'')
 print('ok')

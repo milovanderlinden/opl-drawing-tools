@@ -37,6 +37,6 @@ ar=frame+''.join(f'<circle cx="{x}" cy="{y}" r="30" fill="none" stroke="{R}" str
 stage('virtual-office-areas-stage',ar)
 pl=frame+''.join(f'<circle cx="{x}" cy="{y}" r="30" fill="none" stroke="{R}" stroke-width="5" stroke-dasharray="12 8"/>' for x,y in ((160,95),(240,160)))+note(220,140,40,40,Y,-6,0)+note(140,75,40,40,PK,5,0)
 stage('virtual-office-place',pl)
-cyc=f'<path d="M200 60 A70 70 0 1 1 132 116" {st(12,B)}/><path d="M112 96 L132 122 L156 100" {st(12,B)}/>'+note(178,108,44,44,Y,-6,0)
+cyc=f''+carrow(201,130,70,-90,192,B,12)+f''+note(178,108,44,44,Y,-6,0)
 stage('virtual-office-return',cyc)
 print('ok')

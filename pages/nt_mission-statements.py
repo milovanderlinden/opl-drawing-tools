@@ -21,14 +21,14 @@ header('mission-statements-illustration',safe(o,1.05,800,480))
 o=''
 for k,(x,c) in enumerate(((210,B),(600,"#ec6624"),(990,HT))):
     o+=f'<g filter="url(#sh)"><rect x="{x-170}" y="140" width="340" height="520" rx="24" fill="#fff"/></g><rect x="{x-170}" y="140" width="340" height="24" rx="12" fill="{c}"/><circle cx="{x}" cy="250" r="44" fill="{c}"/>'
-    o+=qmark(x,252,.9,"#fff")
+    o+=qmark(x,253,.55,"#fff")
 o+=compass(210,470,110,30)+group(600,500,"#ec6624",2.0)+heart(990,470,2.4)
 panel('mission-statements-questions',o)
 # panel: the t-shirt test
 o=tshirt(420,430,2.6,B)+card(330,340,180,100,"#fff",3)+person(860,620,1.6,"#ec6624")+heart(860,330,1.1)
 panel('mission-statements-tshirt',o)
 # stages
-fitstage('mission-statements-interview', person(110,200,1.0,"#7c4dff")+speech(220,90,.9,"#fff",B)+qmark(220,86,.55,B)+person(320,200,1.0,"#2f9e44"))
+fitstage('mission-statements-interview', person(130,200,1.0,"#7c4dff")+speech(205,85,1.3,"#fff",B)+qmark(205,80,.4,B)+person(300,200,1.0,"#2f9e44"))
 stage('mission-statements-silent', ''.join(f'<rect x="{70+(k%4)*70}" y="{50+(k//4)*80}" width="56" height="56" rx="5" fill="{(Y,PK,LG,"#9ec5ff")[k%4]}"/>' for k in range(8))+ptimer(330,200,40,.25,"#ec6624"))
 fitstage('mission-statements-personal', ''.join(person(x,215,.8,c)+card(x-40,40,80,60,"#fff",2) for x,c in ((90,"#ec6624"),(200,"#7c4dff"),(310,"#2f9e44"))))
 fitstage('mission-statements-share', person(200,215,1.0,"#7c4dff")+speech(120,90,.7,"#fff",B)+speech(280,90,.7,"#fff",B)+heart(280,86,.4))

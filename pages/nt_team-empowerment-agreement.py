@@ -20,14 +20,15 @@ header('team-empowerment-agreement-illustration',safe(o,.95,800,480))
 stage('team-empowerment-agreement-context',person(120,120,1.1,P)+speech(210,60,.9,"#fff",B)+group(290,150,SKIN[2],1.0))
 fitstage('team-empowerment-agreement-cocreate',board(70,30,260,170,.5,False)+group(140,215,SKIN[1],.8)+group(270,215,SKIN[3],.8)+note(210,110,40,34,Y,-4,0))
 stage('team-empowerment-agreement-capture',board(70,40,260,180,.5))
-stage('team-empowerment-agreement-review',board(60,50,220,160,.45)+f'<path d="M310 60 A60 60 0 1 1 300 190" {st(7,G)}/><path d="M286 176 L302 192 L282 208" {st(7,G)}/>')
+fitstage('team-empowerment-agreement-review',board(60,50,220,160,.45)+carrow(340,130,56,-95,103,G,7))
 # panel: decision lanes - leader and team, three zones with arrows
 pz=''
 for i,(c,ic) in enumerate(((G,'ok'),(Y,'talk'),(BL,'chart'))):
     x=120+i*340
     pz+=f'<rect x="{x}" y="120" width="300" height="560" rx="20" fill="{c}" opacity=".3"/>'
-pz+=group(270,560,SKIN[1],1.6)+check(220,300,2.2,G,16)
-pz+=person(520,560,1.2,P)+group(700,570,SKIN[2],1.0)+speech(530,300,1.1,"#fff",B)+speech(700,360,1.0,"#fff",B)
-pz+=''.join(f'<rect x="{850+k*70}" y="{420-k*90}" width="50" height="{100+k*90}" rx="6" fill="{B}"/>' for k in range(3))+f'<path d="M850 340 L1000 210" {st(9,G)}/><path d="M960 205 L1004 206 L996 248" {st(9,G)}/>'
+# every column centred on its own middle (270, 610, 950); symbol on top, figures standing on y 625
+pz+=check(270,300,2.2,G,16)+group(270,520,SKIN[1],1.4)
+pz+=speech(578,330,1.0,"#fff",B)+person(552,540,1.1,P)+speech(700,390,.9,"#fff",B)+group(678,553,SKIN[2],1.0)
+pz+=''.join(f'<rect x="{855+k*70}" y="{490-k*90}" width="50" height="{130+k*90}" rx="6" fill="{B}"/>' for k in range(3))+arrow(845,440,1030,250,G,9)
 panel('team-empowerment-agreement-zones',pz)
 print('ok')

@@ -25,5 +25,5 @@ stage('moscow-method-requirements', ''.join(sn(90+(k%5)*55,90+(k//5)*60,.9,r=(-4
 stage('moscow-method-explain', quads(140,40,180,(0,0,0,0)))
 stage('moscow-method-sort', quads(170,40,180,(3,2,1,1),.55)+sn(80,90,.9,r=-6)+arrow(105,100,160,110,D,5))
 stage('moscow-method-validate', quads(100,40,180,(3,2,1,1),.55)+group(330,160,B,.7)+ok(320,70,24))
-stage('moscow-method-review', f'<path d="M150 70 A70 70 0 1 1 90 160" {st(10,B)}/><path d="M78 140 L90 172 L118 152" {st(10,B)}/>'+quads(220,70,120,(0,0,0,0)))
+fitstage('moscow-method-review', carrow(125,130,62,-60,210,B)+quads(220,70,120,(0,0,0,0)))
 print('ok')

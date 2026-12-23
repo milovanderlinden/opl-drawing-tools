@@ -23,7 +23,7 @@ def hand(x,y,lv,s,c):  # quick vote gesture 0,1,2
     return o
 stage('systemic-consensing-assess',hand(100,110,0,.9,SKIN[0])+hand(205,110,1,.9,SKIN[2])+hand(310,110,2,.9,SKIN[3]))
 stage('systemic-consensing-sum',rows(70,40,280,[8,5,2],60,.8))
-stage('systemic-consensing-iterate',rows(70,40,200,[6,4,2],60,.7,False)+f'<path d="M300 60 A70 70 0 1 1 290 200" {st(8,G)}/><path d="M276 186 L292 202 L272 218" {st(8,G)}/>')
+stage('systemic-consensing-iterate',rows(70,40,200,[6,4,2],60,.7,False)+f''+carrow(306,131,71,-95,103,G,8)+f'')
 # panel: quick vote gestures
 o=''
 for k,(lv,c) in enumerate(((0,G),(1,Y),(2,R))):

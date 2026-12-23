@@ -294,6 +294,16 @@ def tl(x,y,lines,*a,**k):
     if any(str(l).strip() for l in lines): raise ValueError(f"text in drawing: {lines!r}")
     return ''
 def stage(name,body): render('st_'+name,svg(400,260,body),f'static/images/{name}.webp')
+def carrow(cx,cy,r,a0,a1,c=B,w=10):
+    """A circular arrow, clockwise from angle a0 to a1 (degrees, 0 = right), with a filled head along the circle."""
+    p=lambda a:(cx+r*math.cos(math.radians(a)),cy+r*math.sin(math.radians(a)))
+    (x0,y0),(x1,y1)=p(a0),p(a1-8)
+    tx,ty=-math.sin(math.radians(a1)),math.cos(math.radians(a1))   # direction of travel at the end
+    nx,ny=math.cos(math.radians(a1)),math.sin(math.radians(a1))    # outward from the centre
+    ex,ey=p(a1)
+    head=f'<path d="M{ex+tx*16:.0f} {ey+ty*16:.0f} L{ex-tx*8+nx*16:.0f} {ey-ty*8+ny*16:.0f} L{ex-tx*8-nx*16:.0f} {ey-ty*8-ny*16:.0f}Z" fill="{c}" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
+    big=1 if (a1-a0)%360>180 else 0
+    return f'<path d="M{x0:.0f} {y0:.0f} A{r} {r} 0 {big} 1 {x1:.0f} {y1:.0f}" {st(w,c)}/>'+head
 def fitstage(name,body,margin=16):
     """A stage drawing whose content is measured, including anything outside the canvas, and then
     centred in the canvas with a margin: scaled down if it doesn't fit, never scaled up."""

@@ -25,8 +25,8 @@ s2=f'<path d="M60 130 H340" {st(8,B)}/><path d="M326 116 L344 130 L326 144" {st(
 s3=group(140,90,SKIN[1],1.4)+f'<path d="M230 40 V220" {st(0,B)}/>'+group(270,90,SKIN[3],1.4)+cross(205,70,1.0,R,6)
 s4=mini(130,230,200)+f'<circle cx="230" cy="130" r="14" fill="{R}" stroke="#fff" stroke-width="4"/>'
 s5=f'<rect x="196" y="60" width="10" height="170" fill="{B}"/><path d="M206 70 H300 L326 92 L300 114 H206Z" fill="{G}"/><path d="M196 124 H110 L84 146 L110 168 H196Z" fill="{OR}"/>'
-s6=mini(120,230,200)+f'<path d="M300 60 A60 60 0 1 1 290 190" {st(7,G)}/><path d="M276 176 L292 192 L272 208" {st(7,G)}/>'
-for n,b in (('define',s1),('certainty',s2),('agreement',s3),('plot',s4),('approach',s5),('monitor',s6)): stage('stacey-matrix-'+n,b)
+s6=mini(80,230,200)+carrow(345,130,56,-95,103,G,7)
+for n,b in (('define',s1),('certainty',s2),('agreement',s3),('plot',s4),('approach',s5),('monitor',s6)): (fitstage if n=='monitor' else stage)('stacey-matrix-'+n,b)
 # panel: several decisions plotted
 o=matrix(330,720,620,True,((.27,.3,R),(.32,.12,R),(.55,.5,R),(.25,.7,R),(.8,.3,R)))
 panel('stacey-matrix-plotted',o)

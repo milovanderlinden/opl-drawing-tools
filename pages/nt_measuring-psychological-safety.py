@@ -43,5 +43,5 @@ def form(x,y,s=1):
 stage('measuring-psychological-safety-ask', form(130,130)+group(290,150,B,.8))
 stage('measuring-psychological-safety-anonymous', form(130,130)+f'<circle cx="290" cy="110" r="44" fill="#c7d3df"/><path d="M220 210 Q290 140 360 210Z" fill="#c7d3df"/>'+qmark(290,112,.8,"#fff"))
 stage('measuring-psychological-safety-analyse', ''.join(f'<rect x="{70+i*50}" y="{200-h}" width="34" height="{h}" rx="4" fill="{"#ec6624" if h<70 else "#9ec5ff"}"/>' for i,h in enumerate((120,60,140,100,50)))+mag(310,110,40,B))
-stage('measuring-psychological-safety-repeat', f'<path d="M150 70 A70 70 0 1 1 90 160" {st(10,B)}/><path d="M78 140 L90 172 L118 152" {st(10,B)}/>'+gauge(300,170,70,.75))
+fitstage('measuring-psychological-safety-repeat', carrow(130,140,62,-60,210,B)+gauge(300,170,70,.75))
 print('ok')

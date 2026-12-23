@@ -34,5 +34,5 @@ def col(x,y,n,fill):
     return s
 stage('manage-flow-limit', col(200,140,3,2)+f'<path d="M130 40 H270" {st(8,D)}/>')
 stage('manage-flow-track', track(60,250,170)+sn(120,170,Y,1)+ptimer(300,110,56,.3,"#ec6624"))
-stage('manage-flow-improve', gear(160,130,62,B)+f'<path d="M260 80 A70 70 0 1 1 250 190" {st(10,G)}/><path d="M232 196 L252 192 L248 172" {st(10,G)}/>'+sn(300,130,PK,.8))
+stage('manage-flow-improve', gear(160,130,62,B)+f''+carrow(298,139,70,-123,133,G,10)+f''+sn(300,130,PK,.8))
 print('ok')
