@@ -25,7 +25,7 @@ for i,f in enumerate(cards):
 panel('mbos-examples',o)
 # stages
 stage('mbos-company', target(150,130,70)+speech(300,100,1.0,"#fff",B)+group(300,200,B,.6))
-stage('mbos-individual', person(150,190,1.2,"#1f6fd1")+target(260,110,50)+lock(330,170,.8,D))
-stage('mbos-autonomy', person(90,190,1.0,"#2f9e44")+f'<path d="M130 140 Q200 40 300 120 M130 160 Q220 230 300 140" fill="none" stroke="#c7d3df" stroke-width="8" stroke-dasharray="14 10"/>'+target(320,130,44))
+fitstage('mbos-individual', person(150,190,1.2,"#1f6fd1")+target(260,110,50)+lock(330,170,.8,D))
+fitstage('mbos-autonomy', person(90,190,1.0,"#2f9e44")+f'<path d="M130 140 Q200 40 300 120 M130 160 Q220 230 300 140" fill="none" stroke="#c7d3df" stroke-width="8" stroke-dasharray="14 10"/>'+target(320,130,44))
 stage('mbos-reward', target(150,130,66)+ok(200,80,22)+coin(290,120,40)+coin(320,170,34))
 print('ok')

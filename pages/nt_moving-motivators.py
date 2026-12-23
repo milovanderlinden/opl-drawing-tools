@@ -32,7 +32,7 @@ o+=''.join(f'<rect x="{1150-16}" y="{410-k*10}" width="0" height="0"/>' for k in
 panel('moving-motivators-board',o)
 # stages
 stage('moving-motivators-cards', ''.join(mcard(110+k*45,130+(k%2)*10,k,.9) for k in range(6)))
-stage('moving-motivators-alone', person(110,200,1.0,"#7c4dff")+mcard(230,120,0,.9)+mcard(290,120,3,.9))
+fitstage('moving-motivators-alone', person(110,200,1.0,"#7c4dff")+mcard(230,120,0,.9)+mcard(290,120,3,.9))
 stage('moving-motivators-sort', f'<path d="M50 130 H350" {st(4,"#c7d3df")}/>'+''.join(mcard(80+k*60,130,k,.75) for k in range(5))+arrow(300,210,80,210,D,5))
 stage('moving-motivators-change', f'<path d="M50 130 H350" {st(4,"#c7d3df")}/>'+mcard(110,70,1,.75)+mcard(200,130,2,.75)+mcard(290,190,3,.75)+arrow(110,150,110,120,G,5))
 stage('moving-motivators-share', group(130,170,B,.9)+speech(270,90,.9,"#fff",B)+mcard(270,86,4,.4))

@@ -42,7 +42,7 @@ for j in range(4):
     if j<2: o+=check(816,y,1.1,G,7)
 panel('mentorship-session',o)
 # stages for the three domains
-stage('mentorship-alignment', person(110,200,1.0,MP)+person(290,200,1.0,MG)+f'<rect x="165" y="60" width="70" height="90" rx="8" fill="{Y}"/><path d="M180 90 H220 M180 110 H220 M180 130 H210" {st(5,"#fff")}/>')
+fitstage('mentorship-alignment', person(110,200,1.0,MP)+person(290,200,1.0,MG)+f'<rect x="165" y="60" width="70" height="90" rx="8" fill="{Y}"/><path d="M180 90 H220 M180 110 H220 M180 130 H210" {st(5,"#fff")}/>')
 stage('mentorship-sessions', ''.join(f'<rect x="{70+i*95}" y="70" width="70" height="80" rx="10" fill="#fff" stroke="{B}" stroke-width="5"/><rect x="{70+i*95}" y="70" width="70" height="20" rx="8" fill="{B}"/>'+(check(105+i*95,125,.9,G,6) if i<2 else '') for i in range(3))+arrow(80,200,330,200,G,7))
 stage('mentorship-reflection', f'<path d="M150 70 A70 70 0 1 1 90 160" {st(10,B)}/><path d="M78 140 L90 172 L118 152" {st(10,B)}/>'+flag(300,135,.9,P)+heart(150,140,.6))
 print('ok')

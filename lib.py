@@ -294,6 +294,17 @@ def tl(x,y,lines,*a,**k):
     if any(str(l).strip() for l in lines): raise ValueError(f"text in drawing: {lines!r}")
     return ''
 def stage(name,body): render('st_'+name,svg(400,260,body),f'static/images/{name}.webp')
+def fitstage(name,body,margin=16):
+    """A stage drawing whose content is measured, including anything outside the canvas, and then
+    centred in the canvas with a margin: scaled down if it doesn't fit, never scaled up."""
+    big=svg(1200,1060,body,bg=False).replace('viewBox="0 0 1200 1060"','viewBox="-400 -400 1200 1060"')
+    tmp=S+'fit_'+name; open(tmp+'.svg','w').write(big)
+    subprocess.run(['rsvg-convert',tmp+'.svg','-o',tmp+'.png'],check=True)
+    x0,y0,x1,y1=Image.open(tmp+'.png').getchannel('A').point(lambda a:255 if a>8 else 0).getbbox()
+    x0-=400; x1-=400; y0-=400; y1-=400
+    sc=min(1,(400-2*margin)/(x1-x0),(260-2*margin)/(y1-y0))
+    cx,cy=(x0+x1)/2,(y0+y1)/2
+    stage(name,f'<g transform="translate(200 130) scale({sc:.3f}) translate({-cx:.1f} {-cy:.1f})">{body}</g>')
 def panel(name,body,w=1200,h=800,white=True): render('pn_'+name,svg(w,h,body,bg=not white,white=white),f'static/images/{name}.webp')
 def header(name,body): render('hd_'+name,svg(1600,1000,body),f'static/images/{name}.webp')
 def safe(body,s=1.0,cx=800,cy=500):

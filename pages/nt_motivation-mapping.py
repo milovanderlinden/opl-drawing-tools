@@ -23,7 +23,7 @@ def canvas(x,y,w,h,s=1,notes=True):
 o=canvas(470,290,660,430,1.0)
 header('motivation-mapping-illustration',safe(o,1.08,800,505))
 panel('motivation-mapping-canvas',canvas(160,90,880,620,1.0,notes=False))
-stage('motivation-mapping-persona', person(200,185,1.0,"#7c4dff"))
+stage('motivation-mapping-persona', person(200,92,1.3,"#7c4dff"))
 stage('motivation-mapping-context', globe(200,130,70))
 stage('motivation-mapping-outcomes', target(200,130,70))
 stage('motivation-mapping-motivations', heart(200,130,2.0))

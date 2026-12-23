@@ -26,8 +26,8 @@ for k,c in enumerate(CS):
     o+=f'<g filter="url(#sh)"><rect x="{x-75}" y="{y-75}" width="150" height="130" rx="14" fill="#eef2f6"/></g>'+person(x,y+40,.8,c)+f'<rect x="{x+40}" y="{y-65}" width="24" height="16" rx="4" fill="{G}"/>'
 panel('mob-programming-remote',o)
 # stages
-stage('mob-programming-screen', bigscreen(110,40,180,120)+''.join(person(x,240,.6,c) for x,c in zip((120,170,230,280),CS)))
-stage('mob-programming-driver', keyboard(200,140,1.3)+person(200,215,1.0,CS[0])+f'<rect x="140" y="40" width="120" height="70" rx="8" fill="{D}"/>')
-stage('mob-programming-navigators', person(110,210,.9,CS[1])+person(200,210,.9,CS[2])+person(290,210,.9,CS[3])+speech(110,70,.5,"#fff",B)+speech(290,70,.5,"#fff",B))
+fitstage('mob-programming-screen', bigscreen(110,40,180,120)+''.join(person(x,240,.6,c) for x,c in zip((120,170,230,280),CS)))
+fitstage('mob-programming-driver', keyboard(200,140,1.3)+person(200,215,1.0,CS[0])+f'<rect x="140" y="40" width="120" height="70" rx="8" fill="{D}"/>')
+fitstage('mob-programming-navigators', person(110,210,.9,CS[1])+person(200,210,.9,CS[2])+person(290,210,.9,CS[3])+speech(110,70,.5,"#fff",B)+speech(290,70,.5,"#fff",B))
 stage('mob-programming-rotate', f'<path d="M150 70 A70 70 0 1 1 90 160" {st(10,G)}/><path d="M78 140 L90 172 L118 152" {st(10,G)}/>'+keyboard(150,130,.6)+ptimer(300,130,50,.3,"#ec6624"))
 print('ok')

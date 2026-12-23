@@ -26,9 +26,9 @@ for x,c,extra in ((450,"#2f9e44",'heart'),(600,"#9aa7b5",''),(750,"#ec6624",'clo
 o+=sitter(600,760,1.0)
 panel('meditation-choose',o)
 # stages: self, friend, neutral, difficult, everyone
-stage('meditation-self', rings(200,140,(80,108))+person(200,195,1.0,"#7c4dff")+heart(200,62,.7))
-stage('meditation-friend', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#2f9e44")+heart(210,95,.8))
-stage('meditation-neutral', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#9aa7b5")+heart(210,95,.8))
-stage('meditation-difficult', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#ec6624")+cloud(300,85,.6)+heart(210,95,.8))
+fitstage('meditation-self', rings(200,140,(80,108))+person(200,195,1.0,"#7c4dff")+heart(200,62,.7))
+fitstage('meditation-friend', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#2f9e44")+heart(210,95,.8))
+fitstage('meditation-neutral', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#9aa7b5")+heart(210,95,.8))
+fitstage('meditation-difficult', person(150,200,1.0,"#7c4dff")+person(270,200,1.0,"#ec6624")+cloud(300,85,.6)+heart(210,95,.8))
 stage('meditation-everyone', rings(200,160,(84,114))+''.join(person(x,205,.7,c) for x,c in ((110,"#ec6624"),(160,"#2f9e44"),(210,"#7c4dff"),(260,"#9aa7b5"),(310,"#1f6fd1")))+heart(210,95,.8))
 print('ok')

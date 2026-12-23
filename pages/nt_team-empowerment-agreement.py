@@ -18,7 +18,7 @@ def leader(x,y,s): return person(x,y,s,P)
 o=board(500,220,600,380,1.1)+person(560,650,1.1,P)+group(800,665,SKIN[1],1.4)+group(1040,655,SKIN[3],1.2)
 header('team-empowerment-agreement-illustration',safe(o,.95,800,480))
 stage('team-empowerment-agreement-context',person(120,120,1.1,P)+speech(210,60,.9,"#fff",B)+group(290,150,SKIN[2],1.0))
-stage('team-empowerment-agreement-cocreate',board(70,30,260,170,.5,False)+group(140,215,SKIN[1],.8)+group(270,215,SKIN[3],.8)+note(210,110,40,34,Y,-4,0))
+fitstage('team-empowerment-agreement-cocreate',board(70,30,260,170,.5,False)+group(140,215,SKIN[1],.8)+group(270,215,SKIN[3],.8)+note(210,110,40,34,Y,-4,0))
 stage('team-empowerment-agreement-capture',board(70,40,260,180,.5))
 stage('team-empowerment-agreement-review',board(60,50,220,160,.45)+f'<path d="M310 60 A60 60 0 1 1 300 190" {st(7,G)}/><path d="M286 176 L302 192 L282 208" {st(7,G)}/>')
 # panel: decision lanes - leader and team, three zones with arrows

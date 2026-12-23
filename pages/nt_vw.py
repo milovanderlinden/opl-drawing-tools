@@ -31,7 +31,7 @@ H+=f'<path d="M590 640 L630 610" stroke="#9aa7b5" stroke-width="5" stroke-dashar
 header('visualisation-of-work-illustration',H)
 P_=wall(220,60,1.0)+person(380,640,1.4,SKIN[0])+person(820,650,1.3,SKIN[3])+speech(500,520,1.2)+speech(700,530,1.2,"#fff",B) if False else wall(220,60,1.0)+person(400,650,1.4,SKIN[0])+person(820,660,1.3,SKIN[3])+speech(560,560,1.1)
 panel('visualisation-of-work-walking-the-walls',P_)
-stage('visualisation-of-work-line-of-sight',person(120,170,1.2,SKIN[1])+f'<path d="M150 120 L250 90" stroke="#9aa7b5" stroke-width="6" stroke-dasharray="12 8"/>'+kanban(250,40,110,150,.5))
+fitstage('visualisation-of-work-line-of-sight',person(120,170,1.2,SKIN[1])+f'<path d="M150 120 L250 90" stroke="#9aa7b5" stroke-width="6" stroke-dasharray="12 8"/>'+kanban(250,40,110,150,.5))
 stage('visualisation-of-work-colour-code',''.join(note(90+k*80,70+(k%2)*20,64,64,c,[-5,3,-3,5][k],0) for k,c in enumerate((Y,Y,PK,PK)))+''.join(note(90+k*80,160+(k%2)*10,64,64,BL,[4,-3,5,-4][k],0) for k in range(4)) if False else ''.join(note(80+k*64,50+j*80,54,54,[Y,PK,BL][j],[-5,3,-3,5,2][k],0) for k in range(4) for j in range(2)))
 stage('visualisation-of-work-introduce',kanban(90,40,130,170,.55)+person(290,170,1.1,SKIN[2])+speech(300,60,.8))
 stage('visualisation-of-work-keep-current',f'<path d="M200 60 A70 70 0 1 1 132 116" {st(12,B)}/><path d="M112 96 L132 122 L156 100" {st(12,B)}/>'+burn(165,100,70,60,.4))
