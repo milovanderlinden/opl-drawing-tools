@@ -45,3 +45,7 @@ Then commit the SVG here and the image in the website. A drawing changed by hand
 Contact sheets and other scratch output go to `opl-drawing` in the system's temp folder.
 
 Rendering needs Python 3 with [Pillow](https://pypi.org/project/pillow/), and `rsvg-convert` (librsvg) to turn SVG into images.
+
+### Third-party artwork
+
+The Kanban Picture stage drawings (`pages/nt_kp.py`, `svg/st_kanban-picture-*.svg`) contain emoji images from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, licensed under the [Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE). The script fetches them at a fixed commit, and removes editor metadata so that they render with `rsvg-convert`; the artwork itself is unchanged. All other drawings are made in this repository.

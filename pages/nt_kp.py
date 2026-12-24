@@ -18,14 +18,41 @@ for i,cs in enumerate(cols):
 o+=ok(1096,720,26)
 o+=arrow(520,750,1050,750,"#ffffff",8)
 header('kanban-picture-illustration',safe(o,1.0,800,500))
-# stages
-st_=lambda n,b: stage('kanban-picture-'+n,b)
-st_('functional-item', postit(50,110,PK,30,22)+bad(65,190,20)+postit(150,85,Y,90,70)+ok(195,190,24)+postit(270,40,BL,100,140)+bad(320,215,20))
-st_('replenishment', f'<circle cx="150" cy="130" r="50" fill="none" stroke="#e3a21a" stroke-width="14"/><path d="M135 78 l15 -26 l15 26z" fill="{BL}"/>'+arrow(220,130,270,130,G,10)+postit(290,95,Y,70,60))
-st_('kanban-meeting', group(140,110,B,1.0)+postit(250,60,Y,60,45)+postit(250,120,PK,60,45)+postit(320,60,BL,60,45))
-st_('wip-limit', barrier(150,70,1.0)+postit(150,160,Y,46,36)+postit(205,160,PK,46,36))
-st_('one-way', arrow(70,130,330,130,G,18)+postit(170,60,Y,60,45))
-st_('retrospective', f'<path d="M260 130 A60 60 0 1 1 230 78" fill="none" stroke="{B}" stroke-width="16"/><path d="M215 50 L250 80 L205 100z" fill="{B}"/>'+group(200,120,B,.7))
+# stages: the emojis of the Kanban Picture, from Noto Emoji (Apache 2.0, github.com/googlefonts/noto-emoji),
+# fetched at a fixed commit into the scratch folder; arrows drawn here
+import re,urllib.request
+NOTO='https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/svg/emoji_u{}.svg'
+_n=[0]
+def emo(code,x,y,size):
+    f=S+'noto/emoji_u'+code+'.svg'; os.makedirs(S+'noto',exist_ok=True)
+    if not os.path.exists(f): urllib.request.urlretrieve(NOTO.format(code),f)
+    t=open(f).read(); t=re.sub(r'<\?xml.*?\?>|<!--.*?-->','',t,flags=re.S)
+    vb=re.search(r'viewBox="([^"]+)"',t).group(1)
+    body=t[t.index('>',t.index('<svg'))+1:t.rindex('</svg>')]
+    body=body.replace('xlink:href=','href=')   # SVG 2 href, so no xlink namespace is needed
+    body=re.sub(r'<(\w+):(\w+)\b[^>]*/>|<(\w+):(\w+)\b[^>]*>.*?</\3:\4>','',body,flags=re.S)   # drop editor elements such as i:pgf
+    body=re.sub(r'\s(?!xml:)[A-Za-z]+:[\w.-]+="[^"]*"','',body)   # drop editor attributes such as i:extraneous
+    _n[0]+=1; px=f'e{_n[0]}_'
+    body=re.sub(r'id="([^"]+)"',lambda m:f'id="{px}{m.group(1)}"',body)
+    body=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{px}{m.group(1)})',body)
+    body=re.sub(r'href="#([^"]+)"',lambda m:f'href="#{px}{m.group(1)}"',body)
+    return f'<svg x="{x-size/2:.0f}" y="{y-size/2:.0f}" width="{size}" height="{size}" viewBox="{vb}">{body}</svg>'
+def curve(x0,x1,y,h,c=D,w=9):   # an arched arrow from x0 to x1
+    a=f'<path d="M{x0} {y} Q{(x0+x1)/2} {y-h} {x1} {y}" {st(w,c)}/>'
+    return a+f'<path d="M{x1-22} {y-14} L{x1} {y} L{x1+6} {y-24}" {st(w,c)}/>'
+st_=lambda n,b: fitstage('kanban-picture-'+n,b)
+st_('functional-item', emo('1f400',140,80,110)+emo('1f415',260,80,110)+emo('1f418',140,190,110)+emo('1f42b',260,190,110))
+st_('replenishment', curve(110,290,180,170)+postit(80,190,Y,60,45)+postit(260,190,PK,60,45))
+st_('commitment', emo('1f470',140,130,150)+emo('1f48d',270,130,130))
+st_('class-of-service', emo('1f406',200,90,140)+emo('1f525',130,190,90)+emo('1f525',200,190,90)+emo('1f525',270,190,90))
+st_('kanban-meeting', emo('1f3a4',290,120,130)+arrow(220,130,80,130,D,10))
+st_('wip-limit', emo('1f6a7',200,120,150)+postit(130,200,Y,60,45)+postit(210,200,PK,60,45))
+st_('one-way', arrow(60,130,340,130,D,14))
+st_('lead-time', emo('23f0',80,130,110)+arrow(150,130,250,130,D,10)+emo('23f0',320,130,110))
+st_('throughput', emo('1f4e6',200,130,170))
+st_('demo', emo('1f4fa',200,130,170))
+st_('retrospective', emo('1f504',200,130,170))
+st_('explicit-policies', emo('1f4c4',200,130,170))
 # metrics panel: cumulative flow + lead time clock
 o=''
 base=640; X0=140; X1=760
