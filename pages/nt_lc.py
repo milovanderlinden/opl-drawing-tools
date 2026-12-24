@@ -14,18 +14,34 @@ def coins(x,y,s=1,c="#fff",up=True):
     o+=f'<path d="M{x+14*s:.0f} {ay-d*12*s:.0f} L{x+26*s:.0f} {ay:.0f} L{x+38*s:.0f} {ay-d*12*s:.0f}" {st(7*s,c)}/>'
     return o
 def shieldi(x,y,s=1,c="#fff"): return f'<path d="M{x} {y-34*s:.0f} L{x+30*s:.0f} {y-22*s:.0f} V{y+2*s:.0f} Q{x+30*s:.0f} {y+28*s:.0f} {x} {y+38*s:.0f} Q{x-30*s:.0f} {y+28*s:.0f} {x-30*s:.0f} {y+2*s:.0f} V{y-22*s:.0f}Z" fill="{c}"/>'
+# icons as in the original Lean Canvas image: lock, key, bar chart, gift, magic wand, four arrows, person, tag, dollar sign
+def lock(x,y,s=1,c="#fff"): return f'<path d="M{x-16*s:.0f} {y-2*s:.0f} V{y-16*s:.0f} A{16*s:.0f} {16*s:.0f} 0 0 1 {x+16*s:.0f} {y-16*s:.0f} V{y-2*s:.0f}" {st(7*s,c)}/><path fill-rule="evenodd" d="M{x-26*s:.0f} {y-4*s:.0f} H{x+26*s:.0f} V{y+34*s:.0f} H{x-26*s:.0f}Z M{x} {y+6*s:.0f} a{6*s:.0f} {6*s:.0f} 0 1 0 0.1 0Z M{x-3*s:.0f} {y+14*s:.0f} H{x+3*s:.0f} V{y+24*s:.0f} H{x-3*s:.0f}Z" fill="{c}"/>'
+def key(x,y,s=1,c="#fff"): return f'<circle cx="{x-14*s:.0f}" cy="{y-14*s:.0f}" r="{14*s:.0f}" fill="none" stroke="{c}" stroke-width="{7*s:.0f}"/><path d="M{x-4*s:.0f} {y-4*s:.0f} L{x+30*s:.0f} {y+30*s:.0f} M{x+14*s:.0f} {y+14*s:.0f} L{x+24*s:.0f} {y+4*s:.0f} M{x+24*s:.0f} {y+24*s:.0f} L{x+34*s:.0f} {y+14*s:.0f}" {st(7*s,c)}/>'
+def wand(x,y,s=1,c="#fff"):
+    o=f'<path d="M{x-28*s:.0f} {y+30*s:.0f} L{x+6*s:.0f} {y-4*s:.0f}" {st(9*s,c)}/>'
+    sx,sy=x+18*s,y-18*s
+    o+=f'<path d="M{sx:.0f} {sy-16*s:.0f} V{sy+16*s:.0f} M{sx-16*s:.0f} {sy:.0f} H{sx+16*s:.0f} M{sx-9*s:.0f} {sy-9*s:.0f} L{sx+9*s:.0f} {sy+9*s:.0f} M{sx+9*s:.0f} {sy-9*s:.0f} L{sx-9*s:.0f} {sy+9*s:.0f}" {st(4*s,c)}/>'
+    return o
+def arrows4(x,y,s=1,c="#fff"):
+    o=''
+    for dx,dy in ((-1,-1),(1,-1),(1,1),(-1,1)):
+        tx,ty=x+dx*32*s,y+dy*32*s
+        o+=f'<path d="M{x+dx*8*s:.0f} {y+dy*8*s:.0f} L{tx:.0f} {ty:.0f} M{tx:.0f} {ty-dy*16*s:.0f} L{tx:.0f} {ty:.0f} L{tx-dx*16*s:.0f} {ty:.0f}" {st(6*s,c)}/>'
+    return o
+def tag(x,y,s=1,c="#fff"): return f'<path fill-rule="evenodd" d="M{x+32*s:.0f} {y-32*s:.0f} V{y-2*s:.0f} L{x-2*s:.0f} {y+32*s:.0f} L{x-32*s:.0f} {y+2*s:.0f} L{x+2*s:.0f} {y-32*s:.0f}Z M{x+16*s:.0f} {y-22*s:.0f} a{6*s:.0f} {6*s:.0f} 0 1 0 0.1 0Z" fill="{c}" stroke="{c}" stroke-width="{3*s:.0f}" stroke-linejoin="round"/>'
+def dollar(x,y,s=1,c="#fff"): return f'<path d="M{x+18*s:.0f} {y-16*s:.0f} Q{x+16*s:.0f} {y-26*s:.0f} {x} {y-26*s:.0f} Q{x-19*s:.0f} {y-26*s:.0f} {x-19*s:.0f} {y-12*s:.0f} Q{x-19*s:.0f} {y} {x} {y} Q{x+19*s:.0f} {y} {x+19*s:.0f} {y+13*s:.0f} Q{x+19*s:.0f} {y+26*s:.0f} {x} {y+26*s:.0f} Q{x-17*s:.0f} {y+26*s:.0f} {x-19*s:.0f} {y+16*s:.0f} M{x} {y-38*s:.0f} V{y+38*s:.0f}" {st(7*s,c)}/>'
 def canvas(x0,y0,W,H,s=1,gap=10):
     cw=(W-4*gap)/5; th=H*.72; bh=H-th-gap; hh=(th-gap)/2
     o=''
     def box(x,y,w,h,c,icon):
         return f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="{10*s:.0f}" fill="{c}"/>'+icon(x+w/2,y+min(h,hh)/2,s)
-    o+=box(x0,y0,cw,th,CP,warn)
-    o+=box(x0+cw+gap,y0,cw,hh,CS,bulb)+box(x0+cw+gap,y0+hh+gap,cw,hh,CK,bars)
+    o+=box(x0,y0,cw,th,CP,lock)
+    o+=box(x0+cw+gap,y0,cw,hh,CS,key)+box(x0+cw+gap,y0+hh+gap,cw,hh,CK,bars)
     o+=box(x0+2*(cw+gap),y0,cw,th,CU,gift)
-    o+=box(x0+3*(cw+gap),y0,cw,hh,CA,shieldi)+box(x0+3*(cw+gap),y0+hh+gap,cw,hh,CCH,mega)
+    o+=box(x0+3*(cw+gap),y0,cw,hh,CA,wand)+box(x0+3*(cw+gap),y0+hh+gap,cw,hh,CCH,arrows4)
     o+=box(x0+4*(cw+gap),y0,cw,th,CC,ppl)
     hw=(W-gap)/2
-    o+=box(x0,y0+th+gap,hw,bh,CCO,lambda x,y,s: coins(x,y,s,up=False))+box(x0+hw+gap,y0+th+gap,hw,bh,CR,coins)
+    o+=box(x0,y0+th+gap,hw,bh,CCO,tag)+box(x0+hw+gap,y0+th+gap,hw,bh,CR,dollar)
     return o
 # header: canvas on a page with a pencil
 o=f'<g filter="url(#sh)"><rect x="450" y="200" width="700" height="600" rx="18" fill="#fff"/></g>'
