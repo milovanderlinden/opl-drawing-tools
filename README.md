@@ -48,4 +48,4 @@ Rendering needs Python 3 with [Pillow](https://pypi.org/project/pillow/), and `r
 
 ### Third-party artwork
 
-The Kanban Picture stage drawings (`pages/nt_kp.py`, `svg/st_kanban-picture-*.svg`) contain emoji images from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, licensed under the [Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE). The script fetches them at a fixed commit, and removes editor metadata so that they render with `rsvg-convert`; the artwork itself is unchanged. All other drawings are made in this repository.
+The Kanban Picture stage drawings (`pages/nt_kp.py`, `svg/st_kanban-picture-*.svg`) contain emoji images from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, licensed under the [Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE). The script fetches them at a fixed commit, and removes editor metadata so that they render with `rsvg-convert`. Some emojis are mirrored so they face the same way as in the Kanban Picture; the artwork is otherwise unchanged. All other drawings are made in this repository.

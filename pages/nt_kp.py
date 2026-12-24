@@ -23,7 +23,7 @@ header('kanban-picture-illustration',safe(o,1.0,800,500))
 import re,urllib.request
 NOTO='https://raw.githubusercontent.com/googlefonts/noto-emoji/3f09871afd5de7289104b2feb6192f5c196af32a/2D/svg/emoji_u{}.svg'
 _n=[0]
-def emo(code,x,y,size):
+def emo(code,x,y,size,flip=False):   # flip mirrors it, so it faces the other way as in the Kanban Picture
     f=S+'noto/emoji_u'+code+'.svg'; os.makedirs(S+'noto',exist_ok=True)
     if not os.path.exists(f): urllib.request.urlretrieve(NOTO.format(code),f)
     t=open(f).read(); t=re.sub(r'<\?xml.*?\?>|<!--.*?-->','',t,flags=re.S)
@@ -36,15 +36,16 @@ def emo(code,x,y,size):
     body=re.sub(r'id="([^"]+)"',lambda m:f'id="{px}{m.group(1)}"',body)
     body=re.sub(r'url\(#([^)]+)\)',lambda m:f'url(#{px}{m.group(1)})',body)
     body=re.sub(r'href="#([^"]+)"',lambda m:f'href="#{px}{m.group(1)}"',body)
-    return f'<svg x="{x-size/2:.0f}" y="{y-size/2:.0f}" width="{size}" height="{size}" viewBox="{vb}">{body}</svg>'
+    o=f'<svg x="{x-size/2:.0f}" y="{y-size/2:.0f}" width="{size}" height="{size}" viewBox="{vb}">{body}</svg>'
+    return f'<g transform="translate({2*x} 0) scale(-1 1)">{o}</g>' if flip else o
 def curve(x0,x1,y,h,c=D,w=9):   # an arched arrow from x0 to x1
     a=f'<path d="M{x0} {y} Q{(x0+x1)/2} {y-h} {x1} {y}" {st(w,c)}/>'
     return a+f'<path d="M{x1-22} {y-14} L{x1} {y} L{x1+6} {y-24}" {st(w,c)}/>'
 st_=lambda n,b: fitstage('kanban-picture-'+n,b)
-st_('functional-item', emo('1f400',140,80,110)+emo('1f415',260,80,110)+emo('1f418',140,190,110)+emo('1f42b',260,190,110))
+st_('functional-item', emo('1f400',140,80,110,True)+emo('1f415',260,80,110,True)+emo('1f418',140,190,110,True)+emo('1f42b',260,190,110,True))
 st_('replenishment', curve(110,290,180,170)+postit(80,190,Y,60,45)+postit(260,190,PK,60,45))
 st_('commitment', emo('1f470',140,130,150)+emo('1f48d',270,130,130))
-st_('class-of-service', emo('1f406',200,90,140)+emo('1f525',130,190,90)+emo('1f525',200,190,90)+emo('1f525',270,190,90))
+st_('class-of-service', emo('1f406',200,90,140,True)+emo('1f525',130,190,90)+emo('1f525',200,190,90)+emo('1f525',270,190,90))
 st_('kanban-meeting', emo('1f3a4',290,120,130)+arrow(220,130,80,130,D,10))
 st_('wip-limit', emo('1f6a7',200,120,150)+postit(130,200,Y,60,45)+postit(210,200,PK,60,45))
 st_('one-way', arrow(60,130,340,130,D,14))
