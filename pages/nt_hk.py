@@ -1,14 +1,13 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 import math
 D="#2b3a4a"; GR="#c7d3df"
-def pin(x,y,s,c): return f'<g filter="url(#sh)"><path d="M{x} {y+80*s:.0f} L{x-44*s:.0f} {y+20*s:.0f} A{60*s:.0f} {60*s:.0f} 0 1 1 {x+44*s:.0f} {y+20*s:.0f}Z" fill="{c}"/></g><circle cx="{x}" cy="{y-14*s:.0f}" r="{30*s:.0f}" fill="#fff"/>'
-def bulb(x,y,s=1): return f'<circle cx="{x}" cy="{y}" r="{36*s:.0f}" fill="{Y}" stroke="#d9a400" stroke-width="{5*s:.1f}"/><rect x="{x-16*s:.0f}" y="{y+34*s:.0f}" width="{32*s:.0f}" height="{24*s:.0f}" rx="{5*s:.0f}" fill="#9aa7b5"/><path d="M{x-10*s:.0f} {y+8*s:.0f} L{x} {y-10*s:.0f} L{x+10*s:.0f} {y+8*s:.0f}" {st(4*s,"#d9a400")}/>'
+pin=map_marker; bulb=lightbulb
 # header journey
 xs=[500,700,900,1100]; cols=[BL,G,Y,P]
 o=f'<path d="M500 560 H1100" {st(12,R)} stroke-dasharray="26 18"/>'
 for x,c in zip(xs,cols): o+=pin(x,560,1.25,c)
-o+=qmark(500,360,1.5,B)
-o+=gear(680,370,40,R)+gear(735,330,30,G)+gear(728,400,24,B)
+o+=question_circle(500,360,58,B)
+o+=cogs(700,365)
 o+=bulb(900,350,1.3)
 o+=excl(1100,360,58,P)
 header('hackathon-illustration',o)

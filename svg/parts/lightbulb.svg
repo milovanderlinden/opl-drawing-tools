@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="77" height="97" viewBox="-38.5 -38.5 77 96.5">
+  <!-- A lightbulb, with the centre of the glass at 0 0 and a glass radius of 36.
+       Its colours are part of the drawing (yellow glass, grey base): color on the <use> doesn't change them. -->
+  <symbol id="lightbulb" viewBox="-38.5 -38.5 77 96.5" overflow="visible">
+    <circle cx="0" cy="0" r="36" fill="#ffd166" stroke="#d9a400" stroke-width="5"/>
+    <rect x="-16" y="34" width="32" height="24" rx="5" fill="#9aa7b5"/>
+    <path d="M-10 8 L0 -10 L10 8" fill="none" stroke="#d9a400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <use href="#lightbulb" x="-38.5" y="-38.5" width="77" height="96.5"/>
+</svg>

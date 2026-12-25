@@ -1,5 +1,9 @@
 import subprocess, math
 import os, tempfile
+import os,sys
+OUTS=['static/downloads/aeiou-empathy-map.pdf', 'static/images/aeiou-empathy-map-printable.webp']
+for _p in OUTS:                                  # never overwrite: delete the files first to draw them again
+    if os.path.exists(_p): print(f'kept {_p} (exists; delete it to draw it again)'); sys.exit(0)
 S=os.path.join(tempfile.gettempdir(),'opl-drawing')+os.sep; os.makedirs(S,exist_ok=True)
 W,H=842,595; K="#000"; F='font-family="DejaVu Sans"'
 o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 {W} {H}"><rect width="{W}" height="{H}" fill="#fff"/>']

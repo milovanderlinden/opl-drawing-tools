@@ -1,7 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 RED="#d9483b"
 CA,CB=SKIN[2],R
-def fail(x,y,r=22): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{RED}"/>'+cross(x,y,r/24,"#fff",max(3,r/4))
+def fail(x,y,r=22): return bad(x,y,r,RED)
 def scr(x,y,w=150,h=100): return card(x-w//2,y-h//2,w,h)+''.join(f'<rect x="{x-w//2+16}" y="{y-h//2+16+k*20}" width="{[70,100,54,84][k]}" height="8" rx="4" fill="#c7d3df"/>' for k in range(4))
 def ball(x,y,r=14): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{R}" stroke-width="4"/>'
 def bounce(x1,x2,y,h,c=R): return f'<path d="M{x1} {y} Q{(x1+x2)/2} {y-h} {x2} {y}" {st(5,c)} stroke-dasharray="12 9"/>'

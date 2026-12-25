@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="57" height="101" viewBox="-27.5 -55.5 57 100.5">
+  <!-- A question mark without a circle, with 0 0 on its stem: the curve's top is at y -50, the dot's centre at 0 38.
+       Colour: color="…" for the mark. -->
+  <symbol id="question-mark" viewBox="-27.5 -55.5 57 100.5" overflow="visible">
+    <path d="M-22 -22 Q-22 -50 0 -50 Q24 -50 24 -26 Q24 -10 6 -2 Q0 2 0 14" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="38" r="7" fill="currentColor"/>
+  </symbol>
+  <use href="#question-mark" x="-27.5" y="-55.5" width="57" height="100.5" color="#8c8c8c"/>
+</svg>

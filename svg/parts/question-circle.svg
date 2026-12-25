@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
+  <!-- A circle with a question mark, with the centre at 0 0 and a radius of 100.
+       Colour: color="…" for the circle. The question mark is white. -->
+  <symbol id="question-circle" viewBox="-100 -100 200 200" overflow="visible">
+    <circle cx="0" cy="0" r="100" fill="currentColor"/>
+    <path d="M-30 -30 Q-30 -67.5 0 -67.5 Q32.5 -67.5 32.5 -35 Q32.5 -15 10 -5 Q0 2.5 0 25" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="57.5" r="13.75" fill="#fff"/>
+  </symbol>
+  <use href="#question-circle" x="-100" y="-100" width="200" height="200" color="#8c8c8c"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
+  <!-- A circle with a check mark, with the centre at 0 0 and a radius of 100.
+       Colour: color="…" for the circle. The check mark is white. -->
+  <symbol id="check-circle" viewBox="-100 -100 200 200" overflow="visible">
+    <circle cx="0" cy="0" r="100" fill="currentColor"/>
+    <path d="M-50 0 L-14.29 35.71 L57.14 -42.86" fill="none" stroke="#fff" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <use href="#check-circle" x="-100" y="-100" width="200" height="200" color="#8c8c8c"/>
+</svg>

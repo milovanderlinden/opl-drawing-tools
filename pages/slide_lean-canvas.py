@@ -2,6 +2,10 @@
 # with the words of the original. Optional argument: a logo image (PNG/SVG/WebP), e.g. the footer logo for the bottom-right corner.
 import subprocess,sys,os
 from PIL import Image
+import os,sys
+OUTS=['static/images/lean-canvas-slide.webp']
+for _p in OUTS:                                  # never overwrite: delete the files first to draw them again
+    if os.path.exists(_p): print(f'kept {_p} (exists; delete it to draw it again)'); sys.exit(0)
 W,H=1600,900; BG="#257ec0"; RD="#e00"; INK="#111"
 X0,Y0,X1,Y1=40,150,1560,820; BOT=610           # table edges; top of the bottom row
 cols=[X0+(X1-X0)*k/5 for k in range(6)]; MID=(Y0+BOT)/2

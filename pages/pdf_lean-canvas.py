@@ -1,6 +1,10 @@
 # Printable Lean Canvas: static/downloads/lean-canvas.pdf (A4 landscape, black and white, also fits A3)
 # and a preview static/images/lean-canvas-printable.webp. Icons as in nt_lc.py. Run from the website root.
 import os,subprocess,tempfile
+import os,sys
+OUTS=['static/downloads/lean-canvas.pdf', 'static/images/lean-canvas-printable.webp']
+for _p in OUTS:                                  # never overwrite: delete the files first to draw them again
+    if os.path.exists(_p): print(f'kept {_p} (exists; delete it to draw it again)'); sys.exit(0)
 __lc=os.path.join(os.path.dirname(os.path.abspath(__file__)),'nt_lc.py')
 exec(compile(open(__lc).read().split('# header:')[0],__lc,'exec'))   # icon shapes only
 S=os.path.join(tempfile.gettempdir(),'opl-drawing')+os.sep; os.makedirs(S,exist_ok=True)

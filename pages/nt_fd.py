@@ -1,8 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 import math
 D="#2b3a4a"; GR="#c7d3df"
-def flame(x,y,s=1):
-    return f'<path d="M{x} {y-70*s:.0f} C{x+30*s:.0f} {y-30*s:.0f} {x+50*s:.0f} {y-20*s:.0f} {x+45*s:.0f} {y+15*s:.0f} C{x+40*s:.0f} {y+45*s:.0f} {x-40*s:.0f} {y+45*s:.0f} {x-45*s:.0f} {y+15*s:.0f} C{x-48*s:.0f} {y-10*s:.0f} {x-25*s:.0f} {y-20*s:.0f} {x-20*s:.0f} {y-40*s:.0f} C{x-8*s:.0f} {y-25*s:.0f} {x-5*s:.0f} {y-50*s:.0f} {x} {y-70*s:.0f}Z" fill="{R}"/><path d="M{x} {y-20*s:.0f} C{x+18*s:.0f} {y} {x+22*s:.0f} {y+10*s:.0f} {x+18*s:.0f} {y+25*s:.0f} C{x+12*s:.0f} {y+38*s:.0f} {x-14*s:.0f} {y+38*s:.0f} {x-18*s:.0f} {y+25*s:.0f} C{x-20*s:.0f} {y+8*s:.0f} {x-6*s:.0f} {y} {x} {y-20*s:.0f}Z" fill="{Y}"/>'
+flame=fire
 def rack(x,y,s=1,c=B,n=3):
     o=f'<g filter="url(#sh)"><rect x="{x-60*s:.0f}" y="{y-n*24*s:.0f}" width="{120*s:.0f}" height="{n*48*s:.0f}" rx="{8*s:.0f}" fill="{c}"/></g>'
     for k in range(n):

@@ -15,7 +15,7 @@ The drawings follow a few rules:
 |---|---|
 | `lib.py` | The drawing library: colours, shapes (people, notes, gears, charts, arrows …) and `header`, `panel` and `stage`, which render an image. |
 | `pages/` | One script per page, such as `nt_tnv.py` for Team Net Value, that draws all images of that page. |
-| `svg/` | The SVG source of every drawing, written by `lib.py` when an image is rendered. |
+| `svg/` | The SVG source of every drawing, written by `lib.py` the first time an image is rendered, and never overwritten by it. |
 | `render-svg.py` | Renders SVG files edited by hand to the website's images, without running the page scripts. |
 | `crops.py` | A contact sheet that shows how a header image is cropped on a practice page. |
 | `alt.py` | Sets the alt text of the images of a practice page. |
@@ -33,14 +33,35 @@ python3 ../opl-drawing-tools/crops.py check.png team-net-value-illustration
 
 ### Editing a drawing by hand
 
-A page script writes its SVG files again from code, so running it overwrites changes made by hand. To change a drawing by hand, edit its file in `svg/` and render it with `render-svg.py`:
+A page script never overwrites a drawing. If a drawing's SVG file already exists in `svg/`, the script keeps it, leaves its image alone and prints `kept svg/<name>.svg`. The printable scripts (`pdfE.py`, `pages/pdf_lean-canvas.py` and `pages/slide_lean-canvas.py`) do the same with their PDFs and images. So changes made by hand are safe, and running a page script only adds drawings that don't exist yet. To draw one again from code, delete its SVG file (or, for the printables, its PDF and image) first.
+
+To change a drawing by hand, edit its file in `svg/` and render it with `render-svg.py`:
 
 ```sh
 python3 ../opl-drawing-tools/render-svg.py --changed            # all SVG files changed since the last commit
 python3 ../opl-drawing-tools/render-svg.py hd_team-net-value-illustration
 ```
 
+To see a drawing as you edit it, with its parts, let `render-svg.py` watch it. It renders the drawing each time you save it, or a part it uses, and writes a PNG to `opl-drawing/preview/` in the system's temp folder. Keep that PNG open next to the SVG: your editor shows it again after each save.
+
+```sh
+python3 ../opl-drawing-tools/render-svg.py --watch hd_team-net-value-illustration
+```
+
 Then commit the SVG here and the image in the website. A drawing changed by hand no longer matches its page script, so don't run that script again, or make the same change in the script first.
+
+### Shared parts
+
+Shapes that many drawings use live once in `svg/parts/`, as a `<symbol>` in a file of their own, such as `person.svg`, `magnifier.svg`, `check-circle.svg` and `rocket.svg`. A drawing links to a part instead of holding its own copy, and sets the part's colour and size on the link:
+
+```xml
+<use href="parts/person.svg#person" x="64" y="78" width="72" height="102" color="#ec6624"/>
+<use href="parts/magnifier.svg#magnifier" x="156" y="156" width="110" height="110" color="#154273"/>
+```
+
+`color` is the part's main colour; `fill` can set a second colour for a part that has one. Some parts, such as `rocket.svg`, `fire.svg`, `cogs.svg` and `lightbulb.svg`, keep their own colours, and `color` doesn't change them. Each part file says how it is coloured. The functions in `lib.py`, such as `person`, `mag`, `ok` and `rocket_part`, write these links. When you change a part, `render-svg.py --changed`, or `render-svg.py --part person`, renders every drawing that uses it again.
+
+`rsvg-convert` follows a link only to a file in the drawing's own folder or below, so a drawing rendered elsewhere needs `lib.embed_parts`, which copies the symbols into the drawing.
 
 Contact sheets and other scratch output go to `opl-drawing` in the system's temp folder.
 

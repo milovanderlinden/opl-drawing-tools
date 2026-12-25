@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="115" viewBox="-50 -70 100 115">
+  <!-- A flame, with its centre point at 0 0: the tip is at 0 -70.
+       Its colours are part of the drawing (orange with a yellow core): color on the <use> doesn't change them. -->
+  <symbol id="fire" viewBox="-50 -70 100 115" overflow="visible">
+    <path d="M0 -70 C30 -30 50 -20 45 15 C40 45 -40 45 -45 15 C-48 -10 -25 -20 -20 -40 C-8 -25 -5 -50 0 -70Z" fill="#ec6624"/>
+    <path d="M0 -20 C18 0 22 10 18 25 C12 38 -14 38 -18 25 C-20 8 -6 0 0 -20Z" fill="#ffd166"/>
+  </symbol>
+  <use href="#fire" x="-50" y="-70" width="100" height="115"/>
+</svg>

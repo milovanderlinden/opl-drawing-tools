@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="161" viewBox="-60 -81 120 161">
+  <!-- A map marker, with the hole's centre 14 above 0 0 and the tip at 0 80.
+       Colour: color="…" for the marker. The hole is white.
+       For its drop shadow, put the <use> in a <g filter="url(#sh)">, as lib.map_marker does. -->
+  <symbol id="map-marker" viewBox="-60 -81 120 161" overflow="visible">
+    <path d="M0 80 L-44 20 A60 60 0 1 1 44 20Z" fill="currentColor"/>
+    <circle cx="0" cy="-14" r="30" fill="#fff"/>
+  </symbol>
+  <use href="#map-marker" x="-60" y="-81" width="120" height="161" color="#8c8c8c"/>
+</svg>

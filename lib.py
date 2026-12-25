@@ -1,4 +1,4 @@
-import subprocess, math, textwrap, os, tempfile
+import subprocess, math, textwrap, os, tempfile, re
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(globals().get('__lib') or __file__))
 SVG=os.path.join(HERE,'svg')+os.sep          # kept: the source of every drawing
@@ -8,11 +8,33 @@ B="#154273"; R="#ec6624"; G="#76b82a"; P="#c2410c"; Y="#ffd166"; BL="#8fd3f4"; P
 SKIN=["#5d7a99","#8aa2bb","#3f5f80","#7d93ab"]
 SH='<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#154273" flood-opacity=".2"/></filter>'
 SK=["phone","list","grid","chart","map","card","flow","star"]
+PARTS=os.path.join(SVG,'parts')+os.sep  # shared shapes, as <symbol>s that drawings link to
+def _n(v): return f"{v:.2f}".rstrip('0').rstrip('.')
+def part(name,x,y,w,h,color,fill=None,stroke=None):
+    """A link to the symbol in svg/parts/<name>.svg, placed in the box x y w h. The part is drawn in
+    currentColor, so color sets its main colour; fill and stroke set more colours where the part has them."""
+    f=(f' fill="{fill}"' if fill else '')+(f' stroke="{stroke}"' if stroke else '')
+    return f'<use href="parts/{name}.svg#{name}" x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" color="{color}"{f}/>'
+_USE=re.compile(r'href="parts/([\w-]+)\.svg#([\w-]+)"')
+def embed_parts(s):
+    """The drawing with its linked parts copied in, for rendering it outside svg/:
+    rsvg-convert only follows links to files in the drawing's own folder or below."""
+    names=dict(_USE.findall(s))
+    if not names: return s
+    syms=''.join(re.search(rf'<symbol id="{i}".*?</symbol>',open(PARTS+n+'.svg').read(),re.S).group(0) for n,i in names.items())
+    return _USE.sub(r'href="#\2"',s).replace('<defs>','<defs>'+syms,1)
 def st(w=7,c=B): return f'fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'
 def svg(w,h,body,bg=True,white=False):
     g='<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#f5f7f9"/></linearGradient>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{SH}{g}</defs>'+(f'<rect width="{w}" height="{h}" fill="url(#bg)"/>' if bg else (f'<rect width="{w}" height="{h}" fill="#fff"/>' if white else ''))+body+'</svg>'
+def kept(name):
+    """True if svg/<name>.svg exists. A page script never overwrites a drawing: its SVG may have been edited
+    by hand. To draw it again from code, delete the SVG first; to render an edited SVG, use render-svg.py."""
+    if os.path.exists(SVG+name+'.svg'):
+        print(f'kept svg/{name}.svg (exists; delete it to draw it again from code)'); return True
+    return False
 def render(name,s,out):
+    if kept(name): return
     open(SVG+name+'.svg','w').write(s); subprocess.run(['rsvg-convert',SVG+name+'.svg','-o',S+name+'.png'],check=True)
     Image.open(S+name+'.png').convert('RGB').save(out,quality=88,method=6)
 def t(x,y,s,fs,col=B,bold=False,anchor="middle",font=F):
@@ -50,7 +72,8 @@ def flask(x,y,s=1,c=G):
 def screen(x,y,w,h):
     return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{B}"/></g><rect x="{x+12}" y="{y+12}" width="{w-24}" height="{h-24}" rx="6" fill="#fff"/>'
 def person(x,y,s=1,c=SKIN[0]):
-    return f'<circle cx="{x}" cy="{y}" r="{22*s:.0f}" fill="{c}"/><path d="M{x-36*s:.0f} {y+80*s:.0f} Q{x-36*s:.0f} {y+30*s:.0f} {x} {y+30*s:.0f} Q{x+36*s:.0f} {y+30*s:.0f} {x+36*s:.0f} {y+80*s:.0f}Z" fill="{c}"/>'
+    """A person with the head's centre at x y (svg/parts/person.svg)."""
+    return part('person',x-36*s,y-22*s,72*s,102*s,c)
 def spark(x,y,w,h,vals,c,mark=None):
     n=len(vals); pts=' '.join(f'{x+w*i/(n-1):.0f},{y+h-h*v:.0f}' for i,v in enumerate(vals))
     o=f'<polyline points="{pts}" {st(5,c)}/>'
@@ -58,8 +81,14 @@ def spark(x,y,w,h,vals,c,mark=None):
         mx=x+w*mark/(n-1); o=f'<path d="M{mx:.0f} {y-6} V{y+h+6}" stroke="{B}" stroke-width="3" stroke-dasharray="8 6"/>'+o
     return o
 def cross(x,y,s=1,c="#fff",w=6): return f'<path d="M{x-10*s:.0f} {y-10*s:.0f} L{x+10*s:.0f} {y+10*s:.0f} M{x+10*s:.0f} {y-10*s:.0f} L{x-10*s:.0f} {y+10*s:.0f}" {st(w,c)}/>'
-def ok(x,y,r=16): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{G}"/>'+check(x,y,r/28,"#fff",max(3,r/4))
-def bad(x,y,r=16): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{P}"/>'+cross(x,y,r/24,"#fff",max(3,r/4))
+def ok(x,y,r=16,c=G):
+    """A circle with a white check mark, centre x y, radius r (svg/parts/check-circle.svg)."""
+    if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+check(x,y,r/28,"#fff",3)  # too small: keep the mark 3 wide
+    return part('check-circle',x-r,y-r,2*r,2*r,c)
+def bad(x,y,r=16,c=P):
+    """A circle with a white cross, centre x y, radius r (svg/parts/cross-circle.svg)."""
+    if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+cross(x,y,r/24,"#fff",3)  # too small: keep the cross 3 wide
+    return part('cross-circle',x-r,y-r,2*r,2*r,c)
 def contract(x,y,s=1,seal=True):
     w,h=160*s,210*s
     o=f'<g filter="url(#sh)"><path d="M{x} {y} H{x+w-34*s:.0f} L{x+w:.0f} {y+34*s:.0f} V{y+h:.0f} H{x}Z" fill="#fff"/></g><path d="M{x+w-34*s:.0f} {y} V{y+34*s:.0f} H{x+w:.0f}" fill="#e3e9f0"/>'
@@ -69,7 +98,9 @@ def contract(x,y,s=1,seal=True):
     return o
 def badge(x,y,m,c,path,desc,fs=18):
     return f'<rect x="{x}" y="{y}" width="560" height="52" rx="8" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="2"/><rect x="{x+8}" y="{y+8}" width="100" height="36" rx="6" fill="{c}"/>'+t(x+58,y+33,m,fs,"#fff",True)+t(x+124,y+33,path,fs,B,True,"start",M)+t(x+548,y+33,desc,15,"#5d7a99",False,"end")
-def laptop(x,y,c=B): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="120" height="80" rx="8" fill="{c}"/><rect x="{x-16}" y="{y+80}" width="152" height="14" rx="5" fill="#3f5f80"/></g><rect x="{x+10}" y="{y+10}" width="100" height="60" rx="4" fill="#e3e9f0"/>'
+def laptop(x,y,c=B):
+    """A laptop with a shadow, the lid 120 by 80 with its top left corner at x y (svg/parts/laptop.svg)."""
+    return open_laptop(x+60,y+40,2/3,c,shadow=True)
 def sketch(kind,x,y,w,h,c=B,sw=3):
     s=f'fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
     cx,cy=x+w/2,y+h/2
@@ -194,7 +225,10 @@ def gitline(x,y,s=1,c=B,hi=None):
     o=f'<path d="M{x-90*s:.0f} {y} H{x+90*s:.0f}" {st(14*s,"#c7d3df")}/>'
     for k,cx in enumerate((x-60*s,x,x+60*s)): o+=commit(cx,y,22*s,hi if (hi and k==2) else c)
     return o
-def mag(x,y,r=40,c=B): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{c}" stroke-width="{r*.22:.0f}"/><path d="M{x+r*.72:.0f} {y+r*.72:.0f} L{x+r*1.5:.0f} {y+r*1.5:.0f}" {st(r*.3,c)}/>'
+def mag(x,y,r=40,c=B):
+    """A magnifying glass with the lens centre at x y and lens radius r (svg/parts/magnifier.svg).
+    The lens has no fill."""
+    return part('magnifier',x-1.11*r,y-1.11*r,2.76*r,2.76*r,c)
 def bell(x,y,s=1,c=R): return f'<path d="M{x-30*s:.0f} {y+20*s:.0f} Q{x-30*s:.0f} {y-34*s:.0f} {x} {y-36*s:.0f} Q{x+30*s:.0f} {y-34*s:.0f} {x+30*s:.0f} {y+20*s:.0f} L{x+40*s:.0f} {y+30*s:.0f} H{x-40*s:.0f}Z" fill="{c}"/><circle cx="{x}" cy="{y+40*s:.0f}" r="{9*s:.0f}" fill="{c}"/>'
 def code(x,y,s=1,c="#fff"): return f'<path d="M{x-20*s:.0f} {y-26*s:.0f} L{x-46*s:.0f} {y} L{x-20*s:.0f} {y+26*s:.0f} M{x+20*s:.0f} {y-26*s:.0f} L{x+46*s:.0f} {y} L{x+20*s:.0f} {y+26*s:.0f} M{x+8*s:.0f} {y-34*s:.0f} L{x-8*s:.0f} {y+34*s:.0f}" {st(9*s,c)}/>'
 def rocket(x,y,s=1,c="#fff"): return f'<path d="M{x} {y-50*s:.0f} Q{x+26*s:.0f} {y-20*s:.0f} {x+20*s:.0f} {y+26*s:.0f} H{x-20*s:.0f} Q{x-26*s:.0f} {y-20*s:.0f} {x} {y-50*s:.0f}Z M{x-20*s:.0f} {y+6*s:.0f} L{x-38*s:.0f} {y+34*s:.0f} H{x-20*s:.0f} M{x+20*s:.0f} {y+6*s:.0f} L{x+38*s:.0f} {y+34*s:.0f} H{x+20*s:.0f}" fill="{c}"/><circle cx="{x}" cy="{y-12*s:.0f}" r="{9*s:.0f}" fill="#000" fill-opacity=".25"/>'
@@ -211,7 +245,8 @@ def sheet2(x,y,w,h,filled=8,sw=None,dots=None):
         for j in range(n): o+=f'<circle cx="{x+pw*(k%4)+pw*(.75-j*.18):.0f}" cy="{y+ph*(k//4)+ph*.82:.0f}" r="{pw*.09:.0f}" fill="{R}"/>'
     return o
 def qmark(x,y,s=1,c=B):
-    return f'<path d="M{x-22*s:.0f} {y-22*s:.0f} Q{x-22*s:.0f} {y-50*s:.0f} {x} {y-50*s:.0f} Q{x+24*s:.0f} {y-50*s:.0f} {x+24*s:.0f} {y-26*s:.0f} Q{x+24*s:.0f} {y-10*s:.0f} {x+6*s:.0f} {y-2*s:.0f} Q{x} {y+2*s:.0f} {x} {y+14*s:.0f}" {st(11*s,c)}/><circle cx="{x}" cy="{y+38*s:.0f}" r="{7*s:.0f}" fill="{c}"/>'
+    """A question mark without a circle, with x y on its stem and the dot at y+38*s (svg/parts/question-mark.svg)."""
+    return part('question-mark',x-27.5*s,y-55.5*s,57*s,100.5*s,c)
 def bolt2(x,y,s=1,c=Y,edge=P): return f'<path d="M{x+10*s:.0f} {y-70*s:.0f} L{x-36*s:.0f} {y+8*s:.0f} H{x-2*s:.0f} L{x-14*s:.0f} {y+70*s:.0f} L{x+36*s:.0f} {y-12*s:.0f} H{x+2*s:.0f}Z" fill="{c}" stroke="{edge}" stroke-width="{5*s:.1f}" stroke-linejoin="round"/>'
 def cynicons(cx,cy,R0,s=1):
     q=R0/2
@@ -239,7 +274,43 @@ def plist(x,y,w,h,cols=(Y,PK,LG)):
         yy=y+h*(k+1)/(len(cols)+1)
         o+=f'<rect x="{x+w*.12:.0f}" y="{yy-w*.05:.0f}" width="{w*.1:.0f}" height="{w*.1:.0f}" rx="4" fill="{c}"/><rect x="{x+w*.3:.0f}" y="{yy-w*.03:.0f}" width="{w*.55:.0f}" height="{w*.06:.0f}" rx="{w*.03:.0f}" fill="#c7d3df"/>'
     return o
-def excl(x,y,r,c=P): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/><path d="M{x} {y-r*.55:.0f} V{y+r*.1:.0f}" {st(r*.24,"#fff")}/><circle cx="{x}" cy="{y+r*.45:.0f}" r="{r*.13:.0f}" fill="#fff"/>'
+def fire(x,y,s=1):
+    """A flame in its own colours, orange with a yellow core, centred at x y with the tip at y-70*s
+    (svg/parts/fire.svg)."""
+    return f'<use href="parts/fire.svg#fire" x="{_n(x-50*s)}" y="{_n(y-70*s)}" width="{_n(100*s)}" height="{_n(115*s)}"/>'
+def map_marker(x,y,s=1,c=B):
+    """A map marker with a white hole and a drop shadow, the hole 14*s above x y and the tip at y+80*s
+    (svg/parts/map-marker.svg)."""
+    return '<g filter="url(#sh)">'+part('map-marker',x-60*s,y-81*s,120*s,161*s,c)+'</g>'
+def lightbulb(x,y,s=1):
+    """A lightbulb in its own colours, the glass centred at x y with radius 36*s (svg/parts/lightbulb.svg)."""
+    return f'<use href="parts/lightbulb.svg#lightbulb" x="{_n(x-38.5*s)}" y="{_n(y-38.5*s)}" width="{_n(77*s)}" height="{_n(96.5*s)}"/>'
+def cogs(x,y,s=1):
+    """Three cogs in their own colours, orange, green and blue, around x y (svg/parts/cogs.svg)."""
+    return f'<use href="parts/cogs.svg#cogs" x="{_n(x+(-60.6)*s)}" y="{_n(y+(-66.5)*s)}" width="{_n(126.8*s)}" height="{_n(127*s)}"/>'
+def cogs_mono(x,y,s=1,c=B,hole="#fff"):
+    """Two cogs in colour c, the large one (radius 50*s) centred at x y and a small one up to its right
+    (svg/parts/cogs-mono.svg). hole is the colour of their holes. cogs() draws three in fixed colours."""
+    return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c,hole)
+
+def rocket_part(x,y,s=1):
+    """An orange rocket in its own colours, pointing up, centred at x y with the nose at y-50*s
+    (svg/parts/rocket.svg). lib.rocket draws one in any single colour."""
+    return f'<use href="parts/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}"/>'
+def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base="#3f5f80",shadow=False):
+    """An open laptop, the lid centred at x y, 180*s by 120*s, with the lid in c, the screen in screen
+    and the base in base (svg/parts/laptop.svg)."""
+    u=part('laptop',x-110*s,y-60*s,220*s,138*s,c,screen,base)
+    return f'<g filter="url(#sh)">{u}</g>' if shadow else u
+def question_circle(x,y,r,c=B):
+    """A circle with a white question mark, centre x y, radius r (svg/parts/question-circle.svg)."""
+    return part('question-circle',x-r,y-r,2*r,2*r,c)
+def plus_circle(x,y,r,c=G):
+    """A circle with a white plus, centre x y, radius r (svg/parts/plus-circle.svg)."""
+    return part('plus-circle',x-r,y-r,2*r,2*r,c)
+def excl(x,y,r,c=P):
+    """A circle with a white exclamation mark, centre x y, radius r (svg/parts/alert-circle.svg)."""
+    return part('alert-circle',x-r,y-r,2*r,2*r,c)
 def building(x,y,s=1,c=B): return f'<rect x="{x-34*s:.0f}" y="{y-40*s:.0f}" width="{68*s:.0f}" height="{80*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'+''.join(f'<rect x="{x-24*s+(k%3)*18*s:.0f}" y="{y-30*s+(k//3)*20*s:.0f}" width="{11*s:.0f}" height="{12*s:.0f}" fill="#fff"/>' for k in range(9))
 def network(x,y,s=1,c=B): return f'<path d="M{x} {y-28*s:.0f} L{x-30*s:.0f} {y+24*s:.0f} M{x} {y-28*s:.0f} L{x+30*s:.0f} {y+24*s:.0f} M{x-30*s:.0f} {y+24*s:.0f} H{x+30*s:.0f}" {st(7*s,c)}/>'+''.join(f'<circle cx="{x+dx*s:.0f}" cy="{y+dy*s:.0f}" r="{14*s:.0f}" fill="{c}"/>' for dx,dy in ((0,-28),(-30,24),(30,24)))
 def dbase(x,y,s=1,c=B): return f'<path d="M{x-32*s:.0f} {y-28*s:.0f} V{y+28*s:.0f} A{32*s:.0f} {12*s:.0f} 0 0 0 {x+32*s:.0f} {y+28*s:.0f} V{y-28*s:.0f}" fill="{c}"/><ellipse cx="{x}" cy="{y-28*s:.0f}" rx="{32*s:.0f}" ry="{12*s:.0f}" fill="#5d7a99"/><path d="M{x-32*s:.0f} {y} A{32*s:.0f} {12*s:.0f} 0 0 0 {x+32*s:.0f} {y}" {st(4*s,"#fff")}/>'
@@ -307,8 +378,9 @@ def carrow(cx,cy,r,a0,a1,c=B,w=10):
 def fitstage(name,body,margin=16):
     """A stage drawing whose content is measured, including anything outside the canvas, and then
     centred in the canvas with a margin: scaled down if it doesn't fit, never scaled up."""
+    if kept('st_'+name): return
     big=svg(1200,1060,body,bg=False).replace('viewBox="0 0 1200 1060"','viewBox="-400 -400 1200 1060"')
-    tmp=S+'fit_'+name; open(tmp+'.svg','w').write(big)
+    tmp=S+'fit_'+name; open(tmp+'.svg','w').write(embed_parts(big))
     subprocess.run(['rsvg-convert',tmp+'.svg','-o',tmp+'.png'],check=True)
     x0,y0,x1,y1=Image.open(tmp+'.png').getchannel('A').point(lambda a:255 if a>8 else 0).getbbox()
     x0-=400; x1-=400; y0-=400; y1-=400

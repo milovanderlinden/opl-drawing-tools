@@ -1,7 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 import math
 D="#2b3a4a"; GR="#c7d3df"; OR2="#ec6624"
-def bulb(x,y,s=1): return f'<circle cx="{x}" cy="{y}" r="{36*s:.0f}" fill="{Y}" stroke="#d9a400" stroke-width="{5*s:.1f}"/><rect x="{x-16*s:.0f}" y="{y+34*s:.0f}" width="{32*s:.0f}" height="{24*s:.0f}" rx="{5*s:.0f}" fill="#9aa7b5"/><path d="M{x-10*s:.0f} {y+8*s:.0f} L{x} {y-10*s:.0f} L{x+10*s:.0f} {y+8*s:.0f}" {st(4*s,"#d9a400")}/>'
+bulb=lightbulb
 def qnote(x,y,s=1,c=Y,qc=B,rot=0): return f'<g transform="rotate({rot} {x} {y})"><g filter="url(#sh)"><rect x="{x-60*s:.0f}" y="{y-60*s:.0f}" width="{120*s:.0f}" height="{120*s:.0f}" rx="{6*s:.0f}" fill="{c}"/></g>'+qmark(x,y-4*s,1.0*s,qc)+'</g>'
 def target(x,y,r): return ''.join(f'<circle cx="{x}" cy="{y}" r="{r*f:.0f}" fill="{c}"/>' for f,c in ((1,P),(.7,"#fff"),(.42,P),(.16,"#fff")))
 # header: central question note radiating to ideas

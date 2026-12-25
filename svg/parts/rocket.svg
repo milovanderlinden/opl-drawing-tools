@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="84" viewBox="-38 -50 76 84">
+  <!-- A rocket pointing up, with its centre at 0 0: the nose is at 0 -50, the fins and the nozzle end at y 34.
+       Its colours are part of the drawing (orange, with a dark window and a blue-grey nozzle): color on the <use> doesn't change them.
+       Rotate it with a transform on the <use> or around it. -->
+  <symbol id="rocket" viewBox="-38 -50 76 84" overflow="visible">
+    <!-- fins first, tucked under the body so no gap shows between them -->
+    <path d="M-16 2 L-36 22 Q-38 24 -38 27 V34 L-16 24Z M16 2 L36 22 Q38 24 38 27 V34 L16 24Z" fill="#ec6624"/>
+    <path d="M0 -50 C16 -38 22 -18 22 4 V24 H-22 V4 C-22 -18 -16 -38 0 -50Z" fill="#ec6624"/>
+    <!-- the fins' shade, the nozzle and the window -->
+    <path d="M-22 12 L-36 25 Q-38 27 -38 29 V34 L-22 24Z M22 12 L36 25 Q38 27 38 29 V34 L22 24Z" fill="#000" fill-opacity=".15"/>
+    <path d="M-12 24 H12 L15 33 Q15 34 14 34 H-14 Q-15 34 -15 33Z" fill="#3f5f80"/>
+    <circle cx="0" cy="-14" r="9" fill="#000" fill-opacity=".25"/>
+  </symbol>
+  <use href="#rocket" x="-38" y="-50" width="76" height="84"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="276" viewBox="-111 -111 276 276">
+  <!-- A magnifying glass, with the lens centre at 0 0 and a lens radius of 100.
+       Colour: color="…" for the rim and handle. The lens has no fill: what is behind it shows through. -->
+  <symbol id="magnifier" viewBox="-111 -111 276 276" overflow="visible">
+    <circle cx="0" cy="0" r="100" fill="none" stroke="currentColor" stroke-width="22"/>
+    <!-- the handle starts square in the middle of the rim, so it doesn't reach into the lens; only its outer end is round -->
+    <path d="M70.71 70.71 L150 150" fill="none" stroke="currentColor" stroke-width="30" stroke-linecap="butt"/>
+    <circle cx="150" cy="150" r="15" fill="currentColor"/>
+  </symbol>
+  <use href="#magnifier" x="-111" y="-111" width="276" height="276" color="#8c8c8c"/>
+</svg>

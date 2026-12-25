@@ -10,7 +10,7 @@ def wire(x,y,w,h,s=1):
     return o
 # header: wireframe with magnifier and findings
 o=wire(470,260,560,440,1.3)
-o+=f'<circle cx="930" cy="560" r="120" fill="#fff" fill-opacity=".35" stroke="{B}" stroke-width="22"/><path d="M1015 645 L1110 740" {st(34,B)}/>'
+o+=mag(930,560,120,B)
 o+=ok(1040,300,42)+excl(470,640,42,P)
 header('heuristic-evaluation-illustration',o)
 # ten heuristics grid

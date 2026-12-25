@@ -70,59 +70,10 @@
        stroke="#154273"
        stroke-width="6"
        id="circle4" />
-    <path
-       d="m 767.74755,436.53425 q 0,-39 31,-39 34,0 34,34 0,22 -26,33 -8,6 -8,23"
-       fill="none"
-       stroke="#154273"
-       stroke-width="15.4"
-       stroke-linecap="round"
-       stroke-linejoin="round"
-       id="path4" />
-    <circle
-       cx="798.74756"
-       cy="520.53424"
-       r="10"
-       fill="#154273"
-       id="circle5" />
-    <circle
-       cx="470"
-       cy="620"
-       r="20"
-       fill="#5d7a99"
-       id="circle6" />
-    <path
-       d="M438 692 Q438 647 470 647 Q502 647 502 692Z"
-       fill="#5d7a99"
-       id="path6" />
-    <circle
-       cx="1130"
-       cy="620"
-       r="20"
-       fill="#8aa2bb"
-       id="circle7" />
-    <path
-       d="M1098 692 Q1098 647 1130 647 Q1162 647 1162 692Z"
-       fill="#8aa2bb"
-       id="path7" />
-    <circle
-       cx="460"
-       cy="330"
-       r="20"
-       fill="#3f5f80"
-       id="circle8" />
-    <path
-       d="M428 402 Q428 357 460 357 Q492 357 492 402Z"
-       fill="#3f5f80"
-       id="path8" />
-    <circle
-       cx="1140"
-       cy="330"
-       r="20"
-       fill="#7d93ab"
-       id="circle9" />
-    <path
-       d="M1108 402 Q1108 357 1140 357 Q1172 357 1172 402Z"
-       fill="#7d93ab"
-       id="path9" />
+    <use href="parts/question-circle.svg#question-circle" x="738" y="398" width="124" height="124" color="#154273"/>
+    <use href="parts/person.svg#person" x="438" y="600.44" width="64" height="90.67" color="#5d7a99"/>
+    <use href="parts/person.svg#person" x="1098" y="600.44" width="64" height="90.67" color="#8aa2bb"/>
+    <use href="parts/person.svg#person" x="428" y="310.44" width="64" height="90.67" color="#3f5f80"/>
+    <use href="parts/person.svg#person" x="1108" y="310.44" width="64" height="90.67" color="#7d93ab"/>
   </g>
 </svg>

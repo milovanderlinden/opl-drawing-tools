@@ -3,7 +3,7 @@ D="#1f2d3d"
 def actor(x,y,s=1,c=D): return person(x,y-40*s,1.3*s,c)
 def bub(x,y,s=1,c=D): return f'<path d="M{x-40*s:.0f} {y-38*s:.0f} H{x+40*s:.0f} V{y+22*s:.0f} H{x-12*s:.0f} L{x-34*s:.0f} {y+44*s:.0f} V{y+22*s:.0f} H{x-40*s:.0f}Z" fill="#fff" stroke="{c}" stroke-width="{11*s:.1f}" stroke-linejoin="round"/>'
 def pdoc(x,y,s=1,c=D): return f'<path d="M{x-34*s:.0f} {y-46*s:.0f} H{x+14*s:.0f} L{x+34*s:.0f} {y-26*s:.0f} V{y+46*s:.0f} H{x-34*s:.0f}Z" fill="{c}"/><rect x="{x-20*s:.0f}" y="{y-2*s:.0f}" width="{40*s:.0f}" height="{8*s:.0f}" fill="#fff"/><rect x="{x-20*s:.0f}" y="{y+16*s:.0f}" width="{40*s:.0f}" height="{8*s:.0f}" fill="#fff"/>'
-def sysl(x,y,s=1,c=D): return f'<rect x="{x-50*s:.0f}" y="{y-40*s:.0f}" width="{100*s:.0f}" height="{66*s:.0f}" rx="{6*s:.0f}" fill="#fff" stroke="{c}" stroke-width="{11*s:.1f}"/><rect x="{x-66*s:.0f}" y="{y+30*s:.0f}" width="{132*s:.0f}" height="{12*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'
+def sysl(x,y,s=1,c=D): return open_laptop(x,y-6.5*s,(100+11)*s/180,c,"#fff",c)
 def info(x,y,s=1,c=D): return f'<circle cx="{x}" cy="{y}" r="{38*s:.0f}" fill="#fff" stroke="{c}" stroke-width="{10*s:.1f}"/><circle cx="{x}" cy="{y-16*s:.0f}" r="{6*s:.0f}" fill="{c}"/><rect x="{x-5*s:.0f}" y="{y-4*s:.0f}" width="{10*s:.0f}" height="{28*s:.0f}" fill="{c}"/>'
 def ar(x1,y1,x2,y2,s=1): return arrow(x1,y1,x2,y2,D,6*s)
 def mk(x,y,s=1): return f'<circle cx="{x}" cy="{y}" r="{20*s:.0f}" fill="{R}" stroke="#fff" stroke-width="{5*s:.0f}"/>'

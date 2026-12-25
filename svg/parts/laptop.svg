@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="138" viewBox="-110 -60 220 138">
+  <!-- An open laptop, with the centre of the lid at 0 0: the lid is 180 by 120, the base 220 by 18.
+       Colours, on the <use>: color="…" for the lid, fill="…" for the screen and stroke="…" for the base.
+       Always set all three: the screen is black and the base is missing otherwise.
+       The base is a rounded outline so that it takes its colour from stroke. -->
+  <symbol id="laptop" viewBox="-110 -60 220 138" overflow="visible">
+    <rect x="-90" y="-60" width="180" height="120" rx="10" fill="currentColor" stroke="none"/>
+    <rect x="-78" y="-48" width="156" height="96" rx="4" stroke="none"/>
+    <rect x="-103" y="67" width="206" height="4" fill="none" stroke-width="14" stroke-linejoin="round"/>
+  </symbol>
+  <use href="#laptop" x="-110" y="-60" width="220" height="138" color="#8c8c8c" fill="#e6e6e6" stroke="#a6a6a6"/>
+</svg>
