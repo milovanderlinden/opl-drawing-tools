@@ -1,4 +1,4 @@
-# AEIOU Observation Framework: the header, a clipboard with five columns of notes (Activities, Environments,
+# AEIOU Observation Framework: the header, a blank board with five columns of notes (Activities, Environments,
 # Interactions, Objects, Users), each headed by a coloured circle with its letter, and a magnifier over the last column.
 # The letters are drawn as white strokes, not as text; the column names are left out.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -16,14 +16,29 @@ def letter(ch,cx,cy):
     if ch=='O': return f'<ellipse cx="{cx:.1f}" cy="{cy}" rx="13" ry="17" {st(7,"#fff")}/>'
     return f'<path d="{LET[ch]}" transform="translate({cx:.1f} {cy})" {st(7,"#fff")}/>'
 LINES=[[3,2,4],[4,3],[3,2,4,3],[2,4,3,2],[4,3,2]]
+def disc_letter(ch,cx,cy,c):
+    """The letter in white on a circle of its colour."""
+    return f'<circle cx="{cx:.1f}" cy="{cy}" r="38" fill="{c}"/>'+letter(ch,cx,cy)
 
-o=clipboard(800,509)
-cw=938/5
-for i in range(1,5): o+=f'<path d="M{331+i*cw:.1f} 262 V786" stroke="#d5dde6" stroke-width="3"/>'
+# A blank board in five columns, one per letter, divided by lines: the letter in its coloured circle at the top of
+# its column, the notes in a column below it, a magnifier over the last column.
+BX,BY,BW,BH=240,200,1120,600           # the same board as 6 Dimensions of Discovery
+o=card(BX,BY,BW,BH,rx=20)
+cw=BW/5
+for i in range(1,5): o+=f'<path d="M{BX+i*cw:.1f} {BY+36} V{BY+BH-36}" stroke="#d5dde6" stroke-width="3"/>'
+o+=f'<path d="M{BX+36} {BY+150} H{BX+BW-36}" stroke="#d5dde6" stroke-width="3"/>'
 for i,(c,ns,rs,ls) in enumerate(zip(COLS,NOTES,ROT,LINES)):
-    cx=331+cw*(i+.5)
-    o+=f'<circle cx="{cx:.1f}" cy="286" r="36" fill="{c}"/>'
-    o+=letter('AEIOU'[i],cx,286)
-    for k,(nc,r,l) in enumerate(zip(ns,rs,ls)): o+=sticky(round(cx,1),420+k*98,nc,r,l)
-o+=f'<g filter="url(#sh)">{mag(1255,640,80,B)}</g>'
+    cx=BX+cw*(i+.5)
+    o+=disc_letter('AEIOU'[i],cx,BY+76,c)
+    for k,(nc,r,l) in enumerate(zip(ns,rs,ls)): o+=sticky(round(cx,1),BY+226+k*84,nc,r,l,NOTE,NOTE)
+o+=f'<g filter="url(#sh)">{mag(1262,668,80,B)}</g>'
 header('aeiou-observation-framework-illustration',o)
+
+# The five element icons of the Introduction: an Iconoir icon on a light circle in the colour of its letter,
+# with the letter in a small disc at the top right, in the standard size (lib.element_icon).
+ICONS=[('activities','running',3),('environments','city',2),('interactions','multi-bubble',1),('objects','cube',4),('users','group',0)]
+def badge(ch,c):
+    return (f'<circle cx="190" cy="54" r="28" fill="{c}" stroke="#fff" stroke-width="4"/>'
+            f'<g transform="translate(190 54) scale(.62) translate(-190 -54)">{letter(ch,190,54)}</g>')
+for i,(name,part_,li) in enumerate(ICONS):
+    element_icon('aeiou-'+name,LIGHT[li],body=icon(part_,120,124,ICON_W,B)+badge('AEIOU'[i],COLS[i]))

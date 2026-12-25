@@ -16,14 +16,7 @@ def vnote(cx,cy,c,w,h,v,dx,dy,r=6,gap=15,op=None):
 
 
 # Header: a pile of ideas in a circle, an arrow, and the ideas laid out with their votes, the last row faded.
-rnd=random.Random(10)
-o='<circle cx="490" cy="500" r="315" fill="#f4f8fb"/>'
-# The notes in the standard size (lib.NOTE), a little apart so the pile stays tidy.
-spots=[(x,y) for y in range(350,690,66) for x in range(320,680,70) if math.hypot(x-490,(y-515)*1.1)<195]
-rnd.shuffle(spots)
-for k,(x,y) in enumerate(spots):
-    o+=sticky(x+rnd.uniform(-12,12),y+rnd.uniform(-10,10),NC[k%5],rnd.uniform(-12,12),rnd.choice((2,3,4)),NOTE,NOTE)
-o+=pencil(600,640,125)   # the standard pencil (lib.PENCIL)
+o=idea_pile()
 o+=big_arrow(820,500,914,500)
 VOTES=[[7,6,5,4],[4,3,2,2],[1,1,0,0]]
 COL=[[Y,LG,BL,OR],[PK,Y,LG,BL],[OR,PK,Y,LG]]

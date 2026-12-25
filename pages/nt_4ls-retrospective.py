@@ -14,10 +14,11 @@ def mark(k,x,y,w,c=B):
     return icon({'liked':'heart','learned':'light-bulb','longed':'star'}[k],x,y,w,c)
 
 rnd=random.Random(4)
-o=card(430,200,740,600,rx=20)
-cw,ch,g=352,282,12
+BX,BY,BW,BH,g=430,200,740,600,16           # the board, and the space around and between the quarters
+o=card(BX,BY,BW,BH,rx=20)
+cw,ch=(BW-3*g)/2,(BH-3*g)/2
 for i,(k,bg,c,n) in enumerate(Q):
-    x0,y0=448+(i%2)*(cw+g),218+(i//2)*(ch+g)
+    x0,y0=BX+g+(i%2)*(cw+g),BY+g+(i//2)*(ch+g)
     o+=f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="{bg}"/>'
     o+=icon_disc(x0+72,y0+72,body=mark(k,x0+72,y0+72,DISC_W))
     for j in range(n):

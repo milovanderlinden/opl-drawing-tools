@@ -13,11 +13,12 @@ PANE={'people':"#fff3cc",'tools':"#ddeffa",'process':"#e6f4d9",'environment':"#f
 SECT=[('people',[LG,LG,LG]),('tools',[PK,PK,LG,PK,PK]),('process',[LG,PK,PK,LG,LG]),
       ('environment',[PK,LG,PK]),('communication',[PK,PK,LG,PK]),('governance',[LG,PK,PK])]
 rnd=random.Random(6)
-o=card(240,202,1123,591,rx=18)
-cw,ch,g=351,267,12
+BX,BY,BW,BH,g=240,200,1120,600,16          # the board (the same as AEIOU), and the space around and between the panes, as on 4Ls
+o=card(BX,BY,BW,BH,rx=18)
+cw,ch=(BW-4*g)/3,(BH-3*g)/2
 for i,(k,cols) in enumerate(SECT):
-    x0,y0=262+(i%3)*(cw+g),224+(i//3)*(ch+g)
-    o+=f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="{PANE[k]}"/>'
+    x0,y0=BX+g+(i%3)*(cw+g),BY+g+(i//3)*(ch+g)
+    o+=f'<rect x="{x0:.1f}" y="{y0:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="14" fill="{PANE[k]}"/>'
     cx=x0+cw/2
     # The icon on a white disc at the pane's top left, placed and sized as on the 4Ls Retrospective board.
     o+=icon_disc(x0+72,y0+72,PART[k])

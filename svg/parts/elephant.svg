@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="440" viewBox="0 0 560 440">
+  <!-- A friendly elephant's head seen from the front: two large ears, the head, a trunk hanging down, eyes and
+       brows. Drawn for these drawings (no Iconoir icon exists for it). 560 by 440; the trunk ends at the bottom.
+       Its colours are part of the drawing: color on the <use> doesn't change them. The line width comes from
+       stroke-width on the <use>, in the units of this 560 by 440 box. -->
+  <symbol id="elephant" viewBox="0 0 560 440" overflow="visible">
+    <g stroke="#7f98b5" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="104" cy="140" rx="96" ry="122" transform="rotate(-12 104 140)" fill="#a7bcd3"/>
+      <ellipse cx="456" cy="140" rx="96" ry="122" transform="rotate(12 456 140)" fill="#a7bcd3"/>
+      <path d="M280 18 C364 18 408 70 408 136 C408 196 368 232 322 240 C316 310 318 380 322 438 H252 C256 380 258 310 254 240 C200 232 152 196 152 136 C152 70 196 18 280 18Z" fill="#a7bcd3"/>
+      <path d="M256 300 Q288 308 318 298 M256 344 Q288 352 320 342 M256 388 Q288 396 321 386" fill="none"/>
+      <path d="M204 92 Q232 76 260 90 M300 90 Q328 76 356 92" fill="none"/>
+      <ellipse cx="234" cy="134" rx="24" ry="28" fill="#fff"/>
+      <ellipse cx="326" cy="134" rx="24" ry="28" fill="#fff"/>
+    </g>
+    <circle cx="228" cy="142" r="12" fill="#154273"/>
+    <circle cx="320" cy="142" r="12" fill="#154273"/>
+  </symbol>
+  <use href="#elephant" x="0" y="0" width="560" height="440" stroke-width="6"/>
+</svg>

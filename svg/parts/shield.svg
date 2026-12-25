@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a shield, in lines: the "shield" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/shield.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the fill.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. The inside takes the fill given on the use (fill="…"); give one, or it is black. lib.icon places it. -->
+  <symbol id="shield" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M5 18L3.13036 4.91253C3.05646 4.39524 3.39389 3.91247 3.90398 3.79912L11.5661 2.09641C11.8519 2.03291 12.1481 2.03291 12.4339 2.09641L20.096 3.79912C20.6061 3.91247 20.9435 4.39524 20.8696 4.91252L19 18C18.9293 18.495 18.5 21.5 12 21.5C5.5 21.5 5.07071 18.495 5 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#shield" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="#fff"/>
+</svg>

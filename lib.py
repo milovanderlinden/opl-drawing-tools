@@ -344,14 +344,36 @@ def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None,ink="#000",ink_op=.28,shadow
     b=f' stroke="{border}" stroke-width="{bw}"' if border else ''
     u=part(name,cx-w/2,cy-h/2,w,h,c,ink)[:-2]+f' fill-opacity="{ink_op}"{b}/>'
     return f'<g transform="rotate({_n(r)} {_n(cx)} {_n(cy)})"{o}>'+u+'</g>'
+def idea_pile(cx=490,cy=500,ask=()):
+    """A pile of ideas: sticky notes in the standard size heaped in a light circle of radius 315 centred at cx cy,
+    with the standard pencil on top. The notes numbered in ask show a question mark instead of writing.
+    The header of 10 for 10, Affinity Mapping and Backlog Refinement."""
+    import random
+    rnd=random.Random(10); dx,dy=cx-490,cy-500
+    o=f'<circle cx="{cx}" cy="{cy}" r="315" fill="#f4f8fb"/>'
+    spots=[(x,y) for y in range(350,690,66) for x in range(320,680,70) if math.hypot(x-490,(y-515)*1.1)<195]
+    rnd.shuffle(spots)
+    NC=[Y,BL,PK,LG,OR]
+    for k,(x,y) in enumerate(spots):
+        nx,ny,c,r,l=x+dx+rnd.uniform(-12,12),y+dy+rnd.uniform(-10,10),NC[k%5],rnd.uniform(-12,12),rnd.choice((2,3,4))
+        if k in ask: o+=sticky(nx,ny,c,r,0,NOTE,NOTE)+f'<g transform="rotate({_n(r)} {_n(nx)} {_n(ny)})">'+qmark(nx,ny-8,.56,B)+'</g>'
+        else: o+=sticky(nx,ny,c,r,l,NOTE,NOTE)
+    return o+pencil(600+dx,640+dy,125)
+SEATS=(470,640,800,960,1130)            # the seats at the meeting table (lib.team_table), from left to right
+def team_table(people,y=712,w=150,back=None):
+    """People at a meeting table, as on Blameless Postmortem: people is a list of (seat, colour), seat an index in
+    SEATS; each is the Iconoir user icon w wide, centred at y, behind a brown table. back fills each person's shape
+    in that colour, to hide what stands behind them (the elephant of An Elephant in the Room)."""
+    o=''
+    for k,c in people:
+        x=SEATS[k]
+        if back: o+=(f'<g transform="translate({_n(x-w/2)} {_n(y-w/2)}) scale({w/24:.4f})" fill="{back}">'
+                     '<circle cx="12" cy="8" r="4.6"/><rect x="8.4" y="8" width="7.2" height="5"/><path d="M4.4 20.6V19C4.4 14.8 7.8 11.4 12 11.4C16.2 11.4 19.6 14.8 19.6 19V20.6Z"/></g>')
+        o+=icon('user',x,y,w,c)
+    return o+'<g filter="url(#sh)"><path d="M370 792 H1230 L1290 832 H310Z" fill="#8a5a3d"/></g>'
 def votes(x,y,n,r=6,gap=15,per=4,c=R):
     """n voting dots in rows of per, the first row starting at x y and further rows above it."""
     return ''.join(f'<circle cx="{_n(x+(k%per)*gap)}" cy="{_n(y-(k//per)*gap)}" r="{r}" fill="{c}" stroke="#fff" stroke-width="{r/3:.1f}"/>' for k in range(n))
-def clipboard(cx,cy,s=1,c="#8a5a3d",board="#fff"):
-    """A clipboard whose frame, 990*s by 658*s, is centred at cx cy, with a shadow (svg/parts/clipboard.svg).
-    c is the frame, board the board."""
-    return '<g filter="url(#sh)">'+part('clipboard',cx-495*s,cy-351*s,990*s,680*s,c,board)+'</g>'
-
 def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     """A pencil about 200*s long with its point at x y, pointing at angle a (degrees, 0 = right, 90 = down), in colour c, filled with f
     (svg/parts/edit-pencil.svg, the Iconoir icon, which points down to the left at 135 degrees: it is turned by a-135
