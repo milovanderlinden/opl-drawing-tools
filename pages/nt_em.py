@@ -1,49 +1,49 @@
-import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
-D="#1f2d3d"
-def head(cx,cy,r,s=1,w=10,fill="#fff",face=True):
-    # profile head facing right: circle with nose/mouth notch, ear on the left, eye
-    o=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{D}" stroke-width="{w}"/>'
-    if face:
-        a1,a2=math.radians(-8),math.radians(18)
-        p1=(cx+r*math.cos(a1),cy+r*math.sin(a1)); p2=(cx+r*math.cos(a2),cy+r*math.sin(a2))
-        o+=f'<path d="M{p1[0]:.0f} {p1[1]:.0f} L{cx+r*1.2:.0f} {cy+r*.2:.0f} L{p2[0]:.0f} {p2[1]:.0f}Z" fill="{fill}" stroke="{D}" stroke-width="{w}" stroke-linejoin="round"/>'
-        o+=f'<path d="M{p1[0]+2:.0f} {p1[1]+w*.8:.0f} L{p2[0]+2:.0f} {p2[1]-w*.8:.0f}" stroke="{fill}" stroke-width="{w*1.1:.0f}"/>'
-        o+=f'<path d="M{cx+r*.86:.0f} {cy+r*.48:.0f} L{cx+r*.62:.0f} {cy+r*.48:.0f}" {st(w,D)}/>'
-        o+=f'<ellipse cx="{cx+r*.6:.0f}" cy="{cy-r*.38:.0f}" rx="{r*.06:.0f}" ry="{r*.13:.0f}" fill="{D}"/>'
-        o+=f'<path d="M{cx-r*.92:.0f} {cy-r*.22:.0f} A{r*.24:.0f} {r*.24:.0f} 0 1 0 {cx-r*.92:.0f} {cy+r*.22:.0f}" fill="{fill}" stroke="{D}" stroke-width="{w}"/>'
-    return o
-def sn(x,y,c,s=1,r=0): return sticky(x+25*s,y+25*s,c,r,0,50*s,50*s)
-def eye(x,y,s=1): return f'<path d="M{x-40*s:.0f} {y} Q{x} {y-34*s:.0f} {x+40*s:.0f} {y} Q{x} {y+34*s:.0f} {x-40*s:.0f} {y}Z" fill="#fff" stroke="{D}" stroke-width="{7*s:.0f}"/><circle cx="{x}" cy="{y}" r="{12*s:.0f}" fill="{D}"/>'
-def ear(x,y,s=1): return f'<path d="M{x+14*s:.0f} {y+34*s:.0f} C{x-30*s:.0f} {y+40*s:.0f} {x-30*s:.0f} {y-40*s:.0f} {x+6*s:.0f} {y-40*s:.0f} C{x+40*s:.0f} {y-40*s:.0f} {x+40*s:.0f} {y-6*s:.0f} {x+18*s:.0f} {y+4*s:.0f}" fill="none" stroke="{D}" stroke-width="{8*s:.0f}" stroke-linecap="round"/>'
-def hand(x,y,s=1): return f'<rect x="{x-24*s:.0f}" y="{y-4*s:.0f}" width="{48*s:.0f}" height="{40*s:.0f}" rx="{12*s:.0f}" fill="{D}"/>'+''.join(f'<rect x="{x+(-24+k*13)*s:.0f}" y="{y-34*s:.0f}" width="{10*s:.0f}" height="{36*s:.0f}" rx="{5*s:.0f}" fill="{D}"/>' for k in range(4))+f'<rect x="{x+20*s:.0f}" y="{y-6*s:.0f}" width="{26*s:.0f}" height="{10*s:.0f}" rx="{5*s:.0f}" fill="{D}" transform="rotate(-35 {x+22*s:.0f} {y})"/>'
-def heart(x,y,s=1,c=R): return f'<path d="M{x} {y+24*s:.0f} C{x-40*s:.0f} {y-4*s:.0f} {x-24*s:.0f} {y-34*s:.0f} {x} {y-14*s:.0f} C{x+24*s:.0f} {y-34*s:.0f} {x+40*s:.0f} {y-4*s:.0f} {x} {y+24*s:.0f}Z" fill="{c}"/>'
-def star(x,y,r,c=Y):
-    pts=' '.join(f'{x+(r if k%2==0 else r*.45)*math.sin(k*math.pi/5):.0f},{y-(r if k%2==0 else r*.45)*math.cos(k*math.pi/5):.0f}' for k in range(10))
-    return f'<polygon points="{pts}" fill="{c}" stroke="#d9a400" stroke-width="3" stroke-linejoin="round"/>'
+# Empathy Mapping: the header, a head in profile with a heart and a star inside, among sticky notes; an empathy
+# map with the symbols of the printable AEIOU empathy map; and the stages Go big, Sticky notes, Colours, A face and A name.
+# Icons from Iconoir: city, multi-bubble, cube, group, running, triangle-flag, flash,
+# heart-solid, star-solid, emoji-quite and label; the head is svg/parts/head-profile.svg, made from Iconoir's learning
+# icon; the pencil is lib.pencil.
+# Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
+import os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from lib import *
+from lib import _n
 
-# ---------- header ----------
-o=head(800,520,230,1,12)
-o+=f'<path d="M800 330 V700" stroke="#c7d3df" stroke-width="6"/>'
-o+=heart(720,470,1.6)+star(880,470,46)
-for x,y,c,r in ((450,200,Y,-6),(1060,200,BL,5),(440,700,PK,4),(1070,700,LG,-4),(555,180,OR,3),(960,170,PK,-3)):
-    o+=sn(x,y,c,2.0,r)
+def head(cx,cy,w,c=B):
+    """The head in profile, facing right, w wide, with the middle of the head (11 10 of the icon's 24) at cx cy."""
+    u=w/24; return part('head-profile',cx-11*u,cy-10*u,w,w,c,'#fff')
+def inside(cx,cy,w,left,right,line="#c7d3df"):
+    """A line down the middle of the head at cx cy (w the head's width), with left and right drawn on either side."""
+    u=w/24
+    return f'<path d="M{_n(cx+.5*u)} {_n(cy-6.5*u)} V{_n(cy+7*u)}" stroke="{line}" stroke-width="{_n(u*.35)}" stroke-linecap="round"/>'+left+right
+
+# Header: the head, a heart (what they feel) and a star (what they hope for), and sticky notes around it.
+HW=520; hx,hy=780,500; u=HW/24
+o=head(hx,hy,HW)+inside(hx,hy,HW,icon('heart-solid',hx-3.4*u,hy,4.6*u,R),icon('star-solid',hx+4*u,hy,4.6*u,Y))
+for x,y,c,r in ((470,250,Y,-6),(1110,250,BL,5),(450,720,PK,4),(1130,720,LG,-4),(566,212,OR,3),(1010,196,PK,-3)):
+    o+=sticky(x,y,c,r,2,NOTE,NOTE)
 header('empathy-mapping-illustration',o)
 
-# ---------- canvas panel ----------
-o=f'<rect x="40" y="40" width="1120" height="720" fill="#fff" stroke="{D}" stroke-width="8"/>'
-o+=f'<path d="M40 40 L470 300 M1160 40 L730 300 M40 760 L470 520 M1160 760 L730 520 M600 40 V170 M890 400 H1160" stroke="{D}" stroke-width="4"/>'
-o+=f'<path d="M40 40 H1160 L770 270 Q600 150 430 270Z" fill="#e3e7ec"/>'
-o+=head(600,410,230,1,9)
-o+=f'<path d="M600 260 V560 M450 560 H760" stroke="#9aa7b5" stroke-width="5"/>'
-o+=f'<path d="M520 350 L500 400 L530 400 L505 460" fill="none" stroke="{R}" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>'+star(690,400,40)
-o+=person(430,120,.9,SKIN[0])+flag(790,120,.8,G)
-o+=eye(1010,330,1.1)+speech(1010,610,1.2)+hand(600,690,1.1)+ear(220,400,1.2)
+# The empathy map, with the symbols of the printable AEIOU empathy map (pages/nt_aeiou-empathy-map.py): environment
+# (city) at the top, interactions (multi-bubble) and objects (cube) on the right, users (group) at the bottom and
+# activities (running) on the left; pains (flash) and the goal (triangle-flag) inside the head.
+L="#5b7fa6"
+o=f'<rect x="40" y="40" width="1120" height="720" rx="10" fill="#fff" stroke="{B}" stroke-width="6"/>'
+o+=f'<path d="M40 40 L470 300 M1160 40 L730 300 M40 760 L470 520 M1160 760 L730 520 M890 400 H1160" stroke="{L}" stroke-width="4"/>'
+CW=440; cx,cy=600,410; u=CW/24
+o+=head(cx,cy,CW)+inside(cx,cy,CW,icon('flash',cx-3.4*u,cy,4.4*u,R).replace('/>',f' fill="{R}"/>',1),
+                         icon('triangle-flag',cx+4*u,cy,4.4*u,B).replace('/>',f' fill="{G}"/>',1))
+o+=icon('city',600,110,100,B)+icon('multi-bubble',1050,290,100,B)+icon('cube',1050,530,100,B)
+o+=icon('group',470,690,100,B)+icon('running',150,330,100,B)
+# Sticky notes in each area, as a team fills the map in.
+for x,y,c,r in ((440,110,Y,-4),(760,110,LG,4),(130,470,PK,3),(250,420,Y,-5),(950,270,BL,4),(1100,190,Y,-3),
+                (950,500,PK,-4),(1100,650,LG,3),(620,700,OR,3),(740,690,Y,-4)):
+    o+=sticky(x,y,c,r,2,NOTE,NOTE)
 panel('empathy-mapping-canvas',o)
 
-# ---------- stages ----------
-stage('empathy-mapping-paper', f'<g filter="url(#sh)"><rect x="80" y="40" width="200" height="180" rx="6" fill="#fff"/></g>'+head(180,130,55,1,5)+marker(330,215,.75,-25))
-stage('empathy-mapping-notes', head(200,130,60,1,5)+''.join(sn(x,y,c,.9,r) for x,y,c,r in ((60,40,Y,-5),(300,40,Y,4),(60,170,Y,3),(300,170,Y,-4))))
-stage('empathy-mapping-colours', ''.join(sn(80+k*62,95,c,1.0,(k*5)%9-4) for k,c in enumerate((Y,PK,BL,LG,OR))))
-stage('empathy-mapping-face', head(200,130,85,1,7,face=False)+f'<circle cx="170" cy="115" r="8" fill="{D}"/><circle cx="230" cy="115" r="8" fill="{D}"/><path d="M165 165 H235" {st(7,D)}/>')
-stage('empathy-mapping-name', head(150,120,60,1,5)+f'<g filter="url(#sh)"><rect x="230" y="150" width="120" height="70" rx="8" fill="{R}"/></g><rect x="244" y="178" width="92" height="30" rx="4" fill="#fff"/><rect x="252" y="188" width="60" height="10" rx="5" fill="#9aa7b5"/>')
-print('ok')
+# The stages.
+stage('empathy-mapping-paper',card(80,40,200,180,rx=6)+head(182,132,130)+pencil(314,214,115,.55))
+stage('empathy-mapping-notes',head(200,130,150)+''.join(sticky(x,y,Y,r,2,NOTE*.8,NOTE*.8) for x,y,r in ((80,60,-5),(320,60,4),(80,200,3),(320,200,-4))))
+stage('empathy-mapping-colours',''.join(sticky(76+k*62,130,c,(k*5)%9-4,2,NOTE*.75,NOTE*.75) for k,c in enumerate((Y,PK,BL,LG,OR))))
+stage('empathy-mapping-face',icon('emoji-quite',200,130,190,B).replace('/>',' fill="#fff"/>',1))
+stage('empathy-mapping-name',head(150,120,140)+icon('label',292,186,120,B).replace('/>',f' fill="{OR}"/>',1))

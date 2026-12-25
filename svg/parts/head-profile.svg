@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a head in profile, facing right, in lines: made from the outline of the "learning" icon from Iconoir (regular),
+       https://github.com/iconoir-icons/iconoir, icons/regular/learning.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d:
+       the head without the thought inside it, with one path added behind the line, to take the fill.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the head. lib.icon places it. -->
+  <symbol id="head-profile" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M6.81818 22L6.81822 19.143C6.51904 16.1656 3.00001 14.5717 3.00001 10.0004C3 5.42914 5.72738 1.94374 11.1819 2.00069C15.1094 2.04169 18.8182 4.28632 18.8182 8.8576L21 12.286C21 14.5717 18.8182 14.5717 18.8182 14.5717C18.8182 14.5717 19.3636 20.2858 14.4545 20.2858L14.4545 22Z" stroke="none"/>
+      <path d="M6.81818 22L6.81822 19.143C6.51904 16.1656 3.00001 14.5717 3.00001 10.0004C3 5.42914 5.72738 1.94374 11.1819 2.00069C15.1094 2.04169 18.8182 4.28632 18.8182 8.8576L21 12.286C21 14.5717 18.8182 14.5717 18.8182 14.5717C18.8182 14.5717 19.3636 20.2858 14.4545 20.2858L14.4545 22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#head-profile" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>
