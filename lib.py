@@ -348,6 +348,9 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     else: o+=f'<rect x="{x+w*.12:.0f}" y="{y+w*.12:.0f}" width="{w*.76:.0f}" height="{h-w*.24:.0f}" rx="{w*.06:.0f}" fill="{c}"/>'
     return o+'</g>'
 def gear(x,y,r,c,n=9,hole='#fff'):
+    """A cog of radius r in colour c, centred at x y, with a hole in colour hole.
+    With 9 teeth it links to svg/parts/cog.svg; other numbers of teeth are drawn in place."""
+    if n==9: return part('cog',x-1.03*r,y-1.03*r,2.06*r,2.06*r,c,hole)
     pts=[]
     for k in range(n):
         a=2*math.pi*k/n; tw=math.pi/n*.55

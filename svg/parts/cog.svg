@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="103" viewBox="-51.5 -51.5 103 103">
+  <!-- One cog with 9 teeth, radius 50, centred at 0 0, with a hole of radius 15.
+       Colour: color="…" for the cog, fill="…" for its hole (white if you leave it out in lib.gear).
+       The outline that rounds the teeth stays 3 wide at any size.
+       svg/parts/cogs-mono.svg has two cogs in one colour, svg/parts/cogs.svg three in fixed colours. -->
+  <symbol id="cog" viewBox="-51.5 -51.5 103 103" overflow="visible">
+    <polygon points="38.85,-9.51 49.55,-6.70 49.55,6.70 38.85,9.51 35.87,17.69 42.26,26.72 33.65,36.98 23.65,32.26 16.11,36.61 15.20,47.63 2.01,49.96 -2.62,39.91 -11.19,38.40 -18.97,46.26 -30.58,39.56 -27.66,28.89 -33.26,22.22 -44.27,23.24 -48.85,10.65 -39.76,4.35 -39.76,-4.35 -48.85,-10.65 -44.27,-23.24 -33.26,-22.22 -27.66,-28.89 -30.58,-39.56 -18.97,-46.26 -11.19,-38.40 -2.62,-39.91 2.01,-49.96 15.20,-47.63 16.11,-36.61 23.65,-32.26 33.65,-36.98 42.26,-26.72 35.87,-17.69" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="0" cy="0" r="15" stroke="none"/>
+  </symbol>
+  <use href="#cog" x="-51.5" y="-51.5" width="103" height="103" color="#8c8c8c" fill="#fff"/>
+</svg>
