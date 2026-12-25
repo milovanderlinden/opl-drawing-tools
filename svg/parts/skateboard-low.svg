@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a skateboard with its board low on the wheels, in lines: made from the "skateboard" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/skateboard.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d: the board moved 1.5 down, closer to the wheels.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="skateboard-low" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M6.5 16C7.32843 16 8 15.3284 8 14.5C8 13.6716 7.32843 13 6.5 13C5.67157 13 5 13.6716 5 14.5C5 15.3284 5.67157 16 6.5 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 10.5L5.33333 11.5L18.6667 11.5L22 10.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M17.5 16C18.3284 16 19 15.3284 19 14.5C19 13.6716 18.3284 13 17.5 13C16.6716 13 16 13.6716 16 14.5C16 15.3284 16.6716 16 17.5 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#skateboard-low" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>

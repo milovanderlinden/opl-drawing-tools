@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a kick scooter, in lines in the style of the Iconoir icons (a 24 grid, lines 1.5 wide, round ends):
+       Iconoir has no scooter. Made in this repository. Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="kick-scooter" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <circle cx="5.5" cy="18.5" r="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="18.5" cy="18.5" r="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M5.5 16.5H17.6M18.5 16.5L16.5 4M14.5 4H18.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#kick-scooter" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>
