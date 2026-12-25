@@ -18,7 +18,7 @@ o+=book(650,330,300,240,1.0)+arrow(590,470,635,460,G,7)+arrow(1010,470,965,460,G
 header('ubiquitous-language-illustration',safe(o,1.0,800,460))
 panel('ubiquitous-language-glossary',book(220,150,760,500,2.0))
 def stg(n,b): stage('ubiquitous-language-'+n,b)
-stg('collect',''.join(note(50+k*55,60+(k%2)*20,45,45,OR,(-3,2,-2,3,0)[k],0) for k in range(5))+mag(320,170,30,R))
+stg('collect',''.join(note(50+k*55,60+(k%2)*20,45,45,OR,(-3,2,-2,3,0)[k],0) for k in range(5))+mag(320,170,30,B))
 stg('define',book(100,60,200,150,.6))
 stg('validate',group(150,110,SKIN[1],1.2)+book(240,60,120,90,.35,2)+ok(350,170,22))
 stg('iterate',f''+carrow(200,113,80,-41,221,G,10)+f''+book(160,100,80,60,.25,2))

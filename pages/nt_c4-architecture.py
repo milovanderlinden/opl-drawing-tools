@@ -35,7 +35,7 @@ o+=box(815,345,120,84,BL,'shield-check',B)+box(1015,345,120,84,BL,'list',B)
 o+=frame(755,430,335,320,"#f1ecfa")+icon('code-brackets',785,465,44,P)
 o+=uml(922,500,130,84)+uml(830,670,120,80)+uml(1015,670,120,80)
 o+=rel(895,544,850,624)+rel(950,544,995,624)
-o+=f'<circle cx="1052" cy="690" r="62" fill="#ffffff66"/>'+icon('search',1070,710,210,R)
+o+=f'<circle cx="1052" cy="690" r="62" fill="#ffffff66"/>'+icon('search',1070,710,210,B)
 header('c4-architecture-illustration',o)
 
 # The four levels keep their words, as asked (2026-12-25): the names of the boxes and classes, with the icons.

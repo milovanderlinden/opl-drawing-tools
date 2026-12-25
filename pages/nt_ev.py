@@ -57,7 +57,7 @@ o+=f'<g filter="url(#sh)"><circle cx="{xs[2]}" cy="300" r="70" fill="#fff"/></g>
 o+=f'<g filter="url(#sh)"><circle cx="{xs[3]}" cy="300" r="70" fill="#fff"/></g>'+chip(xs[3],300,.9)
 o+=bubble(xs[4]-80,230,160,110,(1,.7,.9),sw=5)
 o+=bracket(760,900,460,P,12)+bracket(290,900,560,R,12)+bracket(80,1120,660,B,12)
-o+=mag(830,450-60,0,P) if False else ''
+o+=mag(830,450-60,0,B) if False else ''
 panel('evals-scope',o)
 
 # ---------- pyramid ----------

@@ -26,7 +26,7 @@ o+=f'<path d="M190 650 H570" {st(5,D)}/><path d="M556 638 L572 650 L556 662" {st
 panel('pair-programming-async-vs-pair',o,1200,720)
 stage('pair-programming-task', note(150,70,100,100,Y,-3)+code(290,120,.9,B))
 stage('pair-programming-roles', person(130,100,1.0,SKIN[0])+kb(130,200,.8)+person(270,100,1.0,SKIN[2])+compass(330,60,28))
-stage('pair-programming-review', code(160,130,1.2,B)+mag(270,120,40,G))
+stage('pair-programming-review', code(160,130,1.2,B)+mag(270,120,40,B))
 stage('pair-programming-switch', person(110,110,.9,SKIN[0])+person(290,110,.9,SKIN[2])+f'<path d="M150 60 Q200 20 250 60" {st(6,B)}/><path d="M238 44 L252 62 L232 68" {st(6,B)}/><path d="M250 200 Q200 240 150 200" {st(6,B)}/><path d="M162 216 L148 198 L168 192" {st(6,B)}/>'+ptimer(200,130,28,.25,OR))
 stage('pair-programming-integrate', gitline(200,130,1.0,B) if False else f'<path d="M80 130 H320" {st(8,B)}/>'+''.join(commit(x,130,18,(B,B,G)[k]) for k,x in enumerate((120,200,280))))
 print('ok')

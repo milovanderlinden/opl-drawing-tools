@@ -31,6 +31,6 @@ panel('five-whys-5-whys-hardware',o)
 # process not people
 o=card(80,150,460,500)+card(660,150,460,500)
 o+=person(310,330,1.8,SKIN[1])+f'<path d="M190 560 L430 300" {st(16,P)}/>'
-o+=gear(890,380,110,B)+f'<circle cx="890" cy="380" r="150" fill="none" stroke="{G}" stroke-width="10" stroke-dasharray="20 14"/>'+mag(980,520,44,R)
+o+=gear(890,380,110,B)+f'<circle cx="890" cy="380" r="150" fill="none" stroke="{G}" stroke-width="10" stroke-dasharray="20 14"/>'+mag(980,520,44,B)
 panel('five-whys-5-whys-process',o)
 print('ok')

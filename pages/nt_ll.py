@@ -32,7 +32,7 @@ for col,(vals,x) in enumerate(((ideal,280),(actual,720))):
     y=y0
     for v,c in zip(vals,(C1,C2,C3,C4)):
         o+=f'<rect x="{x}" y="{y}" width="400" height="{v-6}" rx="8" fill="{c}"/>'; y+=v
-o+=ok(480,90,34)+mag(905,78,26,D)
+o+=ok(480,90,34)+mag(905,78,26,B)
 panel('leadership-launch-lifting-our-eyes',o)
 # six activity stages
 stage('leadership-launch-lift', compass(140,130,60)+arrow(240,190,240,60,G,12)+person(320,120,.9,SKIN[1]))
