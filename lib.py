@@ -511,3 +511,24 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     if back: o+=f'<rect x="{x+w*.1:.0f}" y="{y+w*.1:.0f}" width="{w*.8:.0f}" height="{h-w*.2:.0f}" rx="{w*.06:.0f}" fill="none" stroke="#fff" stroke-width="{max(2,w/30):.0f}" opacity=".6"/>'
     else: o+=f'<rect x="{x+w*.12:.0f}" y="{y+w*.12:.0f}" width="{w*.76:.0f}" height="{h-w*.24:.0f}" rx="{w*.06:.0f}" fill="{c}"/>'
     return o+'</g>'
+
+def flag_pole(x,y,w=120,c=B,fill=G):
+    """The Iconoir triangle-flag (svg/parts/triangle-flag.svg), w wide, with the foot of its pole at x y and the flag in fill
+    (fill="none" for lines only)."""
+    return icon('triangle-flag',x+w/6,y-w*.375,w,c).replace('/>',f' fill="{fill}"/>',1)
+def chart_area(x0,y0,x1,y1,cols=10,rows=5,w=8,ticks=False):
+    """The empty chart of Burndown and Burnup Chart: a light grid of cols by rows and the two axes, from x0 y0 (top left)
+    to x1 y1 (bottom right). ticks adds short bars in place of the numbers: at the top and bottom of the y axis and at each
+    column on the x axis."""
+    o=''.join(f'<path d="M{_n(x0+(x1-x0)*k/cols)} {y0} V{y1}" stroke="#e3e9f0" stroke-width="{w/3:.1f}"/>' for k in range(1,cols+1))
+    o+=''.join(f'<path d="M{x0} {_n(y0+(y1-y0)*k/rows)} H{x1}" stroke="#e3e9f0" stroke-width="{w/3:.1f}"/>' for k in range(rows))
+    if ticks:
+        o+=''.join(f'<path d="M{x0-w*2.6:.0f} {yy} H{x0-w*1.2:.0f}" {st(w*.8,"#9fb0c3")}/>' for yy in (y0,y1))
+        o+=''.join(f'<path d="M{_n(x0+(x1-x0)*(k+.5)/cols)} {y1+w*1.4:.0f} V{y1+w*2.8:.0f}" {st(w*.8,"#9fb0c3")}/>' for k in range(cols))
+    return o+f'<path d="M{x0} {y0-w} V{y1} H{x1+w}" {st(w,B)}/>'
+def chart_line(pts,c=R,w=8,dots=True,dash=None):
+    """A line through pts in colour c, with white dots at the points, or dashed (dash, such as "16 12") without dots."""
+    d='M'+' L'.join(f'{_n(x)} {_n(y)}' for x,y in pts)
+    o=f'<path d="{d}" {st(w,c)}'+(f' stroke-dasharray="{dash}"' if dash else '')+'/>'
+    if dots and not dash: o+=''.join(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{w*1.05:.1f}" fill="#fff" stroke="{c}" stroke-width="{w*.6:.1f}"/>' for x,y in pts)
+    return o
