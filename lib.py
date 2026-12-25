@@ -7,6 +7,10 @@ os.makedirs(SVG,exist_ok=True); os.makedirs(S,exist_ok=True)
 B="#154273"; R="#ec6624"; G="#76b82a"; P="#c2410c"; Y="#ffd166"; BL="#8fd3f4"; PK="#f7a8b8"; LG="#b8e08a"; OR="#ffb489"; F='font-family="DejaVu Sans"'; M='font-family="DejaVu Sans Mono"'
 SKIN=["#5d7a99","#8aa2bb","#3f5f80","#7d93ab"]
 SH='<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#154273" flood-opacity=".2"/></filter>'
+# An arrow head that SVG places at the end of a line, turned to the line's direction and in its colour and width:
+# add marker-end="url(#ah)" (lib.HEAD) to a path. svg() puts it in every drawing's defs.
+AH='<marker id="ah" viewBox="-3 -2.5 4 5" refX="0" refY="0" markerWidth="4" markerHeight="5" orient="auto" overflow="visible"><path d="M-2 -1.6 L0 0 L-2 1.6" fill="none" stroke="context-stroke" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></marker>'
+HEAD='marker-end="url(#ah)"'
 SK=["phone","list","grid","chart","map","card","flow","star"]
 PARTS=os.path.join(SVG,'parts')+os.sep  # shared shapes, as <symbol>s that drawings link to
 def _n(v): return f"{v:.2f}".rstrip('0').rstrip('.')
@@ -26,7 +30,7 @@ def embed_parts(s):
 def st(w=7,c=B): return f'fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'
 def svg(w,h,body,bg=True,white=False):
     g='<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#f5f7f9"/></linearGradient>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{SH}{g}</defs>'+(f'<rect width="{w}" height="{h}" fill="url(#bg)"/>' if bg else (f'<rect width="{w}" height="{h}" fill="#fff"/>' if white else ''))+body+'</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{SH}{AH}{g}</defs>'+(f'<rect width="{w}" height="{h}" fill="url(#bg)"/>' if bg else (f'<rect width="{w}" height="{h}" fill="#fff"/>' if white else ''))+body+'</svg>'
 def kept(name):
     """True if svg/<name>.svg exists. A page script never overwrites a drawing: its SVG may have been edited
     by hand. To draw it again from code, delete the SVG first; to render an edited SVG, use render-svg.py."""
@@ -54,9 +58,19 @@ def server(x,y,w,h):
     return o
 def card(x,y,w,h,c="#fff",rx=14): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}"/></g>'
 def arrow(x1,y1,x2,y2,c=R,w=7):
-    a=math.atan2(y2-y1,x2-x1); L=16
-    p1=(x2-L*math.cos(a-.5),y2-L*math.sin(a-.5)); p2=(x2-L*math.cos(a+.5),y2-L*math.sin(a+.5))
-    return f'<path d="M{x1} {y1} L{x2} {y2}" {st(w,c)}/><path d="M{p1[0]:.0f} {p1[1]:.0f} L{x2} {y2} L{p2[0]:.0f} {p2[1]:.0f}" {st(w,c)}/>'
+    """A straight arrow from x1 y1 to x2 y2, with the arrow head marker."""
+    return curve(f'M{x1} {y1} L{x2} {y2}',c,w)
+def big_arrow(x1,y1,x2,y2,c=R,w=18,hl=38,hw=30):
+    """A bold arrow from x1 y1 to its tip at x2 y2: a round-ended shaft w wide and a solid head
+    hl long and 2*hw wide with rounded corners, with a soft shadow."""
+    L=math.hypot(x2-x1,y2-y1); ux,uy=(x2-x1)/L,(y2-y1)/L; nx,ny=-uy,ux
+    bx,by=x2-hl*ux,y2-hl*uy; ex,ey=x2-(hl-8)*ux,y2-(hl-8)*uy
+    head=f'M{_n(bx+hw*nx)} {_n(by+hw*ny)} L{_n(x2)} {_n(y2)} L{_n(bx-hw*nx)} {_n(by-hw*ny)}Z'
+    return (f'<g filter="url(#sh)"><path d="M{_n(x1)} {_n(y1)} L{_n(ex)} {_n(ey)}" {st(w,c)}/>'
+            f'<path d="{head}" fill="{c}" stroke="{c}" stroke-width="10" stroke-linejoin="round"/></g>')
+def curve(d,c=B,w=7):
+    """A line along the path d (curves too) with the arrow head marker at its end, turned to the line's direction."""
+    return f'<path d="{d}" {st(w,c)} {HEAD}/>'
 def check(x,y,s=1,c=G,w=8): return f'<path d="M{x-14*s:.0f} {y:.0f} L{x-4*s:.0f} {y+10*s:.0f} L{x+16*s:.0f} {y-12*s:.0f}" {st(w,c)}/>'
 def pkg(x,y,s,c=OR):
     w=s; h=s*.8
@@ -292,6 +306,26 @@ def cogs_mono(x,y,s=1,c=B,hole="#fff"):
     """Two cogs in colour c, the large one (radius 50*s) centred at x y and a small one up to its right
     (svg/parts/cogs-mono.svg). hole is the colour of their holes. cogs() draws three in fixed colours."""
     return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c,hole)
+
+def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None):
+    """A sticky note w by h centred at cx cy, turned r degrees, with 2, 3 or 4 lines of writing and a shadow
+    (svg/parts/sticky-note.svg, sticky-note-two.svg, sticky-note-four.svg). op makes it see-through."""
+    name={2:'sticky-note-two',3:'sticky-note',4:'sticky-note-four'}[lines]
+    o=f' opacity="{op}"' if op is not None else ''
+    return f'<g transform="rotate({r} {_n(cx)} {_n(cy)})" filter="url(#sh)"{o}>'+part(name,cx-w/2,cy-h/2,w,h,c)+'</g>'
+def votes(x,y,n,r=6,gap=15,per=4,c=R):
+    """n voting dots in rows of per, the first row starting at x y and further rows above it."""
+    return ''.join(f'<circle cx="{_n(x+(k%per)*gap)}" cy="{_n(y-(k//per)*gap)}" r="{r}" fill="{c}" stroke="#fff" stroke-width="{r/3:.1f}"/>' for k in range(n))
+def clipboard(cx,cy,s=1,c="#8a5a3d",board="#fff"):
+    """A clipboard whose frame, 990*s by 658*s, is centred at cx cy, with a shadow (svg/parts/clipboard.svg).
+    c is the frame, board the board."""
+    return '<g filter="url(#sh)">'+part('clipboard',cx-495*s,cy-351*s,990*s,680*s,c,board)+'</g>'
+
+def pencil(x,y,a=0,s=1):
+    """A pencil 240*s long with its tip at x y, pointing at angle a (degrees, 0 = right, 90 = down), with a shadow
+    (svg/parts/pencil.svg, in its own colours)."""
+    return (f'<g transform="rotate({_n(a)} {_n(x)} {_n(y)})" filter="url(#sh)"><use href="parts/pencil.svg#pencil" '
+            f'x="{_n(x-238*s)}" y="{_n(y-17*s)}" width="{_n(240*s)}" height="{_n(34*s)}"/></g>')
 
 def rocket_part(x,y,s=1):
     """An orange rocket in its own colours, pointing up, centred at x y with the nose at y-50*s

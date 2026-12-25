@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="34" viewBox="-238 -17 240 34">
+  <!-- A pencil lying straight, pointing right, with its tip at 0 0: a dark blue body, an orange eraser at the left
+       and a dark point. Its colours are part of the drawing: color on the <use> doesn't change them.
+       Turn it with a transform on the <use> or around it; lib.pencil turns it around its tip. -->
+  <symbol id="pencil" viewBox="-238 -17 240 34" overflow="visible">
+    <rect x="-210" y="-15" width="168" height="30" rx="4" fill="#154273"/>
+    <rect x="-236" y="-15" width="34" height="30" rx="8" fill="#ec6624"/>
+    <path d="M-44 -15 L0 0 L-44 15Z" fill="#1f2d3d" stroke="#1f2d3d" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <use href="#pencil" x="-238" y="-17" width="240" height="34"/>
+</svg>

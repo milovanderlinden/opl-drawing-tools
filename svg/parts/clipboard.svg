@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="680" viewBox="-495 -351 990 680">
+  <!-- A clipboard: a frame 990 by 658 centred at 0 0, a board inset by 26, and a clip at the top.
+       Colour: color="…" for the frame, fill="…" for the board (white in lib.clipboard). The clip keeps its greys. -->
+  <symbol id="clipboard" viewBox="-495 -351 990 680" overflow="visible">
+    <rect x="-495" y="-329" width="990" height="658" rx="22" fill="currentColor"/>
+    <rect x="-469" y="-303" width="938" height="606" rx="8"/>
+    <rect x="-110" y="-351" width="222" height="64" rx="14" fill="#9aa7b5"/>
+    <rect x="-54" y="-340" width="108" height="22" rx="11" fill="#6a7886"/>
+  </symbol>
+  <use href="#clipboard" x="-495" y="-351" width="990" height="680" color="#8c8c8c" fill="#e6e6e6"/>
+</svg>
