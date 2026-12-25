@@ -382,7 +382,7 @@ def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
 
 def timer(x,y,minutes,r=40):
-    """A timer for 15 or 5 minutes (svg/parts/timer-15.svg, timer-5.svg), centred at x y with radius r, with a shadow."""
+    """A timer for 2, 5, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):

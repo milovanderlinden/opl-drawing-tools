@@ -1,6 +1,6 @@
 # Behavior-Driven Development: the header, the business side and a developer sharing one speech bubble with the
 # three steps of a scenario (given, when, then: orange keywords, as bars, not words) and a green check; and the
-# stages Discover, Formulate and Automate. Icons from Iconoir: user-bag, developer, check-circle-solid and check.
+# stages Discover, Formulate and Automate. Icons from Iconoir: user-bag, learning, check-circle-solid and check.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -9,7 +9,7 @@ from lib import *
 BIZ,DEV="#2c5a8c","#5b7fa6"
 
 # Header
-o=icon('user-bag',380,640,230,BIZ)+icon('developer',1220,640,230,DEV)
+o=icon('user-bag',380,640,230,BIZ)+icon('learning',1220,640,230,DEV)
 o+=('<g filter="url(#sh)"><path d="M584 250 H1016 Q1040 250 1040 274 V556 Q1040 580 1016 580 H900 L980 640 L820 580 '
     'H780 L620 640 L700 580 H584 Q560 580 560 556 V274 Q560 250 584 250Z" fill="#fff"/></g>')
 for i,(kw,l) in enumerate(((70,220),(56,180),(58,240))):
@@ -19,7 +19,7 @@ o+=ok(1040,560,54)
 header('behavior-driven-development-illustration',o)
 
 # Discover: the business side and the developer explore examples on sticky notes.
-o=icon('user-bag',80,200,96,BIZ)+icon('developer',320,200,96,DEV)
+o=icon('user-bag',80,200,96,BIZ)+icon('learning',320,200,96,DEV)
 for i,row in enumerate(((Y,BL,BL),(LG,LG,PK))):
     for j,c in enumerate(row): o+=sticky(152+j*50,62+i*52,c,0,0,44,44)
 stage('behavior-driven-development-discover',o)
