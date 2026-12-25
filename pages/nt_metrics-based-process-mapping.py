@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; LANE=("#9bd37a","#9ec5ff","#c9b6ff")
-def sn(x,y,c,s=1,r=0): return f'<rect x="{x-30*s:.0f}" y="{y-24*s:.0f}" width="{60*s:.0f}" height="{48*s:.0f}" rx="{4*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,c,s=1,r=0): return sticky(x,y,c,r,0,60*s,48*s,shadow=False,border="#00000022")
 def metrics(x,y,s=1): # small metric strip under a step: four coloured dots
     return ''.join(f'<rect x="{x-28*s+k*15*s:.0f}" y="{y:.0f}" width="{11*s:.0f}" height="{11*s:.0f}" rx="{2*s:.0f}" fill="{c}"/>' for k,c in enumerate((B,OR,P,G)))
 def lanes(x0,y0,w,n,lh,steps,s=1,bad=None):

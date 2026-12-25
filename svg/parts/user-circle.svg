@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a person in a circle, in lines: the "user-circle" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/user-circle.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="user-circle" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M7 18V17C7 14.2386 9.23858 12 12 12V12C14.7614 12 17 14.2386 17 17V18" stroke="currentColor" stroke-linecap="round"/>
+      <path d="M12 12C13.6569 12 15 10.6569 15 9C15 7.34315 13.6569 6 12 6C10.3431 6 9 7.34315 9 9C9 10.6569 10.3431 12 12 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/>
+    </g>
+  </symbol>
+  <use href="#user-circle" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>

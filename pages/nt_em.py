@@ -12,7 +12,7 @@ def head(cx,cy,r,s=1,w=10,fill="#fff",face=True):
         o+=f'<ellipse cx="{cx+r*.6:.0f}" cy="{cy-r*.38:.0f}" rx="{r*.06:.0f}" ry="{r*.13:.0f}" fill="{D}"/>'
         o+=f'<path d="M{cx-r*.92:.0f} {cy-r*.22:.0f} A{r*.24:.0f} {r*.24:.0f} 0 1 0 {cx-r*.92:.0f} {cy+r*.22:.0f}" fill="{fill}" stroke="{D}" stroke-width="{w}"/>'
     return o
-def sn(x,y,c,s=1,r=0): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{50*s:.0f}" height="{50*s:.0f}" rx="3" fill="{c}" transform="rotate({r} {x+25*s:.0f} {y+25*s:.0f})"/></g>'
+def sn(x,y,c,s=1,r=0): return sticky(x+25*s,y+25*s,c,r,0,50*s,50*s)
 def eye(x,y,s=1): return f'<path d="M{x-40*s:.0f} {y} Q{x} {y-34*s:.0f} {x+40*s:.0f} {y} Q{x} {y+34*s:.0f} {x-40*s:.0f} {y}Z" fill="#fff" stroke="{D}" stroke-width="{7*s:.0f}"/><circle cx="{x}" cy="{y}" r="{12*s:.0f}" fill="{D}"/>'
 def ear(x,y,s=1): return f'<path d="M{x+14*s:.0f} {y+34*s:.0f} C{x-30*s:.0f} {y+40*s:.0f} {x-30*s:.0f} {y-40*s:.0f} {x+6*s:.0f} {y-40*s:.0f} C{x+40*s:.0f} {y-40*s:.0f} {x+40*s:.0f} {y-6*s:.0f} {x+18*s:.0f} {y+4*s:.0f}" fill="none" stroke="{D}" stroke-width="{8*s:.0f}" stroke-linecap="round"/>'
 def hand(x,y,s=1): return f'<rect x="{x-24*s:.0f}" y="{y-4*s:.0f}" width="{48*s:.0f}" height="{40*s:.0f}" rx="{12*s:.0f}" fill="{D}"/>'+''.join(f'<rect x="{x+(-24+k*13)*s:.0f}" y="{y-34*s:.0f}" width="{10*s:.0f}" height="{36*s:.0f}" rx="{5*s:.0f}" fill="{D}"/>' for k in range(4))+f'<rect x="{x+20*s:.0f}" y="{y-6*s:.0f}" width="{26*s:.0f}" height="{10*s:.0f}" rx="{5*s:.0f}" fill="{D}" transform="rotate(-35 {x+22*s:.0f} {y})"/>'

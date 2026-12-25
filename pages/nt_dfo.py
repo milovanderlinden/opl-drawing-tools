@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 BLUE="#9ec9f0"; PINK=PK
-def sn(x,y,c,s=1,r=0): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{46*s:.0f}" height="{46*s:.0f}" rx="3" fill="{c}" transform="rotate({r} {x+23*s:.0f} {y+23*s:.0f})"/></g>'
+def sn(x,y,c,s=1,r=0): return sticky(x+23*s,y+23*s,c,r,0,46*s,46*s)
 def zone(x,y,w,h,hc,icon):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#fff"/></g>'
     o+=f'<rect x="{x}" y="{y}" width="{w}" height="14" rx="7" fill="{hc}"/>'

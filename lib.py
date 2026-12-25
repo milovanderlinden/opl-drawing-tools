@@ -31,6 +31,11 @@ def st(w=7,c=B): return f'fill="none" stroke="{c}" stroke-width="{w}" stroke-lin
 def svg(w,h,body,bg=True,white=False):
     g='<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#f5f7f9"/></linearGradient>'
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><defs>{SH}{AH}{g}</defs>'+(f'<rect width="{w}" height="{h}" fill="url(#bg)"/>' if bg else (f'<rect width="{w}" height="{h}" fill="#fff"/>' if white else ''))+body+'</svg>'
+def save_webp(png,out):
+    """Save a rendered PNG as WebP: with its transparency if it has any (icon images), otherwise as RGB."""
+    im=Image.open(png)
+    if 'A' in im.getbands() and im.getchannel('A').getextrema()[0]<255: im.save(out,'WEBP',quality=88,method=6)
+    else: im.convert('RGB').save(out,'WEBP',quality=88,method=6)
 def kept(name):
     """True if svg/<name>.svg exists. A page script never overwrites a drawing: its SVG may have been edited
     by hand. To draw it again from code, delete the SVG first; to render an edited SVG, use render-svg.py."""
@@ -40,7 +45,7 @@ def kept(name):
 def render(name,s,out):
     if kept(name): return
     open(SVG+name+'.svg','w').write(s); subprocess.run(['rsvg-convert',SVG+name+'.svg','-o',S+name+'.png'],check=True)
-    Image.open(S+name+'.png').convert('RGB').save(out,quality=88,method=6)
+    save_webp(S+name+'.png',out)
 def t(x,y,s,fs,col=B,bold=False,anchor="middle",font=F):
     return f'<text x="{x:.1f}" y="{y:.1f}" {font} font-size="{fs}"{" font-weight=\"bold\"" if bold else ""} fill="{col}" text-anchor="{anchor}">{s.replace("&","&amp;")}</text>'
 def tl(x,y,lines,fs,col=B,bold=False,anchor="middle",lh=1.2):
@@ -86,8 +91,8 @@ def flask(x,y,s=1,c=G):
 def screen(x,y,w,h):
     return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{B}"/></g><rect x="{x+12}" y="{y+12}" width="{w-24}" height="{h-24}" rx="6" fill="#fff"/>'
 def person(x,y,s=1,c=SKIN[0]):
-    """A person with the head's centre at x y (svg/parts/person.svg)."""
-    return part('person',x-36*s,y-22*s,72*s,102*s,c)
+    """A person with the head's centre at x y (svg/parts/user.svg, the Iconoir user)."""
+    return part('user',x-36*s,y-22*s,72*s,102*s,c)
 def spark(x,y,w,h,vals,c,mark=None):
     n=len(vals); pts=' '.join(f'{x+w*i/(n-1):.0f},{y+h-h*v:.0f}' for i,v in enumerate(vals))
     o=f'<polyline points="{pts}" {st(5,c)}/>'
@@ -189,7 +194,9 @@ def toggle(x,y,on,s=1):
     c=G if on else "#9aa7b5"
     return f'<rect x="{x}" y="{y}" width="{90*s:.0f}" height="{48*s:.0f}" rx="{24*s:.0f}" fill="{c if on else "#e3e9f0"}" stroke="{c}" stroke-width="4"/><circle cx="{x+(66 if on else 24)*s:.0f}" cy="{y+24*s:.0f}" r="{17*s:.0f}" fill="#fff" stroke="{c}" stroke-width="3"/>'
 def group(x,y,c,s=1):
-    return person(x-28*s,y+6*s,.62*s,c)+person(x+28*s,y+6*s,.62*s,c)+person(x,y+14*s,.72*s,c)
+    """A group of people in colour c, where three overlapping people used to stand around x y
+    (svg/parts/group.svg, the Iconoir group)."""
+    return part('group',x-50.3*s,y-7.6*s,100.6*s,79.2*s,c)
 def window(x,y,w,h,star=True):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff"/></g><rect x="{x}" y="{y}" width="{w}" height="{h*.16:.0f}" rx="12" fill="{B}"/><rect x="{x}" y="{y+h*.1:.0f}" width="{w}" height="{h*.06:.0f}" fill="{B}"/>'
     o+=''.join(f'<circle cx="{x+w-24-k*22:.0f}" cy="{y+h*.08:.0f}" r="6" fill="#fff"/>' for k in range(3))
@@ -217,7 +224,9 @@ def thumb(x,y,up=True,s=1,c=B):
     r=0 if up else 180
     return f'<g transform="rotate({r} {x} {y})"><rect x="{x-22*s:.0f}" y="{y-4*s:.0f}" width="{14*s:.0f}" height="{34*s:.0f}" rx="{4*s:.0f}" fill="{c}"/><path d="M{x-4*s:.0f} {y-2*s:.0f} L{x+2*s:.0f} {y-30*s:.0f} Q{x+14*s:.0f} {y-32*s:.0f} {x+12*s:.0f} {y-14*s:.0f} L{x+10*s:.0f} {y-4*s:.0f} H{x+24*s:.0f} Q{x+32*s:.0f} {y-2*s:.0f} {x+28*s:.0f} {y+8*s:.0f} L{x+22*s:.0f} {y+28*s:.0f} Q{x+20*s:.0f} {y+32*s:.0f} {x+14*s:.0f} {y+32*s:.0f} H{x-4*s:.0f}Z" fill="{c}"/></g>'
 def note(x,y,w,h,c,r=0,lines=3):
-    return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{c}" transform="rotate({r} {x+w/2} {y+h/2})"/></g>'+''.join(f'<rect x="{x+w*.12:.0f}" y="{y+h*(.28+k*.2):.0f}" width="{w*[.65,.48,.56][k]:.0f}" height="{h*.08:.0f}" rx="4" fill="#fff" fill-opacity=".7"/>' for k in range(lines))
+    """A sticky note w by h at x y, turned r degrees, with 0, 2 or 3 white lines (the sticky-note parts)."""
+    if lines==1: lines=2
+    return sticky(x+w/2,y+h/2,c,r,lines,w,h,ink="#fff",ink_op=.7)
 def tube(x,y,s,c):
     return f'<rect x="{x-14*s:.0f}" y="{y}" width="{28*s:.0f}" height="{110*s:.0f}" rx="{14*s:.0f}" fill="#fff" stroke="{B}" stroke-width="{6*s:.1f}"/><path d="M{x-11*s:.0f} {y+55*s:.0f} H{x+11*s:.0f} V{y+96*s:.0f} A{11*s:.0f} {11*s:.0f} 0 0 1 {x-11*s:.0f} {y+96*s:.0f}Z" fill="{c}"/>'
 def snote(x,y,w,h,c,txt,fs=17,r=0):
@@ -240,9 +249,10 @@ def gitline(x,y,s=1,c=B,hi=None):
     for k,cx in enumerate((x-60*s,x,x+60*s)): o+=commit(cx,y,22*s,hi if (hi and k==2) else c)
     return o
 def mag(x,y,r=40,c=B):
-    """A magnifying glass with the lens centre at x y and lens radius r (svg/parts/magnifier.svg).
+    """A magnifying glass with the lens centre at x y and lens radius r (svg/parts/search.svg, the Iconoir search icon).
     The lens has no fill."""
-    return part('magnifier',x-1.11*r,y-1.11*r,2.76*r,2.76*r,c)
+    u=r/8
+    return part('search',x-11*u,y-11*u,24*u,24*u,c)
 def bell(x,y,s=1,c=R): return f'<path d="M{x-30*s:.0f} {y+20*s:.0f} Q{x-30*s:.0f} {y-34*s:.0f} {x} {y-36*s:.0f} Q{x+30*s:.0f} {y-34*s:.0f} {x+30*s:.0f} {y+20*s:.0f} L{x+40*s:.0f} {y+30*s:.0f} H{x-40*s:.0f}Z" fill="{c}"/><circle cx="{x}" cy="{y+40*s:.0f}" r="{9*s:.0f}" fill="{c}"/>'
 def code(x,y,s=1,c="#fff"): return f'<path d="M{x-20*s:.0f} {y-26*s:.0f} L{x-46*s:.0f} {y} L{x-20*s:.0f} {y+26*s:.0f} M{x+20*s:.0f} {y-26*s:.0f} L{x+46*s:.0f} {y} L{x+20*s:.0f} {y+26*s:.0f} M{x+8*s:.0f} {y-34*s:.0f} L{x-8*s:.0f} {y+34*s:.0f}" {st(9*s,c)}/>'
 def rocket(x,y,s=1,c="#fff"): return f'<path d="M{x} {y-50*s:.0f} Q{x+26*s:.0f} {y-20*s:.0f} {x+20*s:.0f} {y+26*s:.0f} H{x-20*s:.0f} Q{x-26*s:.0f} {y-20*s:.0f} {x} {y-50*s:.0f}Z M{x-20*s:.0f} {y+6*s:.0f} L{x-38*s:.0f} {y+34*s:.0f} H{x-20*s:.0f} M{x+20*s:.0f} {y+6*s:.0f} L{x+38*s:.0f} {y+34*s:.0f} H{x+20*s:.0f}" fill="{c}"/><circle cx="{x}" cy="{y-12*s:.0f}" r="{9*s:.0f}" fill="#000" fill-opacity=".25"/>'
@@ -296,9 +306,11 @@ def map_marker(x,y,s=1,c=B):
     """A map marker with a white hole and a drop shadow, the hole 14*s above x y and the tip at y+80*s
     (svg/parts/map-marker.svg)."""
     return '<g filter="url(#sh)">'+part('map-marker',x-60*s,y-81*s,120*s,161*s,c)+'</g>'
-def lightbulb(x,y,s=1):
-    """A lightbulb in its own colours, the glass centred at x y with radius 36*s (svg/parts/lightbulb.svg)."""
-    return f'<use href="parts/lightbulb.svg#lightbulb" x="{_n(x-38.5*s)}" y="{_n(y-38.5*s)}" width="{_n(77*s)}" height="{_n(96.5*s)}"/>'
+def lightbulb(x,y,s=1,c="#d9a400"):
+    """A light bulb, the Iconoir light-bulb (svg/parts/light-bulb.svg), in colour c, with the centre of its glass at x y
+    and the glass about 65*s wide."""
+    u=5.4*s
+    return part('light-bulb',x-12*u,y-8.6*u,24*u,24*u,c)
 def cogs(x,y,s=1):
     """Three cogs in their own colours, orange, green and blue, around x y (svg/parts/cogs.svg)."""
     return f'<use href="parts/cogs.svg#cogs" x="{_n(x+(-60.6)*s)}" y="{_n(y+(-66.5)*s)}" width="{_n(126.8*s)}" height="{_n(127*s)}"/>'
@@ -307,12 +319,16 @@ def cogs_mono(x,y,s=1,c=B,hole="#fff"):
     (svg/parts/cogs-mono.svg). hole is the colour of their holes. cogs() draws three in fixed colours."""
     return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c,hole)
 
-def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None):
-    """A sticky note w by h centred at cx cy, turned r degrees, with 2, 3 or 4 lines of writing and a shadow
-    (svg/parts/sticky-note.svg, sticky-note-two.svg, sticky-note-four.svg). op makes it see-through."""
-    name={2:'sticky-note-two',3:'sticky-note',4:'sticky-note-four'}[lines]
-    o=f' opacity="{op}"' if op is not None else ''
-    return f'<g transform="rotate({r} {_n(cx)} {_n(cy)})" filter="url(#sh)"{o}>'+part(name,cx-w/2,cy-h/2,w,h,c)+'</g>'
+def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None,ink="#000",ink_op=.28,shadow=True,border=None,bw=2):
+    """A sticky note w by h centred at cx cy, turned r degrees, with 0, 2, 3 or 4 lines of writing and a shadow
+    (svg/parts/sticky-note.svg, sticky-note-two, sticky-note-four, sticky-note-blank). The lines are ink at
+    ink_op (a dark shade by default; lib.note uses white at .7). op makes the whole note see-through.
+    shadow=False leaves the shadow out; border gives it an outline bw wide in that colour."""
+    name={0:'sticky-note-blank',2:'sticky-note-two',3:'sticky-note',4:'sticky-note-four'}[lines]
+    o=(f' opacity="{op}"' if op is not None else '')+(' filter="url(#sh)"' if shadow else '')
+    b=f' stroke="{border}" stroke-width="{bw}"' if border else ''
+    u=part(name,cx-w/2,cy-h/2,w,h,c,ink)[:-2]+f' fill-opacity="{ink_op}"{b}/>'
+    return f'<g transform="rotate({_n(r)} {_n(cx)} {_n(cy)})"{o}>'+u+'</g>'
 def votes(x,y,n,r=6,gap=15,per=4,c=R):
     """n voting dots in rows of per, the first row starting at x y and further rows above it."""
     return ''.join(f'<circle cx="{_n(x+(k%per)*gap)}" cy="{_n(y-(k//per)*gap)}" r="{r}" fill="{c}" stroke="#fff" stroke-width="{r/3:.1f}"/>' for k in range(n))
@@ -327,21 +343,26 @@ def pencil(x,y,a=0,s=1):
     return (f'<g transform="rotate({_n(a)} {_n(x)} {_n(y)})" filter="url(#sh)"><use href="parts/pencil.svg#pencil" '
             f'x="{_n(x-238*s)}" y="{_n(y-17*s)}" width="{_n(240*s)}" height="{_n(34*s)}"/></g>')
 
-def rocket_part(x,y,s=1):
-    """An orange rocket in its own colours, pointing up, centred at x y with the nose at y-50*s
-    (svg/parts/rocket.svg). lib.rocket draws one in any single colour."""
-    return f'<use href="parts/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}"/>'
+def icon(name,x,y,w=72,c=B):
+    """An icon from svg/parts/<name>.svg (such as the Iconoir icons community, tools, refresh-double, computer,
+    multi-bubble, bank), w wide and centred at x y, in colour c."""
+    return part(name,x-w/2,y-w/2,w,w,c)
+
+def rocket_part(x,y,s=1,c=R):
+    """A rocket in lines, pointing up, in a box 76*s by 84*s centred at x y with the nose at y-50*s
+    (svg/parts/rocket.svg, the Iconoir rocket). c is its colour. lib.rocket draws a filled one."""
+    return f'<use href="parts/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}" color="{c}"/>'
 def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base="#3f5f80",shadow=False):
     """An open laptop, the lid centred at x y, 180*s by 120*s, with the lid in c, the screen in screen
     and the base in base (svg/parts/laptop.svg)."""
     u=part('laptop',x-110*s,y-60*s,220*s,138*s,c,screen,base)
     return f'<g filter="url(#sh)">{u}</g>' if shadow else u
 def question_circle(x,y,r,c=B):
-    """A circle with a white question mark, centre x y, radius r (svg/parts/question-circle.svg)."""
-    return part('question-circle',x-r,y-r,2*r,2*r,c)
+    """A circle with a white question mark, centre x y, radius r (svg/parts/help-circle-solid.svg)."""
+    return part('help-circle-solid',x-r,y-r,2*r,2*r,c)
 def plus_circle(x,y,r,c=G):
-    """A circle with a white plus, centre x y, radius r (svg/parts/plus-circle.svg)."""
-    return part('plus-circle',x-r,y-r,2*r,2*r,c)
+    """A circle with a white plus, centre x y, radius r (svg/parts/plus-circle-solid.svg)."""
+    return part('plus-circle-solid',x-r,y-r,2*r,2*r,c)
 def excl(x,y,r,c=P):
     """A circle with a white exclamation mark, centre x y, radius r (svg/parts/alert-circle.svg)."""
     return part('alert-circle',x-r,y-r,2*r,2*r,c)
@@ -426,6 +447,9 @@ def fitstage(name,body,margin=16):
     stage(name,f'<g transform="translate(200 130) scale({sc:.3f}) translate({-cx:.1f} {-cy:.1f})">{body}</g>')
 def panel(name,body,w=1200,h=800,white=True): render('pn_'+name,svg(w,h,body,bg=not white,white=white),f'static/images/{name}.webp')
 def header(name,body): render('hd_'+name,svg(1600,1000,body),f'static/images/{name}.webp')
+def icon_image(name,body,size=240):
+    """A square icon image on a transparent background (svg/ic_<name>.svg), such as the element icons of a page."""
+    render('ic_'+name,svg(size,size,body,bg=False),f'static/images/{name}.webp')
 def safe(body,s=1.0,cx=800,cy=500):
     return f'<g transform="translate({cx} {cy}) scale({s}) translate({-cx} {-cy})">{body}</g>'
 

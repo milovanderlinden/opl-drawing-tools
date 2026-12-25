@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a compass, in lines: the "compass" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/compass.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="compass" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M10.5857 10.5857L16.9496 7.0502L13.4141 13.4142L7.05012 16.9497L10.5857 10.5857Z" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#compass" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>

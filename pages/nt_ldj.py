@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; GN="#8bd17c"; RD="#f4a3a3"; YE="#ffe27a"; DOT="#d6177a"
-def note(x,y,c,w=90,h=70,rot=0): return f'<g transform="rotate({rot} {x+w/2} {y+h/2})" filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{c}"/></g>'
+def note(x,y,c,w=90,h=70,rot=0): return sticky(x+w/2,y+h/2,c,rot,0,w,h)
 # header: bolt in centre, green notes left (working), pink notes right (problems), dots on two
 o=''
 for (x,y,r) in ((470,260,-6),(560,330,4),(470,420,3),(560,500,-5),(480,590,6)): o+=note(x,y,GN,100,78,r)

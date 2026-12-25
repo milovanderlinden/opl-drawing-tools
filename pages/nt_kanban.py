@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; LINE="#c7d3df"
-def note(x,y,c,w=80,h=60): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{c}"/></g>'
+def note(x,y,c,w=80,h=60): return sticky(x+w/2,y+h/2,c,0,0,w,h)
 def dots(x,y,n,c=D,r=9,g=26): return ''.join(f'<circle cx="{x+i*g}" cy="{y}" r="{r}" fill="{c}"/>' for i in range(n))
 def barrier(x,y,s=1):
     o=f'<rect x="{x-6*s}" y="{y}" width="{12*s}" height="{70*s}" fill="{D}"/><rect x="{x+94*s}" y="{y}" width="{12*s}" height="{70*s}" fill="{D}"/>'

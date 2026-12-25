@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="84" viewBox="-50 -42 100 84">
   <!-- A sticky note 100 by 84 centred at 0 0, with two lines of writing.
-       Colour: color="…" for the note; the lines are a dark shade of it. Variants: sticky-note (three lines),
-       sticky-note-two and sticky-note-four. lib.sticky turns it, gives it a shadow and can stretch it to any width and height. -->
+       Colour: color="…" for the note; stroke="…" on the <use> gives it a border (lib.sticky border=…).
+       The lines take fill="…" and fill-opacity="…" from the <use> (lib.sticky: dark at .28, or ink="#fff" at .7).
+       Variants: sticky-note (three lines), sticky-note-two, sticky-note-four and sticky-note-blank.
+       lib.sticky turns it, gives it a shadow and can stretch it to any width and height. -->
   <symbol id="sticky-note-two" viewBox="-50 -42 100 84" preserveAspectRatio="none" overflow="visible">
-    <rect x="-50" y="-42" width="100" height="84" rx="5" fill="currentColor"/>
-    <rect x="-36" y="-16" width="62" height="7" rx="3.5" fill="#000" fill-opacity=".28"/>
-    <rect x="-36" y="3" width="44" height="7" rx="3.5" fill="#000" fill-opacity=".28"/>
+    <rect x="-50" y="-42" width="100" height="84" rx="5" fill="currentColor" fill-opacity="1" vector-effect="non-scaling-stroke"/>
+    <rect x="-36" y="-16" width="62" height="7" rx="3.5" stroke="none"/>
+    <rect x="-36" y="3" width="44" height="7" rx="3.5" stroke="none"/>
   </symbol>
-  <use href="#sticky-note-two" x="-50" y="-42" width="100" height="84" color="#8c8c8c"/>
+  <use href="#sticky-note-two" x="-50" y="-42" width="100" height="84" color="#8c8c8c" fill="#000" fill-opacity=".28"/>
 </svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a building with columns, for governance, in lines: the "bank" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/bank.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="bank" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M3 9.5L12 4L21 9.5" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5 20H19" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 9L14 9" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 17L6 12" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 17L10 12" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 17L14 12" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M18 17L18 12" stroke="currentColor"  stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#bank" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>

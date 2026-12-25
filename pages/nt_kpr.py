@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; RED="#e5484d"; ORG="#f59e0b"; GRN="#22a845"; BLU="#5aa9f0"
-def note(x,y,c,w=80,h=60): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}"/></g>'
+def note(x,y,c,w=80,h=60): return sticky(x+w/2,y+h/2,c,0,0,w,h)
 def moon(x,y,r,c="#f6d365"): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/><circle cx="{x+r*.45:.0f}" cy="{y-r*.3:.0f}" r="{r*.85:.0f}" fill="#2b3a6a"/>'
 def sun(x,y,r,c="#f6b93b"):
     import math

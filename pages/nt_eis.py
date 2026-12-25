@@ -23,7 +23,7 @@ o=matrix(480,180,640,640,1.25)
 header('eisenhower-box-or-urgent-important-matrix-illustration',o)
 
 # panel: brain dump sorted into the matrix
-def note_(x,y,c,r=0,icon=''): return f'<g transform="rotate({r} {x+45} {y+45})"><g filter="url(#sh)"><rect x="{x}" y="{y}" width="90" height="90" rx="4" fill="{c}"/></g>{icon}</g>'
+def note_(x,y,c,r=0,icon=''): return f'<g transform="rotate({r} {x+45} {y+45})">{sticky(x+45,y+45,c,0,0,90,90)}{icon}</g>'
 def bug(x,y): return f'<ellipse cx="{x}" cy="{y+4}" rx="18" ry="24" fill="{D}"/><circle cx="{x}" cy="{y-24}" r="11" fill="{D}"/>'+''.join(f'<path d="M{x-16} {y+d} L{x-32} {y+d-6} M{x+16} {y+d} L{x+32} {y+d-6}" {st(5,D)}/>' for d in (-6,6,18))
 def mapi(x,y): return f'<path d="M{x-30} {y-22} L{x-10} {y-30} L{x+10} {y-22} L{x+30} {y-30} V{y+24} L{x+10} {y+32} L{x-10} {y+24} L{x-30} {y+32}Z" fill="#fff" stroke="{D}" stroke-width="5" stroke-linejoin="round"/><path d="M{x-10} {y-30} V{y+24} M{x+10} {y-22} V{y+32}" {st(4,D)}/>'
 def env(x,y): return f'<rect x="{x-30}" y="{y-20}" width="60" height="42" rx="4" fill="#fff" stroke="{D}" stroke-width="5"/><path d="M{x-28} {y-18} L{x} {y+4} L{x+28} {y-18}" fill="none" stroke="{D}" stroke-width="5" stroke-linejoin="round"/>'

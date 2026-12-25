@@ -1,9 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="57" height="101" viewBox="-27.5 -55.5 57 100.5">
-  <!-- A question mark without a circle, with 0 0 on its stem: the curve's top is at y -50, the dot's centre at 0 38.
+  <!-- A question mark without a circle, in lines: the "question-mark" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/question-mark.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box:
+       the viewBox is cut to the mark, so it fills the box of 57 by 100.5 that lib.qmark places.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
        Colour: color="…" for the mark. -->
-  <symbol id="question-mark" viewBox="-27.5 -55.5 57 100.5" overflow="visible">
-    <path d="M-22 -22 Q-22 -50 0 -50 Q24 -50 24 -26 Q24 -10 6 -2 Q0 2 0 14" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="0" cy="38" r="7" fill="currentColor"/>
+  <symbol id="question-mark" viewBox="7.15 3.75 9 16.01" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M7.90039 8.07954C7.90039 3.30678 15.4004 3.30682 15.4004 8.07955C15.4004 11.4886 11.9913 10.8067 11.9913 14.8976" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 19.01L12.01 18.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </symbol>
   <use href="#question-mark" x="-27.5" y="-55.5" width="57" height="100.5" color="#8c8c8c"/>
 </svg>

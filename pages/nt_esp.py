@@ -6,7 +6,7 @@ def star(x,y,r,c=Y):
     return f'<polygon points="{pts}" fill="{c}" stroke="#d9a400" stroke-width="{max(2,r/12):.0f}" stroke-linejoin="round"/>'
 def compass(x,y,r,c="#fff"):
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{c}" stroke-width="{r*.14:.0f}"/><path d="M{x} {y-r*.75:.0f} L{x+r*.22:.0f} {y} L{x} {y+r*.75:.0f} L{x-r*.22:.0f} {y}Z" fill="{c}"/><path d="M{x} {y-r*.75:.0f} L{x+r*.22:.0f} {y} L{x-r*.22:.0f} {y}Z" fill="{R}"/>'
-def notes(x,y,s=1): return ''.join(f'<rect x="{x+(k%3)*30*s:.0f}" y="{y+(k//3)*30*s:.0f}" width="{24*s:.0f}" height="{24*s:.0f}" rx="3" fill="{[Y,PK,LG,OR,BL,Y][k]}"/>' for k in range(6))
+def notes(x,y,s=1): return ''.join(sticky(x+(k%3)*30*s+12*s,y+(k//3)*30*s+12*s,[Y,PK,LG,OR,BL,Y][k],0,0,24*s,24*s,shadow=False) for k in range(6))
 def iceberg(cx,wl,s=1,full=True):
     # tip above waterline wl, big body below
     P=lambda pts:' '.join(f'{cx+a*s:.0f},{wl+b*s:.0f}' for a,b in pts)

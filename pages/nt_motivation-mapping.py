@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; HT="#e8577a"; RD="#d6334a"
-def sn(x,y,s=1,c=Y,r=0): return f'<rect x="{x-24*s:.0f}" y="{y-24*s:.0f}" width="{48*s:.0f}" height="{48*s:.0f}" rx="{4*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,s=1,c=Y,r=0): return sticky(x,y,c,r,0,48*s,48*s,shadow=False,border="#00000022")
 def heart(x,y,s=1,c=HT): return f'<path d="M{x} {y+28*s:.0f} C{x-50*s:.0f} {y-6*s:.0f} {x-30*s:.0f} {y-42*s:.0f} {x} {y-18*s:.0f} C{x+30*s:.0f} {y-42*s:.0f} {x+50*s:.0f} {y-6*s:.0f} {x} {y+28*s:.0f}Z" fill="{c}"/>'
 def target(x,y,r,c=RD): return ''.join(f'<circle cx="{x}" cy="{y}" r="{r*f:.0f}" fill="{c if k%2==0 else "#fff"}"/>' for k,f in enumerate((1,.7,.4)))
 def globe(x,y,r,c=B): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{c}" stroke-width="{r*.12:.0f}"/><ellipse cx="{x}" cy="{y}" rx="{r*.45:.0f}" ry="{r}" fill="none" stroke="{c}" stroke-width="{r*.08:.0f}"/><path d="M{x-r} {y} H{x+r} M{x-r*.85:.0f} {y-r*.5:.0f} H{x+r*.85:.0f} M{x-r*.85:.0f} {y+r*.5:.0f} H{x+r*.85:.0f}" {st(r*.08,c)}/>'

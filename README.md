@@ -52,14 +52,14 @@ Then commit the SVG here and the image in the website. A drawing changed by hand
 
 ### Shared parts
 
-Shapes that many drawings use live once in `svg/parts/`, as a `<symbol>` in a file of their own, such as `person.svg`, `magnifier.svg`, `check-circle.svg` and `rocket.svg`. A drawing links to a part instead of holding its own copy, and sets the part's colour and size on the link:
+Shapes that many drawings use live once in `svg/parts/`, as a `<symbol>` in a file of their own, such as `user.svg`, `search.svg`, `check-circle.svg` and `rocket.svg`. A drawing links to a part instead of holding its own copy, and sets the part's colour and size on the link:
 
 ```xml
-<use href="parts/person.svg#person" x="64" y="78" width="72" height="102" color="#ec6624"/>
-<use href="parts/magnifier.svg#magnifier" x="156" y="156" width="110" height="110" color="#154273"/>
+<use href="parts/user.svg#user" x="64" y="78" width="72" height="102" color="#ec6624"/>
+<use href="parts/search.svg#search" x="156" y="156" width="110" height="110" color="#154273"/>
 ```
 
-`color` is the part's main colour; `fill` can set a second colour for a part that has one. Some parts, such as `rocket.svg`, `fire.svg`, `cogs.svg` and `lightbulb.svg`, keep their own colours, and `color` doesn't change them. Each part file says how it is coloured. The functions in `lib.py`, such as `person`, `mag`, `ok` and `rocket_part`, write these links. When you change a part, `render-svg.py --changed`, or `render-svg.py --part person`, renders every drawing that uses it again.
+`color` is the part's main colour; `fill` can set a second colour for a part that has one. Some parts, such as `fire.svg` and `cogs.svg`, keep their own colours, and `color` doesn't change them. Each part file says how it is coloured. The functions in `lib.py`, such as `person`, `mag`, `ok` and `rocket_part`, write these links. When you change a part, `render-svg.py --changed`, or `render-svg.py --part person`, renders every drawing that uses it again.
 
 `rsvg-convert` follows a link only to a file in the drawing's own folder or below, so a drawing rendered elsewhere needs `lib.embed_parts`, which copies the symbols into the drawing.
 
@@ -69,4 +69,4 @@ Rendering needs Python 3 with [Pillow](https://pypi.org/project/pillow/), and `r
 
 ### Third-party artwork
 
-The Kanban Picture stage drawings (`pages/nt_kp.py`, `svg/st_kanban-picture-*.svg`) contain emoji images from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, licensed under the [Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE). The script fetches them at a fixed commit, and removes editor metadata so that they render with `rsvg-convert`. Some emojis are mirrored so they face the same way as in the Kanban Picture; the artwork is otherwise unchanged. All other drawings are made in this repository.
+The Kanban Picture stage drawings (`pages/nt_kp.py`, `svg/st_kanban-picture-*.svg`) contain emoji images from [Noto Emoji](https://github.com/googlefonts/noto-emoji) by Google, licensed under the [Apache License 2.0](https://github.com/googlefonts/noto-emoji/blob/main/LICENSE). The script fetches them at a fixed commit, and removes editor metadata so that they render with `rsvg-convert`. Some emojis are mirrored so they face the same way as in the Kanban Picture; the artwork is otherwise unchanged. The parts `rocket.svg`, `user.svg`, `group.svg`, `plus-circle-solid.svg`, `help-circle-solid.svg`, `minus-circle-solid.svg`, `tools.svg`, `refresh-double.svg`, `community.svg`, `computer.svg`, `multi-bubble.svg`, `bank.svg`, `heart.svg`, `star.svg`, `star-solid.svg`, `globe.svg`, `shop.svg`, `cube.svg`, `settings.svg`, `light-bulb.svg`, `shield-check.svg`, `clipboard-check.svg`, `question-mark.svg`, `user-circle.svg`, `puzzle.svg`, `network.svg`, `compass.svg`, `search.svg`, `graph-up.svg` and `refresh.svg` in `svg/parts/` are the icons of the same name from [Iconoir](https://github.com/iconoir-icons/iconoir) by Luca Burgio (a name ending in `-solid` is from its solid set, the others from its regular set), licensed under the MIT License; the notice is in `svg/parts/LICENSE-iconoir.txt`. All other drawings and parts are made in this repository.

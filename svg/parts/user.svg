@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="102" viewBox="-36 -22 72 102">
+  <!-- A person, in lines: the "user" icon from Iconoir (https://github.com/iconoir-icons/iconoir,
+       icons/regular/user.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d), unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       The box is that of the earlier person part: the head's centre is at 0 0 with radius 22 (the icon's 4, scaled 5.5).
+       Colour: color="…" for the lines. -->
+  <symbol id="user" viewBox="5.4545 4 13.0909 18.5455" overflow="visible">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20"/>
+      <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z"/>
+    </g>
+  </symbol>
+  <use href="#user" x="-36" y="-22" width="72" height="102" color="#8c8c8c"/>
+</svg>

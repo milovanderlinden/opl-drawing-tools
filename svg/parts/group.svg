@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="101" height="79" viewBox="0.25 2.25 23.5 18.5">
+  <!-- A group of people, in lines: the "group" icon from Iconoir (https://github.com/iconoir-icons/iconoir,
+       icons/regular/group.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d), unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.group places it where three overlapping people used to stand. -->
+  <symbol id="group" viewBox="0.25 2.25 23.5 18.5" overflow="visible">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 20V19C1 15.134 4.13401 12 8 12V12C11.866 12 15 15.134 15 19V20"/>
+      <path d="M13 14V14C13 11.2386 15.2386 9 18 9V9C20.7614 9 23 11.2386 23 14V14.5"/>
+      <path d="M8 12C10.2091 12 12 10.2091 12 8C12 5.79086 10.2091 4 8 4C5.79086 4 4 5.79086 4 8C4 10.2091 5.79086 12 8 12Z"/>
+      <path d="M18 9C19.6569 9 21 7.65685 21 6C21 4.34315 19.6569 3 18 3C16.3431 3 15 4.34315 15 6C15 7.65685 16.3431 9 18 9Z"/>
+    </g>
+  </symbol>
+  <use href="#group" x="0.25" y="2.25" width="23.5" height="18.5" color="#8c8c8c"/>
+</svg>

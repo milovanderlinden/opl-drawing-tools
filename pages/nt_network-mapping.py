@@ -7,7 +7,7 @@ def star(x,y,r,c=Y):
     return f'<polygon points="{pts}" fill="{c}"/>'
 def pnote(x,y,c,r=0,s=1,sk=SKIN[0]):
     w=96*s
-    return f'<g transform="rotate({r} {x} {y})"><g filter="url(#sh)"><rect x="{x-w/2:.0f}" y="{y-w/2:.0f}" width="{w:.0f}" height="{w:.0f}" rx="6" fill="{c}"/></g>'+person(x,y-10*s,.55*s,sk)+'</g>'
+    return f'<g transform="rotate({r} {x} {y})">'+sticky(x,y,c,0,0,w,w)+person(x,y-10*s,.55*s,sk)+'</g>'
 def icon(k,x,y,s=1):
     return [heart(x,y,1.1*s), star(x,y,18*s), f'<circle cx="{x}" cy="{y}" r="{14*s:.0f}" fill="{G}"/><path d="M{x-14*s:.0f} {y} H{x+14*s:.0f} M{x} {y-14*s:.0f} V{y+14*s:.0f}" {st(3*s,"#fff")}/>', f'<path d="M{x-14*s:.0f} {y+10*s:.0f} L{x} {y-14*s:.0f} L{x+14*s:.0f} {y+10*s:.0f}Z" fill="{B}"/>', f'<circle cx="{x}" cy="{y}" r="{13*s:.0f}" fill="{OR}"/>'][k%5]
 def net(nodes,edges,s=1,lw=5):

@@ -70,10 +70,10 @@
        stroke="#154273"
        stroke-width="6"
        id="circle4" />
-    <use href="parts/question-circle.svg#question-circle" x="738" y="398" width="124" height="124" color="#154273"/>
-    <use href="parts/person.svg#person" x="438" y="600.44" width="64" height="90.67" color="#5d7a99"/>
-    <use href="parts/person.svg#person" x="1098" y="600.44" width="64" height="90.67" color="#8aa2bb"/>
-    <use href="parts/person.svg#person" x="428" y="310.44" width="64" height="90.67" color="#3f5f80"/>
-    <use href="parts/person.svg#person" x="1108" y="310.44" width="64" height="90.67" color="#7d93ab"/>
+    <use href="parts/help-circle-solid.svg#help-circle-solid" x="738" y="398" width="124" height="124" color="#154273"/>
+    <use href="parts/user.svg#user" x="438" y="600.44" width="64" height="90.67" color="#5d7a99"/>
+    <use href="parts/user.svg#user" x="1098" y="600.44" width="64" height="90.67" color="#8aa2bb"/>
+    <use href="parts/user.svg#user" x="428" y="310.44" width="64" height="90.67" color="#3f5f80"/>
+    <use href="parts/user.svg#user" x="1108" y="310.44" width="64" height="90.67" color="#7d93ab"/>
   </g>
 </svg>

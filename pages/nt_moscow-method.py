@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; QC=("#3b3a72","#2a9d8f","#f39a1e","#e5604f")
-def sn(x,y,s=1,c="#fff3a8",r=0): return f'<rect x="{x-24*s:.0f}" y="{y-24*s:.0f}" width="{48*s:.0f}" height="{48*s:.0f}" rx="{4*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,s=1,c="#fff3a8",r=0): return sticky(x,y,c,r,0,48*s,48*s,shadow=False,border="#00000022")
 def quads(x,y,size,notes=(5,3,2,2),s=1,icons=None):
     h=size/2; o=''
     pos=[(x,y),(x+h,y),(x,y+h),(x+h,y+h)]

@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; MP="#7c4dff"; MG="#2f9e44"; HT="#e8577a"
-def sn(x,y,c,s=1,r=0): return f'<rect x="{x-24*s:.0f}" y="{y-24*s:.0f}" width="{48*s:.0f}" height="{48*s:.0f}" rx="{5*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,c,s=1,r=0): return sticky(x,y,c,r,0,48*s,48*s,shadow=False,border="#00000022")
 def heart(x,y,s=1,c=HT): return f'<path d="M{x} {y+28*s:.0f} C{x-50*s:.0f} {y-6*s:.0f} {x-30*s:.0f} {y-42*s:.0f} {x} {y-18*s:.0f} C{x+30*s:.0f} {y-42*s:.0f} {x+50*s:.0f} {y-6*s:.0f} {x} {y+28*s:.0f}Z" fill="{c}"/>'
 def bulb(x,y,s=1): return f'<circle cx="{x}" cy="{y-8*s:.0f}" r="{24*s:.0f}" fill="{Y}" stroke="#d9a400" stroke-width="{4*s:.0f}"/><rect x="{x-11*s:.0f}" y="{y+14*s:.0f}" width="{22*s:.0f}" height="{14*s:.0f}" rx="{3*s:.0f}" fill="#9aa7b5"/>'
 def book(x,y,s=1,c=B): return f'<path d="M{x} {y-22*s:.0f} Q{x-20*s:.0f} {y-32*s:.0f} {x-40*s:.0f} {y-24*s:.0f} V{y+26*s:.0f} Q{x-20*s:.0f} {y+18*s:.0f} {x} {y+28*s:.0f} Q{x+20*s:.0f} {y+18*s:.0f} {x+40*s:.0f} {y+26*s:.0f} V{y-24*s:.0f} Q{x+20*s:.0f} {y-32*s:.0f} {x} {y-22*s:.0f}Z M{x} {y-22*s:.0f} V{y+28*s:.0f}" fill="#fff" stroke="{c}" stroke-width="{5*s:.0f}" stroke-linejoin="round"/>'

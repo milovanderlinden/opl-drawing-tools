@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; LINE="#c7d3df"; BR="#7a4a2a"; DOT="#d6177a"
-def note(x,y,c,w=70,h=52): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}"/></g>'
+def note(x,y,c,w=70,h=52): return sticky(x+w/2,y+h/2,c,0,0,w,h)
 def cup(x,y,s=1,c="#fff"):
     o=f'<path d="M{x-60*s} {y-50*s} H{x+60*s} L{x+50*s} {y+50*s} Q{x+46*s} {y+70*s} {x+26*s} {y+70*s} H{x-26*s} Q{x-46*s} {y+70*s} {x-50*s} {y+50*s}Z" fill="{c}" stroke="{D}" stroke-width="{6*s}"/>'
     o+=f'<path d="M{x+56*s} {y-20*s} q44 0 40 34 q-4 30 -46 30" fill="none" stroke="{D}" stroke-width="{8*s}"/>'

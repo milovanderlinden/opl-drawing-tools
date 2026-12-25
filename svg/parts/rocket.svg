@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="76" height="84" viewBox="-38 -50 76 84">
-  <!-- A rocket pointing up, with its centre at 0 0: the nose is at 0 -50, the fins and the nozzle end at y 34.
-       Its colours are part of the drawing (orange, with a dark window and a blue-grey nozzle): color on the <use> doesn't change them.
-       Rotate it with a transform on the <use> or around it. -->
-  <symbol id="rocket" viewBox="-38 -50 76 84" overflow="visible">
-    <!-- fins first, tucked under the body so no gap shows between them -->
-    <path d="M-16 2 L-36 22 Q-38 24 -38 27 V34 L-16 24Z M16 2 L36 22 Q38 24 38 27 V34 L16 24Z" fill="#ec6624"/>
-    <path d="M0 -50 C16 -38 22 -18 22 4 V24 H-22 V4 C-22 -18 -16 -38 0 -50Z" fill="#ec6624"/>
-    <!-- the fins' shade, the nozzle and the window -->
-    <path d="M-22 12 L-36 25 Q-38 27 -38 29 V34 L-22 24Z M22 12 L36 25 Q38 27 38 29 V34 L22 24Z" fill="#000" fill-opacity=".15"/>
-    <path d="M-12 24 H12 L15 33 Q15 34 14 34 H-14 Q-15 34 -15 33Z" fill="#3f5f80"/>
-    <circle cx="0" cy="-14" r="9" fill="#000" fill-opacity=".25"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="78" height="139" viewBox="5.95 0.65 12.55 23.1">
+  <!-- A rocket pointing up, in lines: the "rocket" icon from Iconoir (https://github.com/iconoir-icons/iconoir,
+       icons/regular/rocket.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d), unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines (lib.rocket_part: orange). -->
+  <symbol id="rocket" viewBox="5.95 0.65 12.55 23.1" overflow="visible">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16.0614 10.4037L14 17L10 17L7.93865 10.4037C7.35085 8.52273 7.72417 6.47307 8.93738 4.92015L11.5272 1.6052C11.7674 1.29772 12.2326 1.29772 12.4728 1.6052L15.0626 4.92015C16.2758 6.47307 16.6491 8.52273 16.0614 10.4037Z"/>
+      <path d="M10 20C10 22 12 23 12 23C12 23 14 22 14 20"/>
+      <path d="M8.5 12.5C5 15 7 19 7 19L10 17"/>
+      <path d="M15.9312 12.5C19.4312 15 17.4312 19 17.4312 19L14.4312 17"/>
+      <path d="M12 11C10.8954 11 10 10.1046 10 9C10 7.89543 10.8954 7 12 7C13.1046 7 14 7.89543 14 9C14 10.1046 13.1046 11 12 11Z"/>
+    </g>
   </symbol>
-  <use href="#rocket" x="-38" y="-50" width="76" height="84"/>
+  <use href="#rocket" x="5.95" y="0.65" width="12.55" height="23.1" color="#8c8c8c"/>
 </svg>

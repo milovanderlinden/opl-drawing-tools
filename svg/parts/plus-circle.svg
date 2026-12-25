@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
-  <!-- A circle with a plus, with the centre at 0 0 and a radius of 100.
-       Colour: color="…" for the circle. The plus is white. -->
-  <symbol id="plus-circle" viewBox="-100 -100 200 200" overflow="visible">
-    <circle cx="0" cy="0" r="100" fill="currentColor"/>
-    <path d="M-50 0 H50 M0 -50 V50" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-  <use href="#plus-circle" x="-100" y="-100" width="200" height="200" color="#8c8c8c"/>
-</svg>

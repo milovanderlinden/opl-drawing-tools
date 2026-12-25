@@ -7,7 +7,7 @@ def valve(x,y,r,c=R):
     sp=''.join(f'<path d="M{x} {y} L{x+r*math.cos(a):.0f} {y+r*math.sin(a):.0f}" {st(r*.14,c)}/>' for a in [k*math.pi/3 for k in range(6)])
     return f'<path d="M{x} {y} V{y+r*1.5}" {st(r*.22,D)}/><circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{c}" stroke-width="{r*.18}"/>'+sp+f'<circle cx="{x}" cy="{y}" r="{r*.2}" fill="{D}"/>'
 import math
-def sn(x,y,c,s=1,r=0): return f'<rect x="{x-24*s:.0f}" y="{y-24*s:.0f}" width="{48*s:.0f}" height="{48*s:.0f}" rx="{5*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,c,s=1,r=0): return sticky(x,y,c,r,0,48*s,48*s,shadow=False,border="#00000022")
 # header: a pipe with a valve; cards flow through evenly and come out to a check
 o=pipe(500,1060,560,130)+valve(780,370,90)
 o+=f'<rect x="750" y="480" width="60" height="30" fill="{D}"/>'

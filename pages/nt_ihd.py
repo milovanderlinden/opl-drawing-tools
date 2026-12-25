@@ -10,7 +10,7 @@ def thought(x,y,s=1,c="#fff",edge=B):
     o+=f'<circle cx="{x-90*s:.0f}" cy="{y+105*s:.0f}" r="{16*s:.0f}" fill="{c}" stroke="{edge}" stroke-width="{5*s:.1f}"/><circle cx="{x-120*s:.0f}" cy="{y+140*s:.0f}" r="{9*s:.0f}" fill="{c}" stroke="{edge}" stroke-width="{4*s:.1f}"/>'
     return o
 def stairs(x,y,s=1,c=B): return f'<path d="M{x-50*s:.0f} {y+40*s:.0f} H{x-20*s:.0f} V{y+10*s:.0f} H{x+10*s:.0f} V{y-20*s:.0f} H{x+40*s:.0f} V{y-50*s:.0f}" {st(10*s,c)}/>'+flag(x+40*s,y-80*s,.4*s,G)
-def note(x,y,w,h,c=LG,r=0): return f'<g transform="rotate({r} {x+w/2:.0f} {y+h/2:.0f})"><g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{c}"/></g></g>'
+def note(x,y,w,h,c=LG,r=0): return sticky(x+w/2,y+h/2,c,r,0,w,h)
 # header
 o=person(600,460,2.6,SKIN[2])+thought(900,370,1.3)+star(900,360,70)+''.join(star(900+dx,360+dy,16) for dx,dy in ((-110,-40),(110,-50),(-90,70),(100,60)))
 o+=person(1040,560,1.4,SKIN[0])+person(470,600,1.3,SKIN[1])

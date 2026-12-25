@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="72" height="102" viewBox="-36 -22 72 102">
-  <!-- A person: head and shoulders. One unit is one unit of lib.person at s=1, with the head's centre at 0 0.
-       Colour: color="…" on the <use>. -->
-  <symbol id="person" viewBox="-36 -22 72 102" overflow="visible">
-    <circle cx="0" cy="0" r="22" fill="currentColor"/>
-    <path d="M-36 80 Q-36 30 0 30 Q36 30 36 80Z" fill="currentColor"/>
-  </symbol>
-  <use href="#person" x="-36" y="-22" width="72" height="102" color="#8c8c8c"/>
-</svg>

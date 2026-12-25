@@ -6,7 +6,7 @@ This only converts SVG files that already exist, with the same settings as lib.p
 
     render-svg.py --changed                    # every SVG in svg/ changed since the last commit
     render-svg.py hd_team-net-value-illustration st_team-net-value-survey.svg
-    render-svg.py --part person                # every drawing that links to svg/parts/person.svg
+    render-svg.py --part user                  # every drawing that links to svg/parts/user.svg
     render-svg.py --watch                      # render each drawing again when you save it
     render-svg.py --watch hd_x st_y            # only watch these drawings (and the parts they use)
 
@@ -16,7 +16,7 @@ A changed part in svg/parts/ counts as a change to every drawing that links to i
 keep that PNG open in your editor next to the SVG, and it shows the drawing with its parts,
 as the website gets it. Stop watching with Ctrl+C.
 
-The SVG name without its prefix (hd_, pn_ or st_) is the image name:
+The SVG name without its prefix (hd_, pn_, st_ or ic_) is the image name:
 svg/hd_x.svg becomes static/images/x.webp in the website repository. That is the current
 folder when it has static/images, or else ../openpracticelibrary next to this repository.
 """
@@ -31,7 +31,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVG = os.path.join(HERE, "svg")
-PREFIXES = ("hd_", "pn_", "st_")
+PREFIXES = ("hd_", "pn_", "st_", "ic_")
 
 
 def site_images():
@@ -70,7 +70,11 @@ def with_part_users(names):
 def render(base, images, png):
     """Render svg/<base>.svg to png and to the website's image."""
     subprocess.run(["rsvg-convert", os.path.join(SVG, base + ".svg"), "-o", png], check=True, capture_output=True, text=True)
-    Image.open(png).convert("RGB").save(os.path.join(images, base[3:] + ".webp"), quality=88, method=6)
+    im = Image.open(png)                    # keep transparency where a drawing has it (icon images)
+    if "A" in im.getbands() and im.getchannel("A").getextrema()[0] < 255:
+        im.save(os.path.join(images, base[3:] + ".webp"), "WEBP", quality=88, method=6)
+    else:
+        im.convert("RGB").save(os.path.join(images, base[3:] + ".webp"), "WEBP", quality=88, method=6)
 
 
 def watch(only):

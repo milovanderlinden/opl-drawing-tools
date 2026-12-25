@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; SH="#f5a524"; LE="#7cc4f2"; DONE="#8bc34a"; NEXT="#2196f3"; DIS="#f0532d"; NAVY="#26355e"; DOT="#d6177a"
-def note(x,y,c,w=60,h=44): return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="{c}"/></g>'
+def note(x,y,c,w=60,h=44): return sticky(x+w/2,y+h/2,c,0,0,w,h)
 def book(x,y,s=1,c=B): return f'<path d="M{x} {y} Q{x-60*s} {y-24*s} {x-120*s} {y-6*s} V{y+90*s} Q{x-60*s} {y+70*s} {x} {y+96*s}Z" fill="{c}"/><path d="M{x} {y} Q{x+60*s} {y-24*s} {x+120*s} {y-6*s} V{y+90*s} Q{x+60*s} {y+70*s} {x} {y+96*s}Z" fill="{c}" opacity=".8"/>'
 def bulb(x,y,s=1): return f'<circle cx="{x}" cy="{y}" r="{34*s}" fill="{Y}" stroke="#d9a400" stroke-width="{5*s}"/><rect x="{x-13*s}" y="{y+30*s}" width="{26*s}" height="{18*s}" rx="4" fill="#9aa7b5"/>'
 # header: two people exchanging, book with arrow to bulb, circle of exchange

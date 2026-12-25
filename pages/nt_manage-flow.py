@@ -1,7 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 import math
 D="#2b3a4a"; PIPE="#8fa1b3"
-def sn(x,y,c,s=1,r=0): return f'<rect x="{x-24*s:.0f}" y="{y-24*s:.0f}" width="{48*s:.0f}" height="{48*s:.0f}" rx="{5*s:.0f}" fill="{c}" stroke="#00000022" stroke-width="2" transform="rotate({r} {x} {y})"/>'
+def sn(x,y,c,s=1,r=0): return sticky(x,y,c,r,0,48*s,48*s,shadow=False,border="#00000022")
 def track(x1,x2,y,c="#c7d3df"): return f'<path d="M{x1} {y} H{x2}" {st(14,c)}/><path d="M{x2-6} {y-24} L{x2+26} {y} L{x2-6} {y+24}Z" fill="{c}"/>'
 # header: work items flow along a track; one is stuck and the team gathers round it to free it
 o=track(430,1130,460)

@@ -7,7 +7,7 @@ def face(x,y,r,m):
     if m==0: o+=f'<path d="M{x-r*.4:.0f} {y+r*.35:.0f} H{x+r*.4:.0f}" {st(r*.12,D)}/>'
     else: o+=f'<path d="M{x-r*.45:.0f} {y+r*.3:.0f} Q{x} {y+r*(.3+.4*m):.0f} {x+r*.45:.0f} {y+r*.3:.0f}" {st(r*.12,D)}/>'
     return o
-def sn(x,y,c,w=70,h=56): return f'<g filter="url(#sh)"><rect x="{x-w/2:.0f}" y="{y-h/2:.0f}" width="{w}" height="{h}" rx="4" fill="{c}"/></g>'
+def sn(x,y,c,w=70,h=56): return sticky(x,y,c,0,0,w,h)
 def curve(xs,vals,y0,amp,c=B,w=7):
     pts=[(x,y0-v*amp) for x,v in zip(xs,vals)]
     d=f'M{pts[0][0]} {pts[0][1]:.0f}'
