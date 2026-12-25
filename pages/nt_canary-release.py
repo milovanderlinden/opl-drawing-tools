@@ -3,7 +3,8 @@
 # The same sizes and style as Blue Green Deployments: the router, environments, links and badges are in lib.py.
 # The share of the traffic is the width of the line, and the percentages and version numbers are written on it
 # (asked for on this page). Icons from Iconoir: group, data-transfer-both,
-# server, download-circle-solid and undo-circle-solid; the canary is our own part (svg/parts/canary.svg).
+# server, download-circle-solid and undo-circle-solid; the canary (svg/parts/canary.svg) is based on
+# "Domestic canary silhouette" by Skimel (Wikimedia Commons, CC BY-SA 4.0), so the drawings with it are CC BY-SA 4.0.
 # The rollout plan example keeps its image.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
@@ -15,8 +16,8 @@ def on(x1,y1,x2,y2,x):
     """The point at x on the line from x1 y1 to x2 y2: where a share label sits, so the line runs behind it."""
     return x,y1+(y2-y1)*(x-x1)/(x2-x1)
 def canary(x,feet,w):
-    """The canary, w wide, centred at x, its feet at feet."""
-    return icon('canary',x,feet-w*.375,w,B).replace('/>',f' fill="{Y}"/>',1)
+    """The canary, w wide, with its claws at x feet (at about 18.4 23.5 of the part's 24 grid)."""
+    return icon('canary',x-w*6.4/24,feet-w*11.5/24,w,B).replace('/>',f' fill="{Y}"/>',1)
 
 # Header: users, the router, a thin line to the new version (with the canary on it), a thick one to the old version.
 o=icon('group',330,500,220,B)
@@ -28,14 +29,14 @@ o+=canary(1200,270,156)
 header('canary-release-illustration',o)
 
 # The stages: the router on the left, the new version top right (with the canary) and the old version below it.
-TOP,BOT=84,196
+TOP,BOT=94,206
 def board(new_w,new_p,old_p):
     """new_w is the width of the line to the new version: 0 for no traffic yet; new_p and old_p the shares."""
-    o=link(80,140,310,TOP,ENV_BLUE,new_w) if new_w else link_idle(80,140,310,TOP,5)   # from centre to centre, behind the squares
-    o+=link(80,140,310,BOT,ENV_GREEN,12)
-    o+=router(80,140,.85)+environment(310,TOP,ENV_BLUE,.8,'v1.1')+environment(310,BOT,ENV_GREEN,.8,'v1.0')
-    return o+share(*on(80,140,310,TOP,184),new_p,ENV_BLUE,.8)+share(*on(80,140,310,BOT,184),old_p,ENV_GREEN,.8)+canary(340,TOP-42,46)
-stage('canary-release-deploy',board(0,'0%','100%')+disc_badge('download-circle-solid',250,40,18,R))
+    o=link(80,150,310,TOP,ENV_BLUE,new_w) if new_w else link_idle(80,150,310,TOP,5)   # from centre to centre, behind the squares
+    o+=link(80,150,310,BOT,ENV_GREEN,12)
+    o+=router(80,150,.85)+environment(310,TOP,ENV_BLUE,.8,'v1.1')+environment(310,BOT,ENV_GREEN,.8,'v1.0')
+    return o+share(*on(80,150,310,TOP,184),new_p,ENV_BLUE,.8)+share(*on(80,150,310,BOT,184),old_p,ENV_GREEN,.8)+canary(340,TOP-42,42)
+stage('canary-release-deploy',board(0,'0%','100%')+disc_badge("download-circle-solid",250,50,18,R))
 stage('canary-release-expose',board(3.5,'5%','95%'))
 
 # Watch and compare: the error rate of the new version (blue) rises towards the limit (dashed), the old one (green) stays low.
