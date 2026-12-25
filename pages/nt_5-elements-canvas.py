@@ -8,7 +8,10 @@ from lib import *
 
 PART={'dev':'settings','ops':'shield-check','prod':'clipboard-check','arch':'cube','lead':'light-bulb'}
 CX,CY=800,500
-EL={'dev':(575,320,70),'ops':(1025,320,70),'prod':(575,680,70),'arch':(1025,680,70),'lead':(CX,CY,80)}
+# The groups on white discs of the standard size (lib.icon_disc), so the arrows stop at radius DISC_R.
+EL={'dev':(575,320,DISC_R),'ops':(1025,320,DISC_R),'prod':(575,680,DISC_R),'arch':(1025,680,DISC_R),'lead':(CX,CY,DISC_R)}
+# Each group's light colour, for its element icon.
+LIGHTS={'dev':LIGHT[1],'ops':LIGHT[3],'prod':LIGHT[2],'arch':LIGHT[5],'lead':LIGHT[0]}
 AX='#a9bbcf'; LN='#6f8fb0'
 
 def pain(x,y,r=22):
@@ -31,15 +34,15 @@ o+='</g>'
 for p,k in PAINS:
     if k: o+=to(p,k)
 for k,(x,y,r) in EL.items():
-    o+=f'<g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/></g>'+icon(PART[k],x,y,r*1.4)
-o+=f'<g filter="url(#sh)">{icon("star-solid",640,742,74,G)}</g>'
+    o+=icon_disc(x,y,PART[k])
+o+=f'<g filter="url(#sh)">{icon("star-solid",617,722,60,G)}</g>'  # on the bottom right of the product disc
 for p,k in PAINS: o+=pain(*p)
-o+=sticky(705,300,Y,-4,3,74,70)+sticky(895,300,Y,3,3,74,70)
+o+=sticky(705,300,Y,-4,3,NOTE,NOTE)+sticky(895,300,Y,3,3,NOTE,NOTE)
 header('5-elements-canvas-illustration',o)
 
 # The five element icons of the canvas: the group's icon on a white disc, on a transparent background.
 for k,name in PART.items():
-    icon_image('5-elements-canvas-'+k,'<g filter="url(#sh)"><circle cx="120" cy="120" r="92" fill="#fff"/></g>'+icon(name,120,120,120))
+    element_icon('5-elements-canvas-'+k,LIGHTS[k],name)
 
 # The worked example: the panels and the full canvas keep their text. Each is its raster base (svg/raster/, the old
 # image with its old icons taken out) with the Iconoir icons drawn on the white discs. In the full canvas two pains

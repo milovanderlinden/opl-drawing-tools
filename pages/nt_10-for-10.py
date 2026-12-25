@@ -18,18 +18,19 @@ def vnote(cx,cy,c,w,h,v,dx,dy,r=6,gap=15,op=None):
 # Header: a pile of ideas in a circle, an arrow, and the ideas laid out with their votes, the last row faded.
 rnd=random.Random(10)
 o='<circle cx="490" cy="500" r="315" fill="#f4f8fb"/>'
-spots=[(x,y) for y in range(330,700,78) for x in range(300,700,84) if math.hypot(x-490,(y-515)*1.1)<215]
+# The notes in the standard size (lib.NOTE), a little apart so the pile stays tidy.
+spots=[(x,y) for y in range(350,690,66) for x in range(320,680,70) if math.hypot(x-490,(y-515)*1.1)<195]
 rnd.shuffle(spots)
 for k,(x,y) in enumerate(spots):
-    o+=sticky(x+rnd.uniform(-18,18),y+rnd.uniform(-14,14),NC[k%5],rnd.uniform(-14,14),rnd.choice((2,3,4)),100,94)
-o+=pencil(600,640,125)
-o+=big_arrow(850,500,944,500)
+    o+=sticky(x+rnd.uniform(-12,12),y+rnd.uniform(-10,10),NC[k%5],rnd.uniform(-12,12),rnd.choice((2,3,4)),NOTE,NOTE)
+o+=pencil(600,640,125)   # the standard pencil (lib.PENCIL)
+o+=big_arrow(820,500,914,500)
 VOTES=[[7,6,5,4],[4,3,2,2],[1,1,0,0]]
 COL=[[Y,LG,BL,OR],[PK,Y,LG,BL],[OR,PK,Y,LG]]
 for i,(vr,cr) in enumerate(zip(VOTES,COL)):
     for j,(v,c) in enumerate(zip(vr,cr)):
-        cx,cy=1013+j*113,315+i*160
-        o+=vnote(cx,cy,c,100,100,v,-36,36,8,20,.45 if i==2 else None)
+        cx,cy=990+j*86,390+i*110
+        o+=vnote(cx,cy,c,NOTE,NOTE,v,-26,26,6,14,.45 if i==2 else None)
 header('10-for-10-illustration',o)
 
 # Generate: everyone writes ideas, a pile of notes.

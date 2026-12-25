@@ -7,6 +7,8 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
 
 PART={'people':'community','tools':'tools','process':'refresh-double','environment':'computer','communication':'multi-bubble','governance':'bank'}
+# Each dimension's light colour, for its pane and its icon's circle, as on the 4Ls Retrospective.
+PANE={'people':"#fff3cc",'tools':"#ddeffa",'process':"#e6f4d9",'environment':"#ffe6d6",'communication':"#fde0e6",'governance':"#ece6fa"}
 
 SECT=[('people',[LG,LG,LG]),('tools',[PK,PK,LG,PK,PK]),('process',[LG,PK,PK,LG,LG]),
       ('environment',[PK,LG,PK]),('communication',[PK,PK,LG,PK]),('governance',[LG,PK,PK])]
@@ -15,14 +17,16 @@ o=card(240,202,1123,591,rx=18)
 cw,ch,g=351,267,12
 for i,(k,cols) in enumerate(SECT):
     x0,y0=262+(i%3)*(cw+g),224+(i//3)*(ch+g)
-    o+=f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="#f5f7f9"/>'
+    o+=f'<rect x="{x0}" y="{y0}" width="{cw}" height="{ch}" rx="14" fill="{PANE[k]}"/>'
     cx=x0+cw/2
-    o+=f'<circle cx="{cx}" cy="{y0+72}" r="44" fill="#fff" stroke="#d5dde6" stroke-width="3"/>'+icon(PART[k],cx,y0+72,60)
-    n=len(cols); step=64
+    # The icon on a white disc at the pane's top left, placed and sized as on the 4Ls Retrospective board.
+    o+=icon_disc(x0+72,y0+72,PART[k])
+    # The notes sized and spaced as on the 4Ls board (72 wide, 80 apart), closer together where five must fit.
+    n=len(cols); step=min(80,(cw-40-NOTE)/(n-1)) if n>1 else 0
     for j,c in enumerate(cols):
-        nx=cx+(j-(n-1)/2)*step+rnd.uniform(-4,4); ny=y0+180+rnd.uniform(-16,16)
-        o+=sticky(nx,ny,c,rnd.uniform(-7,7),rnd.choice((2,3,4)),58,58)
+        nx=cx+(j-(n-1)/2)*step+rnd.uniform(-4,4); ny=y0+186+rnd.uniform(-12,12)
+        o+=sticky(nx,ny,c,rnd.uniform(-7,7),rnd.choice((2,3,4)),NOTE,NOTE)
 header('6-dimensions-of-discovery-illustration',o)
 
 # The six element icons of the Introduction: the dimension's icon on a light circle, on a transparent background.
-for k,name in PART.items(): icon_image('6-dimensions-'+k,'<circle cx="120" cy="120" r="92" fill="#eaeef2"/>'+icon(name,120,120,112))
+for k,name in PART.items(): element_icon('6-dimensions-'+k,PANE[k],name)

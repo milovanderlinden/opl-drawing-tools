@@ -5,6 +5,15 @@ SVG=os.path.join(HERE,'svg')+os.sep          # kept: the source of every drawing
 S=os.path.join(tempfile.gettempdir(),'opl-drawing')+os.sep  # disposable: PNGs and contact sheets
 os.makedirs(SVG,exist_ok=True); os.makedirs(S,exist_ok=True)
 B="#154273"; R="#ec6624"; G="#76b82a"; P="#c2410c"; Y="#ffd166"; BL="#8fd3f4"; PK="#f7a8b8"; LG="#b8e08a"; OR="#ffb489"; F='font-family="DejaVu Sans"'; M='font-family="DejaVu Sans Mono"'
+
+# Standard sizes for icons and notes, so that every page looks the same (as the 4Ls Retrospective, 2026-12-25):
+# use these, not sizes of your own.
+ICON_R=92; ICON_W=104   # an element icon image: a light circle of radius 92, the icon 104 wide, in a 240 canvas
+DISC_R=52; DISC_W=76    # an icon in a drawing: a white disc of radius 52 with a shadow, the icon 76 wide
+NOTE=72                 # a sticky note in a drawing: 72 by 72
+PENCIL=1                # the pencil (lib.pencil) at scale 1, about 200 long: the size of the 10 for 10 header
+LIGHT=["#fff3cc","#ddeffa","#e6f4d9","#ffe6d6","#fde0e6","#ece6fa"]  # light colours: yellow, blue, green, orange, pink, lilac
+
 SKIN=["#5d7a99","#8aa2bb","#3f5f80","#7d93ab"]
 SH='<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#154273" flood-opacity=".2"/></filter>'
 # An arrow head that SVG places at the end of a line, turned to the line's direction and in its colour and width:
@@ -101,13 +110,13 @@ def spark(x,y,w,h,vals,c,mark=None):
     return o
 def cross(x,y,s=1,c="#fff",w=6): return f'<path d="M{x-10*s:.0f} {y-10*s:.0f} L{x+10*s:.0f} {y+10*s:.0f} M{x+10*s:.0f} {y-10*s:.0f} L{x-10*s:.0f} {y+10*s:.0f}" {st(w,c)}/>'
 def ok(x,y,r=16,c=G):
-    """A circle with a white check mark, centre x y, radius r (svg/parts/check-circle.svg)."""
+    """A circle with a white check mark, centre x y, radius r (svg/parts/check-circle-solid.svg, the Iconoir icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+check(x,y,r/28,"#fff",3)  # too small: keep the mark 3 wide
-    return part('check-circle',x-r,y-r,2*r,2*r,c)
+    return part('check-circle-solid',x-r,y-r,2*r,2*r,c)
 def bad(x,y,r=16,c=P):
-    """A circle with a white cross, centre x y, radius r (svg/parts/cross-circle.svg)."""
+    """A circle with a white cross, centre x y, radius r (svg/parts/xmark-circle-solid.svg, the Iconoir icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+cross(x,y,r/24,"#fff",3)  # too small: keep the cross 3 wide
-    return part('cross-circle',x-r,y-r,2*r,2*r,c)
+    return part('xmark-circle-solid',x-r,y-r,2*r,2*r,c)
 def contract(x,y,s=1,seal=True):
     w,h=160*s,210*s
     o=f'<g filter="url(#sh)"><path d="M{x} {y} H{x+w-34*s:.0f} L{x+w:.0f} {y+34*s:.0f} V{y+h:.0f} H{x}Z" fill="#fff"/></g><path d="M{x+w-34*s:.0f} {y} V{y+34*s:.0f} H{x+w:.0f}" fill="#e3e9f0"/>'
@@ -140,6 +149,11 @@ def sheet(x,y,w,h,n=8,filled=8,folds=True):
     for k in range(min(filled,8)):
         o+=sketch(SK[k],x+pw*(k%4)+pw*.1,y+ph*(k//4)+ph*.1,pw*.8,ph*.8,B,max(2,w/180))
     return o
+def paper(x,y,w=120,c="#4f6f96"):
+    """A sheet of paper with a report on it (svg/parts/paper-sheet.svg), w wide and w*4/3 high with its top left corner
+    at x y, with a shadow; c is the colour of its title."""
+    return f'<g filter="url(#sh)">'+part('paper-sheet',x,y,w,w*4/3,c)+'</g>'
+
 def timer(x,y,r,label="8:00"):
     return f'<g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="{r}" fill="{R}"/></g><rect x="{x-r*.15:.0f}" y="{y-r*1.3:.0f}" width="{r*.3:.0f}" height="{r*.3:.0f}" rx="4" fill="{R}"/><circle cx="{x}" cy="{y}" r="{r*.78:.0f}" fill="#fff"/>'+t(x,y+r*.15,label,r*.42,B,True)
 def marker(x,y,s=1,a=-35):
@@ -298,10 +312,11 @@ def plist(x,y,w,h,cols=(Y,PK,LG)):
         yy=y+h*(k+1)/(len(cols)+1)
         o+=f'<rect x="{x+w*.12:.0f}" y="{yy-w*.05:.0f}" width="{w*.1:.0f}" height="{w*.1:.0f}" rx="4" fill="{c}"/><rect x="{x+w*.3:.0f}" y="{yy-w*.03:.0f}" width="{w*.55:.0f}" height="{w*.06:.0f}" rx="{w*.03:.0f}" fill="#c7d3df"/>'
     return o
-def fire(x,y,s=1):
-    """A flame in its own colours, orange with a yellow core, centred at x y with the tip at y-70*s
-    (svg/parts/fire.svg)."""
-    return f'<use href="parts/fire.svg#fire" x="{_n(x-50*s)}" y="{_n(y-70*s)}" width="{_n(100*s)}" height="{_n(115*s)}"/>'
+def fire(x,y,s=1,c=R,core=Y):
+    """A flame, the Iconoir fire-flame (svg/parts/fire-flame.svg), about 100*s wide with the tip at y-70*s:
+    the outer flame and lines in colour c, the inner flame in core."""
+    u=6.4*s
+    return part('fire-flame',x-12*u,y-70*s-3*u,24*u,24*u,c,core)
 def map_marker(x,y,s=1,c=B):
     """A map marker with a white hole and a drop shadow, the hole 14*s above x y and the tip at y+80*s
     (svg/parts/map-marker.svg)."""
@@ -314,10 +329,10 @@ def lightbulb(x,y,s=1,c="#d9a400"):
 def cogs(x,y,s=1):
     """Three cogs in their own colours, orange, green and blue, around x y (svg/parts/cogs.svg)."""
     return f'<use href="parts/cogs.svg#cogs" x="{_n(x+(-60.6)*s)}" y="{_n(y+(-66.5)*s)}" width="{_n(126.8*s)}" height="{_n(127*s)}"/>'
-def cogs_mono(x,y,s=1,c=B,hole="#fff"):
+def cogs_mono(x,y,s=1,c=B):
     """Two cogs in colour c, the large one (radius 50*s) centred at x y and a small one up to its right
-    (svg/parts/cogs-mono.svg). hole is the colour of their holes. cogs() draws three in fixed colours."""
-    return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c,hole)
+    (svg/parts/cogs-mono.svg), with their holes cut out. cogs() draws three in fixed colours."""
+    return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c)
 
 def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None,ink="#000",ink_op=.28,shadow=True,border=None,bw=2):
     """A sticky note w by h centred at cx cy, turned r degrees, with 0, 2, 3 or 4 lines of writing and a shadow
@@ -337,11 +352,16 @@ def clipboard(cx,cy,s=1,c="#8a5a3d",board="#fff"):
     c is the frame, board the board."""
     return '<g filter="url(#sh)">'+part('clipboard',cx-495*s,cy-351*s,990*s,680*s,c,board)+'</g>'
 
-def pencil(x,y,a=0,s=1):
-    """A pencil 240*s long with its tip at x y, pointing at angle a (degrees, 0 = right, 90 = down), with a shadow
-    (svg/parts/pencil.svg, in its own colours)."""
-    return (f'<g transform="rotate({_n(a)} {_n(x)} {_n(y)})" filter="url(#sh)"><use href="parts/pencil.svg#pencil" '
-            f'x="{_n(x-238*s)}" y="{_n(y-17*s)}" width="{_n(240*s)}" height="{_n(34*s)}"/></g>')
+def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
+    """A pencil about 200*s long with its point at x y, pointing at angle a (degrees, 0 = right, 90 = down), in colour c, filled with f
+    (svg/parts/edit-pencil.svg, the Iconoir icon, which points down to the left at 135 degrees: it is turned by a-135
+    around its point)."""
+    u=9*s
+    return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
+
+def timer(x,y,minutes,r=40):
+    """A timer for 15 or 5 minutes (svg/parts/timer-15.svg, timer-5.svg), centred at x y with radius r, with a shadow."""
+    return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):
     """An icon from svg/parts/<name>.svg (such as the Iconoir icons community, tools, refresh-double, computer,
@@ -364,8 +384,8 @@ def plus_circle(x,y,r,c=G):
     """A circle with a white plus, centre x y, radius r (svg/parts/plus-circle-solid.svg)."""
     return part('plus-circle-solid',x-r,y-r,2*r,2*r,c)
 def excl(x,y,r,c=P):
-    """A circle with a white exclamation mark, centre x y, radius r (svg/parts/alert-circle.svg)."""
-    return part('alert-circle',x-r,y-r,2*r,2*r,c)
+    """A circle with a white exclamation mark, centre x y, radius r (svg/parts/warning-circle-solid.svg, the Iconoir icon)."""
+    return part('warning-circle-solid',x-r,y-r,2*r,2*r,c)
 def building(x,y,s=1,c=B): return f'<rect x="{x-34*s:.0f}" y="{y-40*s:.0f}" width="{68*s:.0f}" height="{80*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'+''.join(f'<rect x="{x-24*s+(k%3)*18*s:.0f}" y="{y-30*s+(k//3)*20*s:.0f}" width="{11*s:.0f}" height="{12*s:.0f}" fill="#fff"/>' for k in range(9))
 def network(x,y,s=1,c=B): return f'<path d="M{x} {y-28*s:.0f} L{x-30*s:.0f} {y+24*s:.0f} M{x} {y-28*s:.0f} L{x+30*s:.0f} {y+24*s:.0f} M{x-30*s:.0f} {y+24*s:.0f} H{x+30*s:.0f}" {st(7*s,c)}/>'+''.join(f'<circle cx="{x+dx*s:.0f}" cy="{y+dy*s:.0f}" r="{14*s:.0f}" fill="{c}"/>' for dx,dy in ((0,-28),(-30,24),(30,24)))
 def dbase(x,y,s=1,c=B): return f'<path d="M{x-32*s:.0f} {y-28*s:.0f} V{y+28*s:.0f} A{32*s:.0f} {12*s:.0f} 0 0 0 {x+32*s:.0f} {y+28*s:.0f} V{y-28*s:.0f}" fill="{c}"/><ellipse cx="{x}" cy="{y-28*s:.0f}" rx="{32*s:.0f}" ry="{12*s:.0f}" fill="#5d7a99"/><path d="M{x-32*s:.0f} {y} A{32*s:.0f} {12*s:.0f} 0 0 0 {x+32*s:.0f} {y}" {st(4*s,"#fff")}/>'
@@ -403,9 +423,10 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     else: o+=f'<rect x="{x+w*.12:.0f}" y="{y+w*.12:.0f}" width="{w*.76:.0f}" height="{h-w*.24:.0f}" rx="{w*.06:.0f}" fill="{c}"/>'
     return o+'</g>'
 def gear(x,y,r,c,n=9,hole='#fff'):
-    """A cog of radius r in colour c, centred at x y, with a hole in colour hole.
-    With 9 teeth it links to svg/parts/cog.svg; other numbers of teeth are drawn in place."""
-    if n==9: return part('cog',x-1.03*r,y-1.03*r,2.06*r,2.06*r,c,hole)
+    """A cog of radius r in colour c, centred at x y. With 9 teeth it links to svg/parts/settings-filled.svg
+    (the Iconoir settings icon, filled), whose hole is cut out; other numbers of teeth are drawn in place, with a hole
+    in colour hole."""
+    if n==9: return part('settings-filled',x-1.03*r,y-1.03*r,2.06*r,2.06*r,c)
     pts=[]
     for k in range(n):
         a=2*math.pi*k/n; tw=math.pi/n*.55
@@ -447,6 +468,15 @@ def fitstage(name,body,margin=16):
     stage(name,f'<g transform="translate(200 130) scale({sc:.3f}) translate({-cx:.1f} {-cy:.1f})">{body}</g>')
 def panel(name,body,w=1200,h=800,white=True): render('pn_'+name,svg(w,h,body,bg=not white,white=white),f'static/images/{name}.webp')
 def header(name,body): render('hd_'+name,svg(1600,1000,body),f'static/images/{name}.webp')
+def icon_disc(x,y,name=None,c=B,body=None):
+    """An icon on a white disc with a shadow, centred at x y, in the standard size: the part name in colour c, or body,
+    a drawing made for a box DISC_W wide centred at x y."""
+    return (f'<g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{DISC_R}" fill="#fff"/></g>'
+            +(body if body is not None else icon(name,x,y,DISC_W,c)))
+def element_icon(image,light,name=None,c=B,body=None):
+    """An element icon image (svg/ic_<image>.svg): the part name in colour c, or body, a drawing made for a box ICON_W
+    wide centred at 120 120, on a light circle, on a transparent background, in the standard size."""
+    icon_image(image,f'<circle cx="120" cy="120" r="{ICON_R}" fill="{light}"/>'+(body if body is not None else icon(name,120,120,ICON_W,c)))
 def icon_image(name,body,size=240):
     """A square icon image on a transparent background (svg/ic_<name>.svg), such as the element icons of a page."""
     render('ic_'+name,svg(size,size,body,bg=False),f'static/images/{name}.webp')

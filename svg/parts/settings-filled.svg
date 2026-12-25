@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="103" viewBox="-51.5 -51.5 103 103">
+  <!-- One filled cog, centred at 0 0, its teeth (with their outline) filling the box: the "settings" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/settings.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d,
+       filled; the shapes are unchanged, and the viewBox is cut to the cog.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the cog. The hole is cut out: what is behind it shows through.
+       svg/parts/cogs-mono.svg has two of these cogs in one colour, svg/parts/cogs.svg three in fixed colours. -->
+  <symbol id="settings-filled" viewBox="1.25 1.25 21.5 21.5" overflow="visible">
+    <path d="M19.6224 10.3954L18.5247 7.7448L20 6L18 4L16.2647 5.48295L13.5578 4.36974L12.9353 2H10.981L10.3491 4.40113L7.70441 5.51596L6 4L4 6L5.45337 7.78885L4.3725 10.4463L2 11V13L4.40111 13.6555L5.51575 16.2997L4 18L6 20L7.79116 18.5403L10.397 19.6123L11 22H13L13.6045 19.6132L16.2551 18.5155C16.6969 18.8313 18 20 18 20L20 18L18.5159 16.2494L19.6139 13.598L21.9999 12.9772L22 11L19.6224 10.3954ZM12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" fill-rule="evenodd" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+  <use href="#settings-filled" x="-51.5" y="-51.5" width="103" height="103" color="#8c8c8c"/>
+</svg>

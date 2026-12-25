@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- A flame, the outer flame and the inner flame filled: the "fire-flame" icon from Iconoir (regular),
+       https://github.com/iconoir-icons/iconoir, icons/regular/fire-flame.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d,
+       with fills added to its two shapes; the lines are unchanged.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the outer flame and the lines, fill="…" for the inner flame. lib.fire places it. -->
+  <symbol id="fire-flame" viewBox="0 0 24 24" overflow="visible">
+    <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 21C17.0495 21 20 18.0956 20 13.125C20 8.15444 12 3 12 3C12 3 4 8.15444 4 13.125C4 18.0956 6.95054 21 12 21Z" fill="currentColor"/>
+      <path d="M8 18C8 20.4148 9.79086 21 12 21C15.7587 21 17 18.5 14.5 13.5C11 18 10.5 11 11 9C9.5 12 8 14.8177 8 18Z"/>
+    </g>
+  </symbol>
+  <use href="#fire-flame" x="-36.0" y="-36.0" width="72" height="72" color="#ec6624" fill="#ffd166"/>
+</svg>

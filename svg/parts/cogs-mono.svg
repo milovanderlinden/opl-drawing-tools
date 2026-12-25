@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="166" height="136" viewBox="-50.4 -84.9 165.7 136.3">
   <!-- Two cogs in one colour: a large one (radius 50) centred at 0 0 and a small one (radius 35) up to its right at 79.2 -48.4.
-       Colour: color="…" for the cogs, fill="…" for their holes (white if you leave it out in lib.cogs_mono).
-       svg/parts/cogs.svg is the three-cog part in fixed colours. -->
+       Each cog is the filled cog of svg/parts/settings-filled.svg: the "settings" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/settings.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the cogs. The holes are cut out: what is behind them shows through. -->
   <symbol id="cogs-mono" viewBox="-50.4 -84.9 165.7 136.3" overflow="visible">
-    <polygon points="38.9,-9.5 49.5,-6.7 49.5,6.7 38.9,9.5 35.9,17.7 42.3,26.7 33.7,37.0 23.7,32.3 16.1,36.6 15.2,47.6 2.0,50.0 -2.6,39.9 -11.2,38.4 -19.0,46.3 -30.6,39.6 -27.7,28.9 -33.3,22.2 -44.3,23.2 -48.9,10.7 -39.8,4.4 -39.8,-4.4 -48.9,-10.7 -44.3,-23.2 -33.3,-22.2 -27.7,-28.9 -30.6,-39.6 -19.0,-46.3 -11.2,-38.4 -2.6,-39.9 2.0,-50.0 15.2,-47.6 16.1,-36.6 23.7,-32.3 33.7,-37.0 42.3,-26.7 35.9,-17.7" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="0" cy="0" r="15" stroke="none"/>
-    <polygon points="106.4,-55.1 113.9,-53.1 113.9,-43.7 106.4,-41.7 104.3,-36.0 108.8,-29.7 102.8,-22.5 95.8,-25.8 90.5,-22.8 89.8,-15.1 80.6,-13.4 77.4,-20.5 71.4,-21.5 65.9,-16.0 57.8,-20.7 59.8,-28.2 55.9,-32.8 48.2,-32.1 45.0,-40.9 51.4,-45.4 51.4,-51.4 45.0,-55.9 48.2,-64.7 55.9,-64.0 59.8,-68.6 57.8,-76.1 65.9,-80.8 71.4,-75.3 77.4,-76.3 80.6,-83.4 89.8,-81.7 90.5,-74.0 95.8,-71.0 102.8,-74.3 108.8,-67.1 104.3,-60.8" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="79.2" cy="-48.4" r="10.5" stroke="none"/>
+    <g transform="translate(0 0) scale(5) translate(-12 -12)"><path d="M19.6224 10.3954L18.5247 7.7448L20 6L18 4L16.2647 5.48295L13.5578 4.36974L12.9353 2H10.981L10.3491 4.40113L7.70441 5.51596L6 4L4 6L5.45337 7.78885L4.3725 10.4463L2 11V13L4.40111 13.6555L5.51575 16.2997L4 18L6 20L7.79116 18.5403L10.397 19.6123L11 22H13L13.6045 19.6132L16.2551 18.5155C16.6969 18.8313 18 20 18 20L20 18L18.5159 16.2494L19.6139 13.598L21.9999 12.9772L22 11L19.6224 10.3954ZM12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" fill-rule="evenodd" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g>
+    <g transform="translate(79.2 -48.4) scale(3.5) translate(-12 -12)"><path d="M19.6224 10.3954L18.5247 7.7448L20 6L18 4L16.2647 5.48295L13.5578 4.36974L12.9353 2H10.981L10.3491 4.40113L7.70441 5.51596L6 4L4 6L5.45337 7.78885L4.3725 10.4463L2 11V13L4.40111 13.6555L5.51575 16.2997L4 18L6 20L7.79116 18.5403L10.397 19.6123L11 22H13L13.6045 19.6132L16.2551 18.5155C16.6969 18.8313 18 20 18 20L20 18L18.5159 16.2494L19.6139 13.598L21.9999 12.9772L22 11L19.6224 10.3954ZM12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" fill-rule="evenodd" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></g>
   </symbol>
-  <use href="#cogs-mono" x="-50.4" y="-84.9" width="165.7" height="136.3" color="#8c8c8c" fill="#fff"/>
+  <use href="#cogs-mono" x="-50.4" y="-84.9" width="165.7" height="136.3" color="#8c8c8c"/>
 </svg>
