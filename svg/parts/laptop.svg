@@ -1,12 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="138" viewBox="-110 -60 220 138">
-  <!-- An open laptop, with the centre of the lid at 0 0: the lid is 180 by 120, the base 220 by 18.
-       Colours, on the <use>: color="…" for the lid, fill="…" for the screen and stroke="…" for the base.
-       Always set all three: the screen is black and the base is missing otherwise.
-       The base is a rounded outline so that it takes its colour from stroke. -->
-  <symbol id="laptop" viewBox="-110 -60 220 138" overflow="visible">
-    <rect x="-90" y="-60" width="180" height="120" rx="10" fill="currentColor" stroke="none"/>
-    <rect x="-78" y="-48" width="156" height="96" rx="4" stroke="none"/>
-    <rect x="-103" y="67" width="206" height="4" fill="none" stroke-width="14" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a laptop, in lines: the "laptop" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/laptop.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and one path added behind the lines, the screen, to take the fill.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the screen. lib.icon places it. -->
+  <symbol id="laptop" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M3.2 14.2222V4C3.2 2.89543 4.09543 2 5.2 2H18.8C19.9046 2 20.8 2.89543 20.8 4V14.2222Z" stroke="none"/>
+      <path fill="none" d="M3.2 14.2222V4C3.2 2.89543 4.09543 2 5.2 2H18.8C19.9046 2 20.8 2.89543 20.8 4V14.2222M3.2 14.2222H20.8M3.2 14.2222L1.71969 19.4556C1.35863 20.7321 2.31762 22 3.64418 22H20.3558C21.6824 22 22.6414 20.7321 22.2803 19.4556L20.8 14.2222" stroke="currentColor" stroke-width="1.5"/>
+      <path fill="none" d="M11 19L13 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </symbol>
-  <use href="#laptop" x="-110" y="-60" width="220" height="138" color="#8c8c8c" fill="#e6e6e6" stroke="#a6a6a6"/>
+  <use href="#laptop" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

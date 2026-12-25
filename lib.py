@@ -127,8 +127,8 @@ def contract(x,y,s=1,seal=True):
 def badge(x,y,m,c,path,desc,fs=18):
     return f'<rect x="{x}" y="{y}" width="560" height="52" rx="8" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="2"/><rect x="{x+8}" y="{y+8}" width="100" height="36" rx="6" fill="{c}"/>'+t(x+58,y+33,m,fs,"#fff",True)+t(x+124,y+33,path,fs,B,True,"start",M)+t(x+548,y+33,desc,15,"#5d7a99",False,"end")
 def laptop(x,y,c=B):
-    """A laptop with a shadow, the lid 120 by 80 with its top left corner at x y (svg/parts/laptop.svg)."""
-    return open_laptop(x+60,y+40,2/3,c,shadow=True)
+    """A laptop whose screen is 120 wide with its top left corner at x y: the Iconoir laptop (lib.open_laptop)."""
+    return open_laptop(x+60,y+40,2/3,c)
 def sketch(kind,x,y,w,h,c=B,sw=3):
     s=f'fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
     cx,cy=x+w/2,y+h/2
@@ -382,7 +382,7 @@ def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
 
 def timer(x,y,minutes,r=40):
-    """A timer for 1, 2, 5, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
+    """A timer for 1, 2, 5, 8, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):
@@ -394,11 +394,12 @@ def rocket_part(x,y,s=1,c=R):
     """A rocket in lines, pointing up, in a box 76*s by 84*s centred at x y with the nose at y-50*s
     (svg/parts/rocket.svg, the Iconoir rocket). c is its colour. lib.rocket draws a filled one."""
     return f'<use href="parts/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}" color="{c}"/>'
-def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base="#3f5f80",shadow=False):
-    """An open laptop, the lid centred at x y, 180*s by 120*s, with the lid in c, the screen in screen
-    and the base in base (svg/parts/laptop.svg)."""
-    u=part('laptop',x-110*s,y-60*s,220*s,138*s,c,screen,base)
-    return f'<g filter="url(#sh)">{u}</g>' if shadow else u
+def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base=None,shadow=False):
+    """An open laptop in the box of an earlier laptop part: its lid was 180*s wide, centred at x y, and its base ended
+    78*s below that. It is now the Iconoir laptop (svg/parts/laptop.svg), its screen .82 times as wide as that lid and
+    its base ending at the same place; lines in c, the screen filled with screen. base and shadow change nothing."""
+    u=.82*180*s/17.6   # the Iconoir screen is 17.6 of its 24 units wide; the icon is centred on x, its base at 22 units
+    return part('laptop',x-12*u,y+78*s-22*u,24*u,24*u,c,screen)
 def question_circle(x,y,r,c=B):
     """A circle with a white question mark, centre x y, radius r (svg/parts/help-circle-solid.svg)."""
     return part('help-circle-solid',x-r,y-r,2*r,2*r,c)

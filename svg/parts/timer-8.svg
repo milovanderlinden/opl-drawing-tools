@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="-40 -40 80 80">
+  <!-- A timer for 8 minutes, centred at 0 0 with a radius of 40: a white disc, a grey ring, an orange arc for 8 of the
+       60 minutes from the top, and the number 8 in the middle. Its colours are part of the drawing.
+       lib.timer places it, with a shadow. -->
+  <symbol id="timer-8" viewBox="-40 -40 80 80" overflow="visible">
+    <circle cx="0" cy="0" r="40" fill="#fff"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#e6ebf1" stroke-width="10"/>
+    <path d="M0 -30 A30 30 0 0 1 22.29 -20.07" fill="none" stroke="#ec6624" stroke-width="10"/>
+    <text x="0" y="7.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="21" fill="#154273">8</text>
+  </symbol>
+  <use href="#timer-8" x="-40" y="-40" width="80" height="80"/>
+</svg>
