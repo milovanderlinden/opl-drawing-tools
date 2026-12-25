@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a test tube, in lines: the "test-tube" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/test-tube.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and a fill path for the liquid, under its wavy line.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the liquid. lib.icon places it. -->
+  <symbol id="test-tube" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M16.091 11.0194C13.2146 10.1673 11.6877 11.801 8.81128 10.9489L8.2 10.95L5.7251 14.4875C4.68838 15.9681 3.68394 18.2743 6.1414 19.995C8.59885 21.7157 10.4224 19.9831 11.4592 18.5025L16.7 11.02Z" stroke="none"/>
+      <path d="M6.1414 19.995C8.59885 21.7157 10.4224 19.9831 11.4592 18.5025L18.7592 8.07692L20.7255 7.0122L14.1723 2.42358L5.7251 14.4875C4.68838 15.9681 3.68394 18.2743 6.1414 19.995Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path d="M16.091 11.0194C13.2146 10.1673 11.6877 11.801 8.81128 10.9489" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </symbol>
+  <use href="#test-tube" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>

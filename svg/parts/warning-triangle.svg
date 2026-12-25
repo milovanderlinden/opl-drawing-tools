@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a warning sign, in lines: the "warning-triangle" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/warning-triangle.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the triangle. lib.icon places it. -->
+  <symbol id="warning-triangle" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M20.0429 21H3.95705C2.41902 21 1.45658 19.3364 2.22324 18.0031L10.2662 4.01533C11.0352 2.67792 12.9648 2.67791 13.7338 4.01532L21.7768 18.0031C22.5434 19.3364 21.581 21 20.0429 21Z" stroke="currentColor" stroke-linecap="round"/>
+      <path d="M12 9V13" stroke="currentColor" stroke-linecap="round" fill="none"/>
+      <path d="M12 17.01L12.01 16.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </symbol>
+  <use href="#warning-triangle" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>
