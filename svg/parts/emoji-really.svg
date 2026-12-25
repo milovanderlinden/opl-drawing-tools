@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a tired face, in lines: the "emoji-really" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/emoji-really.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and a fill path for the face.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the face. lib.icon places it. -->
+  <symbol id="emoji-really" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12Z" stroke="none"/>
+      <path fill="none" d="M10 9H8M16 9H14M15 15H9M2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#emoji-really" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>

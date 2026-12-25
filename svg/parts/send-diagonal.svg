@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a paper plane, in lines: the "send-diagonal" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/send-diagonal.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the plane. lib.icon places it. -->
+  <symbol id="send-diagonal" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M22.1525 3.55321L11.1772 21.0044L9.50686 12.4078L2.00002 7.89795L22.1525 3.55321Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="none" d="M9.45557 12.4436L22.1524 3.55321" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#send-diagonal" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>
