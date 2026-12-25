@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a t-shirt, in lines: the "shirt" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/shirt.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and one path added behind the lines, the outline of the shirt, to take the fill.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines, and fill="…" (none by default) for the shirt. lib.icon places it. -->
+  <symbol id="shirt" viewBox="0 0 24 24" overflow="visible">
+    <g stroke-width="1.5">
+      <path d="M6 4H9C9 4 9 7 12 7C15 7 15 4 15 4H18L22.4429 5.77717C22.7506 5.90023 22.9002 6.24942 22.7772 6.55709L21.1509 10.6228C21.0597 10.8506 20.8391 11 20.5938 11H18V19.4C18 19.7314 17.7314 20 17.4 20H6.6C6.26863 20 6 19.7314 6 19.4V11H3.40615C3.1608 11 2.94018 10.8506 2.84906 10.6228L1.22276 6.55709C1.09969 6.24942 1.24934 5.90023 1.55701 5.77717L6 4Z" stroke="none"/>
+      <path fill="none" d="M6 4H9C9 4 9 7 12 7C15 7 15 4 15 4H18M18 11V19.4C18 19.7314 17.7314 20 17.4 20H6.6C6.26863 20 6 19.7314 6 19.4L6 11" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="none" d="M18 4L22.4429 5.77717C22.7506 5.90023 22.9002 6.24942 22.7772 6.55709L21.1509 10.6228C21.0597 10.8506 20.8391 11 20.5938 11H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="none" d="M5.99993 4L1.55701 5.77717C1.24934 5.90023 1.09969 6.24942 1.22276 6.55709L2.84906 10.6228C2.94018 10.8506 3.1608 11 3.40615 11H5.99993" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#shirt" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
+</svg>

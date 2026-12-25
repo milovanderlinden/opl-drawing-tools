@@ -382,7 +382,7 @@ def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
 
 def timer(x,y,minutes,r=40):
-    """A timer for 2, 5, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
+    """A timer for 1, 2, 5, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):
@@ -465,6 +465,10 @@ def t(x,y,s,*a,**k):
 def tl(x,y,lines,*a,**k):
     if any(str(l).strip() for l in lines): raise ValueError(f"text in drawing: {lines!r}")
     return ''
+def allowed_text(x,y,s,*a,**k):
+    """The one way past the guard: text the user asked for in a drawing, such as the percentages and version numbers
+    of Canary Release (asked for on 2026-12-25). Same arguments as t."""
+    return _t(x,y,s,*a,**k)
 def stage(name,body): render('st_'+name,svg(400,260,body),f'static/images/{name}.webp')
 def carrow(cx,cy,r,a0,a1,c=B,w=10):
     """A circular arrow, clockwise from angle a0 to a1 (degrees, 0 = right), with a filled head along the circle."""
@@ -532,3 +536,32 @@ def chart_line(pts,c=R,w=8,dots=True,dash=None):
     o=f'<path d="{d}" {st(w,c)}'+(f' stroke-dasharray="{dash}"' if dash else '')+'/>'
     if dots and not dash: o+=''.join(f'<circle cx="{_n(x)}" cy="{_n(y)}" r="{w*1.05:.1f}" fill="#fff" stroke="{c}" stroke-width="{w*.6:.1f}"/>' for x,y in pts)
     return o
+
+# Deployments (Blue Green Deployments, Canary Release): a router that sends traffic to environments.
+ENV_BLUE,ENV_GREEN,ENV_RED="#2b8fd6",G,"#c2410c"
+ENV_LIGHT={ENV_BLUE:"#ddeffa",ENV_GREEN:"#e6f4d9",ENV_RED:"#fde0d6"}
+def router(x,y,s=1):
+    """The router: white arrows left and right on a dark rounded square."""
+    w=96*s
+    return (f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-w*.42)}" width="{_n(w)}" height="{_n(w*.84)}" rx="{_n(12*s)}" fill="{B}"/></g>'
+            f'<g transform="rotate(90 {_n(x)} {_n(y)})">'+icon('data-transfer-both',x,y,64*s,'#fff')+'</g>')
+def environment(x,y,c,s=1,label=None):
+    """An environment: a white card with a border in its colour and the Iconoir server in it. label (a version number,
+    on Canary Release) puts the server higher and the label under it."""
+    w,h=150*s,112*s
+    card_=f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(12*s)}" fill="#fff" stroke="{c}" stroke-width="{_n(6*s)}"/></g>'
+    if label is None: return card_+icon('server',x,y,76*s,c).replace('/>',f' fill="{ENV_LIGHT[c]}"/>',1)
+    return card_+icon('server',x,y-15*s,58*s,c).replace('/>',f' fill="{ENV_LIGHT[c]}"/>',1)+allowed_text(x,y+38*s,label,round(28*s),c,True)
+def share(x,y,label,c,s=1):
+    """A share of the traffic, such as 5%, on a white pill with a shadow, centred at x y."""
+    w,h=(30+17*len(label))*s,34*s
+    return f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(h/2)}" fill="#fff"/></g>'+allowed_text(x,y+8.5*s,label,round(24*s),c,True)
+def disc_badge(name,x,y,r,c):
+    """A solid Iconoir circle icon (such as check-circle-solid) of radius r at x y, on a white disc with a shadow."""
+    return f'<g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r+3)}" fill="#fff"/></g>'+part(name,x-r,y-r,2*r,2*r,c)
+def link(x1,y1,x2,y2,c,w=8):
+    """A live connection: a solid line in colour c."""
+    return f'<path d="M{_n(x1)} {_n(y1)} L{_n(x2)} {_n(y2)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+def link_idle(x1,y1,x2,y2,w=6):
+    """A connection without traffic: a grey dotted line."""
+    return f'<path d="M{_n(x1)} {_n(y1)} L{_n(x2)} {_n(y2)}" fill="none" stroke="#a3b1c0" stroke-width="{w}" stroke-linecap="round" stroke-dasharray="1 {w*2.2:.0f}"/>'
