@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
+  <!-- An icon of a video camera, in lines: the "video-camera" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
+       icons/regular/video-camera.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
+       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
+       Colour: color="…" for the lines. lib.icon places it. -->
+  <symbol id="video-camera" viewBox="0 0 24 24" overflow="visible">
+    <g fill="none" stroke-width="1.5">
+      <path d="M15 12V16.4C15 16.7314 14.7314 17 14.4 17H3.6C3.26863 17 3 16.7314 3 16.4V7.6C3 7.26863 3.26863 7 3.6 7H14.4C14.7314 7 15 7.26863 15 7.6V12ZM15 12L20.0159 7.82009C20.4067 7.49443 21 7.77232 21 8.28103V15.719C21 16.2277 20.4067 16.5056 20.0159 16.1799L15 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <use href="#video-camera" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
+</svg>
