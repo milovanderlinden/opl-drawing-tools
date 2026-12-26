@@ -1,54 +1,64 @@
-import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
-D="#1f2d3d"
-def actor(x,y,s=1,c=D): return person(x,y-40*s,1.3*s,c)
-def bub(x,y,s=1,c=D): return f'<path d="M{x-40*s:.0f} {y-38*s:.0f} H{x+40*s:.0f} V{y+22*s:.0f} H{x-12*s:.0f} L{x-34*s:.0f} {y+44*s:.0f} V{y+22*s:.0f} H{x-40*s:.0f}Z" fill="#fff" stroke="{c}" stroke-width="{11*s:.1f}" stroke-linejoin="round"/>'
-def pdoc(x,y,s=1,c=D): return f'<path d="M{x-34*s:.0f} {y-46*s:.0f} H{x+14*s:.0f} L{x+34*s:.0f} {y-26*s:.0f} V{y+46*s:.0f} H{x-34*s:.0f}Z" fill="{c}"/><rect x="{x-20*s:.0f}" y="{y-2*s:.0f}" width="{40*s:.0f}" height="{8*s:.0f}" fill="#fff"/><rect x="{x-20*s:.0f}" y="{y+16*s:.0f}" width="{40*s:.0f}" height="{8*s:.0f}" fill="#fff"/>'
-def sysl(x,y,s=1,c=D): return open_laptop(x,y-6.5*s,(100+11)*s/180,c,"#fff",c)
-def info(x,y,s=1,c=D): return f'<circle cx="{x}" cy="{y}" r="{38*s:.0f}" fill="#fff" stroke="{c}" stroke-width="{10*s:.1f}"/><circle cx="{x}" cy="{y-16*s:.0f}" r="{6*s:.0f}" fill="{c}"/><rect x="{x-5*s:.0f}" y="{y-4*s:.0f}" width="{10*s:.0f}" height="{28*s:.0f}" fill="{c}"/>'
-def ar(x1,y1,x2,y2,s=1): return arrow(x1,y1,x2,y2,D,6*s)
-def mk(x,y,s=1): return f'<circle cx="{x}" cy="{y}" r="{20*s:.0f}" fill="{R}" stroke="#fff" stroke-width="{5*s:.0f}"/>'
+# Domain Storytelling: the header, a domain expert tells a story and a moderator draws it on a board; the panel, a domain
+# story of seven sentences in pictograms; and the five stages.
+# Icons from Iconoir: user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
+# check-circle-solid. The pictograms are all drawn at the same scale, so their lines are the same width.
+# Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
+import math,os,sys
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
+from lib import *
+from lib import _n
 
-def story(s=1,ox=0,oy=0):
-    P=lambda x,y:(ox+x*s,oy+y*s)
-    o=''
-    C,K,S=P(150,400),P(600,400),P(1060,400)
-    o+=actor(*C,s)+actor(*K,s)+sysl(*S,s)
-    objs=[(bub,360,130),(bub,360,400),(bub,360,600),(bub,360,740),(pdoc,850,150),(pdoc,850,400),(info,870,660)]
-    for f,x,y in objs: o+=f(*P(x,y),s)
-    A=[((190,320),(310,160)),((410,160),(560,320)),          # 1 asks for reservation
-       ((650,320),(800,170)),((900,170),(1030,330)),         # 2 finds seats in screen plan
-       ((550,400),(420,400)),((300,400),(220,400)),          # 3 recommends available seats
-       ((200,470),(310,580)),((410,580),(560,470)),          # 4 confirms offered seats
-       ((650,400),(800,400)),((900,400),(990,400)),          # 5 marks seats as reserved
-       ((1050,470),(920,630)),((820,630),(650,480)),         # 6 system generates number
-       ((570,480),(410,720)),((300,720),(160,500))]          # 7 tells reservation number
-    for (a,b) in A: o+=ar(*P(*a),*P(*b),s)
-    for k in range(0,14,2):
-        (x1,y1),(x2,y2)=A[k]; o+=mk(*P(x1+(x2-x1)*.3,y1+(y2-y1)*.3),s)
+def filled(name,x,y,w,c,f):
+    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
+PICT={'actor':'user','bubble':'chat-bubble-empty','doc':'page','system':'laptop','info':'info-circle'}
+def pict(kind,x,y,w): return filled(PICT[kind],x,y,w,B,"#fff") if kind!='actor' else icon('user',x,y,w,B)
+def link(a,b,gap,w):
+    """An orange arrow, with the arrow head marker, from node a to node b (x y pairs), gap short of their centres at both ends
+    (a quarter more for a diagonal)."""
+    (x1,y1),(x2,y2)=a,b; L=math.hypot(x2-x1,y2-y1); ux,uy=(x2-x1)/L,(y2-y1)/L
+    if abs(ux)>.3 and abs(uy)>.3: gap*=1.25   # a diagonal arrow keeps clear of the corners of the pictograms
+    return arrow(_n(x1+ux*gap),_n(y1+uy*gap),_n(x2-ux*gap),_n(y2-uy*gap),R,w)
+def story(nodes,sentences,ox,oy,s,w,gap,aw):
+    """A domain story: pictograms at nodes (kind, x, y), and sentences, each a chain of node names linked by arrows,
+    Placed at ox oy and scaled by s."""
+    P={k:(ox+x*s,oy+y*s) for k,(kind,x,y) in nodes.items()}
+    o=''.join(pict(kind,*P[k],w*s) for k,(kind,x,y) in nodes.items())
+    for chain in sentences:
+        for j in range(len(chain)-1): o+=link(P[chain[j]],P[chain[j+1]],gap*s,aw*s)
     return o
 
-def mini(x,y,s=1):
-    # actor -> bubble -> actor, then actor -> document -> system; positions from top-left x,y
-    P=lambda a,b:(x+a*s,y+b*s)
-    o=actor(*P(60,110),s)+bub(*P(220,80),s)+actor(*P(380,110),s)
-    o+=ar(*P(105,70),*P(170,70),s)+ar(*P(270,70),*P(335,70),s)+mk(*P(130,70),s)
-    o+=pdoc(*P(220,240),s)+sysl(*P(380,250),s)
-    o+=ar(*P(370,150),*P(260,210),s)+ar(*P(260,250),*P(310,250),s)+mk(*P(330,165),s)
-    return o
-panel('domain-storytelling-story',story(1,0,-20))
+# The worked example: a customer reserves cinema seats with a cashier, who uses the ticket system. The layout is kept
+# from the earlier drawing; only the pictograms are now Iconoir icons.
+NODES={'C':('actor',150,400),'K':('actor',600,400),'S':('system',1060,400),
+       'b1':('bubble',360,130),'b2':('bubble',360,400),'b3':('bubble',360,600),'b4':('bubble',360,740),
+       'd1':('doc',850,150),'d2':('doc',850,400),'i':('info',870,660)}
+SENTENCES=(('C','b1','K'),('K','d1','S'),('K','b2','C'),('C','b3','K'),('K','d2','S'),('S','i','K'),('K','b4','C'))
+panel('domain-storytelling-story',story(NODES,SENTENCES,0,-20,1,110,70,ARROW_PN))
 
-# header: expert tells, moderator draws on a board
-o=f'<g filter="url(#sh)"><rect x="740" y="210" width="440" height="330" rx="14" fill="#fff"/></g>'
-o+=mini(745,225,.95)
-o+=person(520,560,1.6,SKIN[0])+bub(560,380,1.3,B)
-o+=''.join(f'<rect x="{528}" y="{356+k*18}" width="{[60,44][k]}" height="9" rx="4" fill="#9aa7b5"/>' for k in range(2))
-o+=person(1060,640,1.5,P)+marker(1120,600,1.0,-20)
+# A short story for the board: actor tells actor something, then works with a document in a system.
+MINI={'A':('actor',70,80),'B':('bubble',220,80),'A2':('actor',370,80),'D':('doc',220,240),'L':('system',370,240)}
+def mini(x,y,s): return story(MINI,(('A','B','A2'),('A2','D','L')),x,y,s,96,58,5)
+def board(x,y,s):
+    """A white board 440*s by 320*s with its top left at x y, with the short story on it."""
+    return card(x,y,_n(440*s),_n(320*s),"#fff",14)+mini(x,y,s)
+
+# Header: the domain expert tells, the moderator draws on the board.
+def header_board(x,y,s,pen=False):
+    """The header's board, 440 by 320 at scale 1, its top left at x y, scaled by s, and with pen the pencil leaning on its right
+    side, outside the board, as 10 for 10 holds it. Reused in the stages."""
+    return f'<g transform="translate({_n(x)} {_n(y)}) scale({s})">'+board(0,0,1)+(pencil(444,262,125,.9) if pen else '')+'</g>'
+o=header_board(614,210,1,True)
+o+=icon('user',516,640,220,B)+filled('chat-bubble',566,404,130,B,"#fff")
+o+=icon('user',980,725,175,B)
 header('domain-storytelling-illustration',o)
 
-# stages
-stage('domain-storytelling-example', person(130,110,1.1,SKIN[0])+bub(250,100,1.0,B)+''.join(f'<rect x="222" y="{82+k*16}" width="{[56,40][k]}" height="8" rx="4" fill="#9aa7b5"/>' for k in range(2)))
-stage('domain-storytelling-questions', ''.join(bub(110+k*95,130,.85,B)+qmark(110+k*95,122,.6,R) for k in range(3)))
-stage('domain-storytelling-draw', f'<g filter="url(#sh)"><rect x="60" y="40" width="230" height="180" rx="10" fill="#fff"/></g>'+mini(72,48,.48)+marker(320,200,.8,-30))
-stage('domain-storytelling-check', f'<g filter="url(#sh)"><rect x="150" y="40" width="200" height="160" rx="10" fill="#fff"/></g>'+mini(160,52,.42)+person(90,110,1.0,SKIN[0])+ok(330,200,26))
-stage('domain-storytelling-next', f'<g filter="url(#sh)"><rect x="40" y="70" width="140" height="110" rx="10" fill="#fff"/></g>'+mini(45,77,.3)+arrow(195,125,240,125,R,7)+''.join(f'<g filter="url(#sh)"><rect x="{255+(k%2)*58}" y="{70+(k//2)*58}" width="50" height="50" rx="3" fill="{[OR,Y,OR,BL][k]}"/></g>' for k in range(4)))
-print('ok')
+# The stages.
+SX,SY,SW=150,140,150   # the person in Pick an example and Check
+stage('domain-storytelling-example',icon('user',SX,SY,SW,B)+filled('chat-bubble',272,82,110,B,"#fff"))
+stage('domain-storytelling-questions',''.join(filled('chat-bubble-question',90+k*110,130,104,B,"#fff") for k in range(3)))
+stage('domain-storytelling-draw',header_board(66,56,.5,True))
+stage('domain-storytelling-check',icon('user',SX-62,SY,SW,B)+header_board(166,52,.437)+icon('check-circle-solid',366,212,56,G))
+o=header_board(12,80,.307)+arrow(160,130,190,130,R,ARROW_ST)
+o+=''.join(sticky(250+(k%2)*80,90+(k//2)*80,(Y,PK,LG,BL)[k],(-4,3,-2,4)[k],(3,2,4,3)[k],NOTE,NOTE) for k in range(4))
+stage('domain-storytelling-next',o)
