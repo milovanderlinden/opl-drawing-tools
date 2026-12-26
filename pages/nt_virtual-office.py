@@ -1,3 +1,6 @@
+# Virtual Office: the header and the panels, a picture of a ship as the office, its areas circled and the team's
+# sticky notes placed in them; the stages Picture, Areas, Place and Return. The notes are our sticky notes.
+# Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 SEA='#4fb3d9'
 def waves(x1,x2,y,c="#fff",w=6):
@@ -19,6 +22,9 @@ def boat(cx,cy,s=1):
     return o
 ZONES=lambda cx,cy,s:[(cx,cy-238*s,70*s),(cx+90*s,cy-120*s,70*s),(cx-240*s,cy+10*s,60*s),(cx+180*s,cy+92*s,70*s),(cx-180*s,cy+92*s,70*s),(cx+250*s,cy+225*s,60*s)]
 def zones(cx,cy,s): return ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="none" stroke="{R}" stroke-width="{5*s:.0f}" stroke-dasharray="{14*s:.0f} {10*s:.0f}"/>' for x,y,r in ZONES(cx,cy,s))
+def note(x,y,w,h,c,r=0,lines=2):
+    """Our sticky note (lib.sticky), w by h with its top left at x y, turned r degrees, with two lines of writing."""
+    return sticky(x+w/2,y+h/2,c,r,2,w,h)
 NC=[Y,PK,G,BL,OR,Y,PK,BL]
 def notes(cx,cy,s,counts=(2,1,1,3,2,1)):
     o='';k=0
@@ -39,4 +45,3 @@ pl=frame+''.join(f'<circle cx="{x}" cy="{y}" r="30" fill="none" stroke="{R}" str
 stage('virtual-office-place',pl)
 cyc=f''+carrow(201,130,70,-90,192,B,12)+f''+note(178,108,44,44,Y,-6,0)
 stage('virtual-office-return',cyc)
-print('ok')

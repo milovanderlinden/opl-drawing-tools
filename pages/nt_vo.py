@@ -1,16 +1,18 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
-def heart(x,y,s=1,c=R): return f'<path d="M{x} {y+30*s:.0f} C{x-60*s:.0f} {y-10*s:.0f} {x-40*s:.0f} {y-50*s:.0f} {x} {y-24*s:.0f} C{x+40*s:.0f} {y-50*s:.0f} {x+60*s:.0f} {y-10*s:.0f} {x} {y+30*s:.0f}Z" fill="{c}"/>'
-def target(x,y,s=1): return ''.join(f'<circle cx="{x}" cy="{y}" r="{r*s:.0f}" fill="{c}"/>' for r,c in ((46,R),(34,"#fff"),(22,R),(10,"#fff")))+f'<path d="M{x} {y} L{x+44*s:.0f} {y-44*s:.0f}" {st(6*s,B)}/>'
-def bars(x,y,s=1): return ''.join(f'<rect x="{x-44*s+k*24*s:.0f}" y="{y+40*s-h*s:.0f}" width="{18*s:.0f}" height="{h*s:.0f}" rx="{3*s:.0f}" fill="{c}"/>' for k,(h,c) in enumerate(((30,BL),(50,BL),(42,BL),(76,G))))
+# The four areas of the obeya, Material Design Icons (the parts of these names): bullseye-arrow (strategy),
+# chart-bar (data), heart-solid (culture); the work is a kanban of our sticky notes.
+def target(x,y,s=1): return icon('bullseye-arrow',x,y,92*s,R)
+def bars(x,y,s=1): return icon('chart-bar',x,y,92*s,G)
 def kanban(x,y,s=1):
+    """The work: three columns, the notes in them our sticky notes (lib.sticky), with writing when drawn large."""
     o=''
     for k in range(3):
         cx=x-40*s+k*40*s
         o+=f'<rect x="{cx-16*s:.0f}" y="{y-44*s:.0f}" width="{32*s:.0f}" height="{88*s:.0f}" rx="{4*s:.0f}" fill="#eef2f6"/>'
         for j in range(3-k):
-            o+=f'<rect x="{cx-12*s:.0f}" y="{y-38*s+j*28*s:.0f}" width="{24*s:.0f}" height="{22*s:.0f}" rx="{3*s:.0f}" fill="{[Y,BL,G][k]}"/>'
+            o+=sticky(round(cx,1),round(y-27*s+j*28*s,1),[Y,BL,G][k],(-3,2,-2,3)[(j+k)%4],2 if s>1 else 0,25*s,25*s,shadow=s>1)
     return o
-def culture(x,y,s=1): return heart(x,y,s*.9,R)
+def culture(x,y,s=1): return icon('heart-solid',x,y,84*s,R)
 IC=[target,bars,kanban,culture]
 def obeya(x,y,w,h,s=1):
     o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{16*s:.0f}" fill="{B}" filter="url(#sh)"/><rect x="{x+14*s:.0f}" y="{y+14*s:.0f}" width="{w-28*s:.0f}" height="{h-28*s:.0f}" rx="{8*s:.0f}" fill="#fff"/>'

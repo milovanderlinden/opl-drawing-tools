@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A bar chart: the "chart-bar" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/chart-bar/), @mdi/svg 7.4.47, svg/chart-bar.svg, by Austin Andrews, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="chart-bar" viewBox="0 0 24 24" overflow="visible">
+    <path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z" fill="currentColor"/>
+  </symbol>
+  <use href="#chart-bar" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
