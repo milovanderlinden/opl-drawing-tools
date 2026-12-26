@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a smiling face, in lines: the "emoji" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/emoji.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the fill.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. The face takes the fill given on the use (fill="…"); give one, or it is black. lib.icon places it. -->
+  <!-- An icon of a smiling face: the "emoticon-happy" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/emoticon-happy/), @mdi/svg 7.4.47, svg/emoticon-happy.svg, by Michael Irigoyen,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. A white disc behind the icon shows through its cut-out shapes, so they are white.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="emoji" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="none" d="M16.5 14.5C16.5 14.5 15 16.5 12 16.5C9 16.5 7.5 14.5 7.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15.5 9C15.2239 9 15 8.77614 15 8.5C15 8.22386 15.2239 8 15.5 8C15.7761 8 16 8.22386 16 8.5C16 8.77614 15.7761 9 15.5 9Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8.5 9C8.22386 9 8 8.77614 8 8.5C8 8.22386 8.22386 8 8.5 8C8.77614 8 9 8.22386 9 8.5C9 8.77614 8.77614 9 8.5 9Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -12)"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7,9.5C7,8.7 7.7,8 8.5,8C9.3,8 10,8.7 10,9.5C10,10.3 9.3,11 8.5,11C7.7,11 7,10.3 7,9.5M12,17.23C10.25,17.23 8.71,16.5 7.81,15.42L9.23,14C9.68,14.72 10.75,15.23 12,15.23C13.25,15.23 14.32,14.72 14.77,14L16.19,15.42C15.29,16.5 13.75,17.23 12,17.23M15.5,11C14.7,11 14,10.3 14,9.5C14,8.7 14.7,8 15.5,8C16.3,8 17,8.7 17,9.5C17,10.3 16.3,11 15.5,11Z" fill="currentColor"/></g>
   </symbol>
   <use href="#emoji" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="#fff"/>
 </svg>

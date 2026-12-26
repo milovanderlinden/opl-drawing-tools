@@ -1,9 +1,8 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 def fire(x,y,s=1):
+    """A campfire: two crossed logs and, on them, the fire-alert icon."""
     o=f'<path d="M{x-60*s:.0f} {y+20*s:.0f} L{x+60*s:.0f} {y-4*s:.0f} M{x-60*s:.0f} {y-4*s:.0f} L{x+60*s:.0f} {y+20*s:.0f}" {st(16*s,"#8a5a3b")}/>'
-    o+=f'<path d="M{x} {y-110*s:.0f} C{x+50*s:.0f} {y-60*s:.0f} {x+50*s:.0f} {y} {x} {y} C{x-50*s:.0f} {y} {x-50*s:.0f} {y-60*s:.0f} {x-10*s:.0f} {y-80*s:.0f} C{x-10*s:.0f} {y-60*s:.0f} {x} {y-60*s:.0f} {x} {y-110*s:.0f}Z" fill="{R}"/>'
-    o+=f'<path d="M{x} {y-60*s:.0f} C{x+26*s:.0f} {y-34*s:.0f} {x+24*s:.0f} {y} {x} {y} C{x-24*s:.0f} {y} {x-24*s:.0f} {y-30*s:.0f} {x} {y-60*s:.0f}Z" fill="{Y}"/>'
-    return o
+    return o+fire_alert(x,y-110*s,y)
 def face(x,y,r,kind,c=Y):
     o=f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="#e0a800" stroke-width="{r*.06:.0f}"/>'
     e=r*.32; o+=f'<circle cx="{x-e:.0f}" cy="{y-r*.2:.0f}" r="{r*.1:.0f}" fill="{B}"/><circle cx="{x+e:.0f}" cy="{y-r*.2:.0f}" r="{r*.1:.0f}" fill="{B}"/>'

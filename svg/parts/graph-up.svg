@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a rising line chart, in lines: the "graph-up" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/graph-up.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a rising line chart: the "chart-line" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/chart-line/), @mdi/svg 7.4.47, svg/chart-line.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="graph-up" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M20 20H4V4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M4 16.5L12 9L15 12L19.5 7.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.875) translate(-12 -12)"><path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z" fill="currentColor"/></g>
   </symbol>
   <use href="#graph-up" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

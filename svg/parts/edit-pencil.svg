@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- A pencil, in lines, lying at 45 degrees with its point down to the left, at 4.1 20.2 in the symbol's 24 units:
-       the "edit-pencil" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/edit-pencil.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, with a fill added behind its lines; the lines are unchanged.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, fill="…" for the pencil inside them. lib.pencil places it (white inside)
-       and turns it around its point. -->
+  <!-- A pencil, lying at 45 degrees with its point down to the left, at 4.1 20.2 in the symbol's 24 units: the "pencil" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/pencil/), @mdi/svg 7.4.47, svg/pencil.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="edit-pencil" viewBox="0 0 24 24" overflow="visible">
-    <path d="M14.3632 5.65156L15.8431 4.17157C16.6242 3.39052 17.8905 3.39052 18.6716 4.17157L20.0858 5.58579C20.8668 6.36683 20.8668 7.63316 20.0858 8.41421L18.6058 9.8942M14.3632 5.65156L4.74749 15.2672C4.41542 15.5993 4.21079 16.0376 4.16947 16.5054L3.92738 19.2459C3.87261 19.8659 4.39148 20.3848 5.0115 20.33L7.75191 20.0879C8.21972 20.0466 8.65806 19.8419 8.99013 19.5099L18.6058 9.8942M14.3632 5.65156L18.6058 9.8942" stroke="none"/>
-    <g fill="none" stroke-width="1.5">
-      <path d="M14.3632 5.65156L15.8431 4.17157C16.6242 3.39052 17.8905 3.39052 18.6716 4.17157L20.0858 5.58579C20.8668 6.36683 20.8668 7.63316 20.0858 8.41421L18.6058 9.8942M14.3632 5.65156L4.74749 15.2672C4.41542 15.5993 4.21079 16.0376 4.16947 16.5054L3.92738 19.2459C3.87261 19.8659 4.39148 20.3848 5.0115 20.33L7.75191 20.0879C8.21972 20.0466 8.65806 19.8419 8.99013 19.5099L18.6058 9.8942M14.3632 5.65156L18.6058 9.8942" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12.3 11.95) scale(1.017) translate(-12 -12)"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" fill="currentColor"/></g>
   </symbol>
   <use href="#edit-pencil" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="#fff"/>
 </svg>

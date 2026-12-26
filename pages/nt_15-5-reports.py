@@ -1,5 +1,5 @@
 # 15/5 Reports: the header and the four stages of the weekly rhythm, drawn from parts: the paper sheet (lib.paper),
-# the timers (lib.timer), the Iconoir edit-pencil (lib.pencil), the Iconoir eye (solid) on a white disc, and the arrow of
+# the timers (lib.timer), the edit-pencil (lib.pencil), the eye (solid) on a white disc, and the arrow of
 # 10 for 10 (lib.big_arrow).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math

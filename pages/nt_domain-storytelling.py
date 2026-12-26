@@ -1,6 +1,6 @@
 # Domain Storytelling: the header, a domain expert tells a story and a moderator draws it on a board; the panel, a domain
 # story of seven sentences in pictograms; and the five stages.
-# Icons from Iconoir: user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
+# Icons from Material Design Icons (the parts of these names): user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
 # check-circle-solid. The pictograms are all drawn at the same scale, so their lines are the same width.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys
@@ -9,7 +9,7 @@ from lib import *
 from lib import _n
 
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 PICT={'actor':'user','bubble':'chat-bubble-empty','doc':'page','system':'laptop','info':'info-circle'}
 def pict(kind,x,y,w): return filled(PICT[kind],x,y,w,B,"#fff") if kind!='actor' else icon('user',x,y,w,B)
@@ -29,7 +29,7 @@ def story(nodes,sentences,ox,oy,s,w,gap,aw):
     return o
 
 # The worked example: a customer reserves cinema seats with a cashier, who uses the ticket system. The layout is kept
-# from the earlier drawing; only the pictograms are now Iconoir icons.
+# from the earlier drawing; only the pictograms are now icons.
 NODES={'C':('actor',150,400),'K':('actor',600,400),'S':('system',1060,400),
        'b1':('bubble',360,130),'b2':('bubble',360,400),'b3':('bubble',360,600),'b4':('bubble',360,740),
        'd1':('doc',850,150),'d2':('doc',850,400),'i':('info',870,660)}

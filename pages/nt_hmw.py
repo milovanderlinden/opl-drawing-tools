@@ -7,7 +7,7 @@ def target(x,y,r): return ''.join(f'<circle cx="{x}" cy="{y}" r="{r*f:.0f}" fill
 # header: central question note radiating to ideas
 o=''
 pts=[(800+300*math.cos(math.radians(a)),500+230*math.sin(math.radians(a))) for a in (-150,-90,-30,30,150,90)]
-# The lines to the bulbs stop 42 short, at the bulb's edge: the Iconoir bulb is open, so its glass doesn't hide them.
+# The lines to the bulbs stop 42 short, at the bulb's edge: the bulb is open, so its glass doesn't hide them.
 for k,(x,y) in enumerate(pts):
     t=1-(42/math.hypot(x-800,y-500) if k%2==0 else 0)
     o+=f'<path d="M800 500 L{800+(x-800)*t:.0f} {500+(y-500)*t:.0f}" {st(8,GR)} stroke-dasharray="4 16"/>'

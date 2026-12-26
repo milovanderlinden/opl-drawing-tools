@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a thumb up, in lines: the "thumbs-up" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/thumbs-up.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a thumb up: the "thumb-up" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/thumb-up/), @mdi/svg 7.4.47, svg/thumb-up.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="thumbs-up" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M16.4724 20H4.1C3.76863 20 3.5 19.7314 3.5 19.4V9.6C3.5 9.26863 3.76863 9 4.1 9H6.86762C7.57015 9 8.22116 8.6314 8.5826 8.02899L11.293 3.51161C11.8779 2.53688 13.2554 2.44422 13.9655 3.33186C14.3002 3.75025 14.4081 4.30635 14.2541 4.81956L13.2317 8.22759C13.1162 8.61256 13.4045 9 13.8064 9H18.3815C19.7002 9 20.658 10.254 20.311 11.5262L18.4019 18.5262C18.1646 19.3964 17.3743 20 16.4724 20Z" stroke="currentColor" stroke-linecap="round"/>
-      <path d="M7 20L7 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(11.95 11.35) scale(0.8364) translate(-12 -11)"><path d="M23,10C23,8.89 22.1,8 21,8H14.68L15.64,3.43C15.66,3.33 15.67,3.22 15.67,3.11C15.67,2.7 15.5,2.32 15.23,2.05L14.17,1L7.59,7.58C7.22,7.95 7,8.45 7,9V19A2,2 0 0,0 9,21H18C18.83,21 19.54,20.5 19.84,19.78L22.86,12.73C22.95,12.5 23,12.26 23,12V10M1,21H5V9H1V21Z" fill="currentColor"/></g>
   </symbol>
   <use href="#thumbs-up" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

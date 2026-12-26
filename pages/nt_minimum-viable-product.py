@@ -1,9 +1,9 @@
 # Minimum Viable Product: the header, a skateboard, a scooter, a bicycle, a motorcycle and a car in a row, each usable, with a face
 # above each that smiles wider at every step; the panel where minimum and viable overlap; and the stages Objectives,
 # Problems, Choose, Plan and Feedback.
-# Icons from Iconoir: skateboarding, cycling, motorcycle, car, emoji, emoji-satisfied, square, square-dashed, view-grid, xmark-circle-solid,
-# check-circle-solid, triangle-flag, user, question-mark and chat-bubble-empty. Made from Iconoir's emoji:
-# emoji-smile-small, emoji-grin and emoji-grin-wide; the kick-scooter is our own part in the same lines.
+# Icons from Material Design Icons (the parts of these names): skateboarding, cycling, motorcycle, car, emoji, emoji-satisfied, square, square-dashed, view-grid, xmark-circle-solid,
+# check-circle-solid, triangle-flag, user, question-mark and chat-bubble-empty. Faces:
+# emoji-smile-small, emoji-grin and emoji-grin-wide and kick-scooter.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -12,7 +12,7 @@ from lib import _n
 
 RD="#d6334a"
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 FACES=('emoji-smile-small','emoji','emoji-satisfied','emoji-grin','emoji-grin-wide')   # from a small smile to a wide open grin
 def face(k,x,y,w): return filled(FACES[k],x,y,w,B,Y)

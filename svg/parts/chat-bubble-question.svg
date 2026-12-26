@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a speech bubble with a question mark, in lines: the "chat-bubble-question" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/chat-bubble-question.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the order of the paths.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the bubble; the bubble is drawn first, so the question mark stays on top. lib.icon places it. -->
+  <!-- An icon of a speech bubble with a question mark: the "comment-question" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/comment-question/), @mdi/svg 7.4.47, svg/comment-question.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="chat-bubble-question" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 13.8214 2.48697 15.5291 3.33782 17L2.5 21.5L7 20.6622C8.47087 21.513 10.1786 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="none" d="M9 9C9 5.49997 14.5 5.5 14.5 9C14.5 11.5 12 10.9999 12 13.9999" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="none" d="M12 18.01L12.01 17.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -12)"><path d="M4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2M12.19,5.5C11.3,5.5 10.59,5.68 10.05,6.04C9.5,6.4 9.22,7 9.27,7.69H11.24C11.24,7.41 11.34,7.2 11.5,7.06C11.7,6.92 11.92,6.85 12.19,6.85C12.5,6.85 12.77,6.93 12.95,7.11C13.13,7.28 13.22,7.5 13.22,7.8C13.22,8.08 13.14,8.33 13,8.54C12.83,8.76 12.62,8.94 12.36,9.08C11.84,9.4 11.5,9.68 11.29,9.92C11.1,10.16 11,10.5 11,11H13C13,10.72 13.05,10.5 13.14,10.32C13.23,10.15 13.4,10 13.66,9.85C14.12,9.64 14.5,9.36 14.79,9C15.08,8.63 15.23,8.24 15.23,7.8C15.23,7.1 14.96,6.54 14.42,6.12C13.88,5.71 13.13,5.5 12.19,5.5M11,12V14H13V12H11Z" fill="currentColor"/></g>
   </symbol>
   <use href="#chat-bubble-question" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

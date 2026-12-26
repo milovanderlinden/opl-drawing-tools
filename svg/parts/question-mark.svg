@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="57" height="101" viewBox="-27.5 -55.5 57 100.5">
-  <!-- A question mark without a circle, in lines: the "question-mark" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/question-mark.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box:
-       the viewBox is cut to the mark, so it fills the box of 57 by 100.5 that lib.qmark places.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the mark. -->
+  <!-- A question mark without a circle: the "help" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/help/), @mdi/svg 7.4.47, svg/help.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="question-mark" viewBox="7.15 3.75 9 16.01" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M7.90039 8.07954C7.90039 3.30678 15.4004 3.30682 15.4004 8.07955C15.4004 11.4886 11.9913 10.8067 11.9913 14.8976" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 19.01L12.01 18.9989" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(11.65 11.76) scale(1) translate(-11.65 -11.76)"><path d="M10,19H13V22H10V19M12,2C17.35,2.22 19.68,7.62 16.5,11.67C15.67,12.67 14.33,13.33 13.67,14.17C13,15 13,16 13,17H10C10,15.33 10,13.92 10.67,12.92C11.33,11.92 12.67,11.33 13.5,10.67C15.92,8.43 15.32,5.26 12,5A3,3 0 0,0 9,8H6A6,6 0 0,1 12,2Z" fill="currentColor"/></g>
   </symbol>
   <use href="#question-mark" x="-27.5" y="-55.5" width="57" height="100.5" color="#8c8c8c"/>
 </svg>

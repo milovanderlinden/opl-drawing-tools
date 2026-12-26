@@ -4,7 +4,7 @@ def die(x,y,sz,n,c="#fff",rot=0):
     P={1:[(0,0)],2:[(-1,-1),(1,1)],3:[(-1,-1),(0,0),(1,1)],4:[(-1,-1),(1,-1),(-1,1),(1,1)],5:[(-1,-1),(1,-1),(0,0),(-1,1),(1,1)],6:[(-1,-1),(1,-1),(-1,0),(1,0),(-1,1),(1,1)]}[n]
     o+=''.join(f'<circle cx="{x+dx*sz*.26:.0f}" cy="{y+dy*sz*.26:.0f}" r="{sz*.09:.0f}" fill="{B}"/>' for dx,dy in P)
     return o+'</g>'
-def flame(x,y,s): return f'<path d="M{x} {y-40*s:.0f} Q{x+30*s:.0f} {y-10*s:.0f} {x+22*s:.0f} {y+14*s:.0f} Q{x+14*s:.0f} {y+34*s:.0f} {x} {y+34*s:.0f} Q{x-24*s:.0f} {y+34*s:.0f} {x-24*s:.0f} {y+10*s:.0f} Q{x-24*s:.0f} {y-6*s:.0f} {x-10*s:.0f} {y-14*s:.0f} Q{x-6*s:.0f} {y-26*s:.0f} {x} {y-40*s:.0f}Z" fill="{R}"/><path d="M{x} {y-4*s:.0f} Q{x+14*s:.0f} {y+12*s:.0f} {x+8*s:.0f} {y+24*s:.0f} Q{x} {y+30*s:.0f} {x-8*s:.0f} {y+24*s:.0f} Q{x-12*s:.0f} {y+12*s:.0f} {x} {y-4*s:.0f}Z" fill="{Y}"/>'
+def flame(x,y,s): return fire_alert(x,y-40*s,y+34*s)   # the fire-alert icon
 def stream(x,y,n,w,h,gap,hot=None,s=1,waits=True):
     o=''
     for k in range(n):

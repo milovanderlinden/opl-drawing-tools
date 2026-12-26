@@ -1,7 +1,7 @@
-# Candy or Swag: the header, a Candy card with a cookie and a Swag card with a shirt (Iconoir half-cookie and shirt), with a
-# pile of cookies and a stack of shirts below them; the printable cards and the rules (these two keep their words,
+# Candy or Swag: the header, a Candy card with a sweet and a Swag card with a shirt (candy and shirt), with a
+# pile of sweets and a stack of shirts below them, in many colours; the printable cards and the rules (these two keep their words,
 # which are part of the game); and the stages Control, Collaboration and Transparency: four people at a table, each
-# with a card in front of them. Icons from Iconoir: half-cookie, shirt, user, chat-bubble-xmark, chat-bubble, eye-solid and timer-1.
+# with a card in front of them. Icons from Material Design Icons (the parts of these names): candy, shirt, user, chat-bubble-xmark, chat-bubble, eye-solid and timer-1.
 # It also makes the download static/downloads/candy-or-swag-cards.pdf: two A4 landscape pages, the cards and a
 # facilitator sheet (svg/pdf_candy-or-swag-cards-1.svg and -2.svg).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -10,25 +10,29 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
 from lib import _n
 
-COOKIE="#e8c39a"                           # the cookie's dough
-def cookie(x,y,w): return icon('half-cookie',x,y,w,B).replace('/>',f' fill="{COOKIE}"/>',1)
-def shirt(x,y,w,c=BL): return icon('shirt',x,y,w,B).replace('/>',f' fill="{c}"/>',1)
+CANDY=R; SHIRT="#2b7bbf"                   # the colours of the sweet and the shirt on the cards
+SWEETS=(R,"#e0559a",G,"#f2b705","#2b7bbf","#8e5bd0")   # the sweets in the pile
+def candy(x,y,w,c=CANDY,a=0):
+    """A sweet w wide centred at x y, in colour c, turned a degrees."""
+    return f'<g transform="rotate({a} {_n(x)} {_n(y)})">'+icon('candy',x,y,w,c)+'</g>' if a else icon('candy',x,y,w,c)
+def shirt(x,y,w,c=SHIRT): return icon('shirt',x,y,w,c)
 def game_card(cx,cy,w,h,a,body,rx=18,line=5):
     """A playing card w by h centred at cx cy, turned a degrees, white with a shadow like the cards elsewhere, with body on it."""
     return (f'<g transform="rotate({a} {cx} {cy})"><g filter="url(#sh)"><rect x="{_n(cx-w/2)}" y="{_n(cy-h/2)}" width="{w}" height="{h}" rx="{rx}" '
             f'fill="#fff"/></g>{body}</g>')
 
 # Header: the two cards, and below them what they win: a pile of cookies and a stack of shirts.
-o=game_card(580,400,280,360,-6,cookie(580,400,200))+game_card(1020,400,280,360,6,shirt(1020,400,210))
-for x,y in ((520,742),(640,746),(580,712),(580,790)): o+=cookie(x,y,104)
-for k,c in enumerate((OR,BL,LG)): o+=shirt(1004+k*16,770-k*30,140,c)
+o=game_card(580,400,280,360,-6,candy(580,400,200))+game_card(1020,400,280,360,6,shirt(1020,400,210))
+for k,(x,y,a) in enumerate(((490,778,-20),(670,780,25),(540,724,-8),(624,726,18),(580,792,-14),(580,690,30))): o+=candy(x,y,112,SWEETS[k],a)
+for x,y,a,c in ((944,770,-16,G),(1096,770,16,"#e0559a"),(990,744,-6,R),(1050,744,6,"#8e5bd0"),(1020,782,0,SHIRT)):   # a fan of shirts
+    o+=f'<g transform="rotate({a} {x} {y})" filter="url(#sh)">{shirt(x,y,124,c)}</g>'
 header('candy-or-swag-illustration',o)
 
 # The printable cards: four on a page, with dashed cutting lines. Their words stay: the players read them.
 CARDS=f'<path d="M700 0 V990 M0 495 H1400" fill="none" stroke="#aab6c3" stroke-width="2" stroke-dasharray="10 8"/>'
 for (qx,qy),kind in zip(((0,0),(700,0),(0,495),(700,495)),('Candy','Swag','Candy','Swag')):
     cx=qx+350
-    CARDS+=cookie(cx,qy+180,230) if kind=='Candy' else shirt(cx,qy+180,240)
+    CARDS+=candy(cx,qy+180,230) if kind=='Candy' else shirt(cx,qy+180,240)
     CARDS+=allowed_text(cx,qy+400,kind,84,B,True)
     CARDS+=allowed_text(qx+640,qy+468,'Candy or Swag · Open Practice Library',13,"#9aa7b5",anchor="end")
 panel('candy-or-swag-cards-printable',CARDS,1400,990)
@@ -37,7 +41,7 @@ panel('candy-or-swag-cards-printable',CARDS,1400,990)
 GREY="#5b6f86"
 def small_card(x,y,kind):
     o=f'<g filter="url(#sh)"><rect x="{x-34}" y="{y-46}" width="68" height="92" rx="8" fill="#fff"/></g>'
-    o+=cookie(x,y-12,50) if kind=='C' else shirt(x,y-12,52)
+    o+=candy(x,y-12,50) if kind=='C' else shirt(x,y-12,52)
     return o+allowed_text(x,y+32,'Candy' if kind=='C' else 'Swag',15,B,True)
 def nothing(x,y,r=22): return f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="#b8c2cc" stroke-width="3"/>'+cross(x,y,.8,"#b8c2cc",3)
 ROWS=[("CCCCC","Everyone chooses Candy",["Everyone wins a","little"],G,"#f2f7ee"),
@@ -53,12 +57,12 @@ for r,(choice,caption,result,rc,bg) in enumerate(ROWS):
     for k,kind in enumerate(choice):
         x=630+k*74
         if r==2: o+=nothing(x,cy)
-        else: o+=cookie(x,cy,48) if kind=='C' else shirt(x,cy,52)
+        else: o+=candy(x,cy,48) if kind=='C' else shirt(x,cy,52)
     for i,line in enumerate(result): o+=allowed_text(1120,cy-(len(result)-1)*17+i*34+10,line,28,rc,True)
 panel('candy-or-swag-rules',o,1300,760)
 
 def seen(x,y,r,shadow=True):
-    """Everyone sees the cards: the Iconoir eye in blue on a white disc of radius r, as on 15/5 Reports."""
+    """Everyone sees the cards: the eye in blue on a white disc of radius r, as on 15/5 Reports."""
     d=f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/>'
     return (f'<g filter="url(#sh)">{d}</g>' if shadow else d)+icon('eye-solid',x,y-r*.06,r*1.7,B)
 # The stages: four people at a table, each with a card in front of them.
@@ -71,7 +75,7 @@ def table(cards):
             o+=f'<g filter="url(#sh)"><rect x="{x-24}" y="166" width="48" height="66" rx="6" fill="{B}"/></g>'+qmark(x,198,.36,'#fff')
         else:
             o+=f'<g filter="url(#sh)"><rect x="{x-24}" y="166" width="48" height="66" rx="6" fill="#fff"/></g>'
-            o+=cookie(x,199,38) if kind=='C' else shirt(x,199,40)
+            o+=candy(x,199,38) if kind=='C' else shirt(x,199,40)
     return o
 # Control: no talking: the speech bubble with a cross.
 o=table('????')+''.join(icon('chat-bubble-xmark',x,44,62,B).replace('/>',' fill="#fff"/>',1) for x in (150,250))   # the bubbles of Collaboration, crossed

@@ -1,5 +1,5 @@
-# Autoscaling: the header and the two examples. The header: a chart of servers (Iconoir server, each icon two units) in columns that rise and fall
-# with the demand, an orange line; and the arrows for scaling up and down (Iconoir arrow-up and arrow-down).
+# Autoscaling: the header and the two examples. The header: a chart of servers (server, each icon two units) in columns that rise and fall
+# with the demand, an orange line; and the arrows for scaling up and down (arrow-up and arrow-down).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -24,7 +24,7 @@ o+=icon('arrow-up',1210,300,96,G)+icon('arrow-down',1290,300,96,B)    # scale up
 header('autoscaling-illustration',o)
 
 # The two examples keep their text: the earlier images are the base (svg/raster/autoscaling-*-base.webp), and each
-# server tile is laid over again in its colour with the Iconoir server icon on it, in white.
+# server tile is laid over again in its colour with the server icon on it, in white.
 def tiles(base,w,h,T,iw):
     o=f'<image href="raster/{base}" x="0" y="0" width="{w}" height="{h}"/>'
     for c,x0,y0,x1,y1 in T:

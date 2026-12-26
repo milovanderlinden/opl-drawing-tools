@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of an arrow turning back, in lines: the "undo" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/undo.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of an arrow turning back: the "undo" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/undo/), @mdi/svg 7.4.47, svg/undo.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="undo" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M4.5 8C8.5 8 11 8 15 8C15 8 15 8 15 8C15 8 20 8 20 12.7059C20 18 15 18 15 18C11.5714 18 9.71429 18 6.28571 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7.5 11.5C6.13317 10.1332 5.36683 9.36683 4 8C5.36683 6.63317 6.13317 5.86683 7.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 11.25) scale(0.8557) translate(-12.22 -11.5)"><path d="M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z" fill="currentColor"/></g>
   </symbol>
   <use href="#undo" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

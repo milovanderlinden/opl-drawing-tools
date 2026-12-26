@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of two speech bubbles, for communication, in lines: the "multi-bubble" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/multi-bubble.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of two speech bubbles, for communication: the "forum" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/forum/), @mdi/svg 7.4.47, svg/forum.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="multi-bubble" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M7.5 22C10.5376 22 13 19.5376 13 16.5C13 13.4624 10.5376 11 7.5 11C4.46243 11 2 13.4624 2 16.5C2 17.5018 2.26783 18.441 2.7358 19.25L2.275 21.725L4.75 21.2642C5.55898 21.7322 6.49821 22 7.5 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15.2824 17.8978C16.2587 17.7405 17.1758 17.4065 18 16.9297L21.6 17.6L20.9297 14C21.6104 12.8233 22 11.4571 22 10C22 5.58172 18.4183 2 14 2C9.97262 2 6.64032 4.97598 6.08221 8.84884" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -12)"><path d="M17,12V3A1,1 0 0,0 16,2H3A1,1 0 0,0 2,3V17L6,13H16A1,1 0 0,0 17,12M21,6H19V15H6V17A1,1 0 0,0 7,18H18L22,22V7A1,1 0 0,0 21,6Z" fill="currentColor"/></g>
   </symbol>
   <use href="#multi-bubble" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

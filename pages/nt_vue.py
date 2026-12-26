@@ -12,7 +12,7 @@ def grid(x,y,cw,ch,s=1):
         nx=x+c*cw+15*s+random.random()*(cw-80*s); ny=y+r*ch+15*s+random.random()*(ch-80*s)
         o+=note(nx,ny,50*s,50*s,"#fff7c2",random.choice([-6,-3,3,6]),0)
     return o
-def flame(x,y,s=1): return f'<path d="M{x} {y-50*s:.0f} C{x+40*s:.0f} {y-10*s:.0f} {x+40*s:.0f} {y+40*s:.0f} {x} {y+46*s:.0f} C{x-40*s:.0f} {y+40*s:.0f} {x-40*s:.0f} {y} {x-12*s:.0f} {y-20*s:.0f} C{x-8*s:.0f} {y} {x} {y+4*s:.0f} {x} {y-50*s:.0f}Z" fill="{R}"/><path d="M{x} {y+6*s:.0f} C{x+18*s:.0f} {y+20*s:.0f} {x+16*s:.0f} {y+40*s:.0f} {x} {y+42*s:.0f} C{x-16*s:.0f} {y+40*s:.0f} {x-16*s:.0f} {y+22*s:.0f} {x} {y+6*s:.0f}Z" fill="{Y}"/>'
+def flame(x,y,s=1): return fire_alert(x,y-50*s,y+46*s)   # the fire-alert icon
 def gem(x,y,s=1): return f'<path d="M{x-40*s:.0f} {y-14*s:.0f} L{x-22*s:.0f} {y-36*s:.0f} H{x+22*s:.0f} L{x+40*s:.0f} {y-14*s:.0f} L{x} {y+40*s:.0f}Z" fill="{BL}" stroke="{B}" stroke-width="{5*s:.0f}" stroke-linejoin="round"/><path d="M{x-40*s:.0f} {y-14*s:.0f} H{x+40*s:.0f} M{x-12*s:.0f} {y-14*s:.0f} L{x} {y+40*s:.0f} L{x+12*s:.0f} {y-14*s:.0f}" {st(4*s,B)}/>'
 def hourglass(x,y,s=1): return f'<path d="M{x-30*s:.0f} {y-44*s:.0f} H{x+30*s:.0f} L{x+4*s:.0f} {y} L{x+30*s:.0f} {y+44*s:.0f} H{x-30*s:.0f} L{x-4*s:.0f} {y} Z" fill="#fff" stroke="{B}" stroke-width="{6*s:.0f}" stroke-linejoin="round"/><path d="M{x-16*s:.0f} {y+36*s:.0f} H{x+16*s:.0f} L{x} {y+18*s:.0f}Z" fill="{Y}"/><path d="M{x-18*s:.0f} {y-34*s:.0f} H{x+18*s:.0f} L{x} {y-14*s:.0f}Z" fill="{Y}"/>'
 H=grid(560,230,180,180,1.0)

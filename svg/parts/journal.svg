@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a diary, a journal with a bookmark, in lines: the "journal" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/journal.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a diary, a journal with a bookmark: the "notebook" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/notebook/), @mdi/svg 7.4.47, svg/notebook.svg, by Gabriel Grant,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="journal" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M6 6L18 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M6 10H18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13 14L18 14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13 18L18 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M2 21.4V2.6C2 2.26863 2.26863 2 2.6 2H21.4C21.7314 2 22 2.26863 22 2.6V21.4C22 21.7314 21.7314 22 21.4 22H2.6C2.26863 22 2 21.7314 2 21.4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M6 18V14H9V18H6Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -12)"><path d="M3,7V5H5V4C5,2.89 5.9,2 7,2H13V9L15.5,7.5L18,9V2H19C20.05,2 21,2.95 21,4V20C21,21.05 20.05,22 19,22H7C5.95,22 5,21.05 5,20V19H3V17H5V13H3V11H5V7H3M7,11H5V13H7V11M7,7V5H5V7H7M7,19V17H5V19H7Z" fill="currentColor"/></g>
   </symbol>
   <use href="#journal" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

@@ -1,6 +1,6 @@
 # Definition of Done: the header, a work item goes through the Definition of Done and comes out done; the panels,
 # acceptance criteria per item against one Definition of Done, and the team making it together; and the four stages.
-# Icons from Iconoir: clipboard-check, check-circle-solid, user, thumbs-up and thumbs-down. Our sticky notes; orange
+# Icons from Material Design Icons (the parts of these names): clipboard-check, check-circle-solid, user, thumbs-up and thumbs-down. Our sticky notes; orange
 # arrows at the standard widths (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys

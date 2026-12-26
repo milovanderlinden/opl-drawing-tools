@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; Q1="#e3a21a"; Q2="#1f6fd1"; Q3="#2f9e44"; Q4="#6b4fa0"
-# The four quadrants with an Iconoir icon each: ourselves (user-circle), our teams (group), in collaboration (puzzle)
+# The four quadrants with an icon each: ourselves (user-circle), our teams (group), in collaboration (puzzle)
 # and our systems (network), and the compass in the centre.
 o=''
 for (x,y,c) in ((450,190,Q1),(810,190,Q2),(450,510,Q3),(810,510,Q4)):

@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a paper plane, in lines: the "send-diagonal" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/send-diagonal.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the plane. lib.icon places it. -->
+  <!-- An icon of a paper plane: the "send" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/send/), @mdi/svg 7.4.47, svg/send.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. Turned 45 degrees, so it points up to the right.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="send-diagonal" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M22.1525 3.55321L11.1772 21.0044L9.50686 12.4078L2.00002 7.89795L22.1525 3.55321Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="none" d="M9.45557 12.4436L22.1524 3.55321" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12.07 12.28) scale(0.9595) translate(-9.875 -14.12)"><path d="M2,21L23,12L2,3V10L17,12L2,14V21Z" fill="currentColor" transform="rotate(-45 12 12)"/></g>
   </symbol>
   <use href="#send-diagonal" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

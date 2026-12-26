@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a half moon, in lines: the "half-moon" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/half-moon.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the fill.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. The inside takes the fill given on the use (fill="…"); give one, or it is black. lib.icon places it. -->
+  <!-- An icon of a half moon: the "moon-waning-crescent" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/moon-waning-crescent/), @mdi/svg 7.4.47, svg/moon-waning-crescent.svg, by Michael Irigoyen,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="half-moon" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M3 11.5066C3 16.7497 7.25034 21 12.4934 21C16.2209 21 19.4466 18.8518 21 15.7259C12.4934 15.7259 8.27411 11.5066 8.27411 3C5.14821 4.55344 3 7.77915 3 11.5066Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.975) translate(-8.5 -12)"><path d="M2 12A10 10 0 0 0 15 21.54A10 10 0 0 1 15 2.46A10 10 0 0 0 2 12Z" fill="currentColor"/></g>
   </symbol>
   <use href="#half-moon" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="#fff"/>
 </svg>

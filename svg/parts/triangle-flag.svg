@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a flag, in lines: the "triangle-flag" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/triangle-flag.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the fill.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. The inside takes the fill given on the use (fill="…"); give one, or it is black. lib.icon places it. -->
+  <!-- An icon of a flag: the "flag-triangle" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/flag-triangle/), @mdi/svg 7.4.47, svg/flag-triangle.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="triangle-flag" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M8 21L8 16M8 16V3.57709C8 3.10699 8.5161 2.81949 8.91581 3.06693L17.7061 8.50854C18.0775 8.73848 18.0866 9.2756 17.7231 9.51793L8 16Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(13 11.97) scale(0.9583) translate(-13 -12)"><path d="M7,2H9V22H7V2M19,9L11,14.6V3.4L19,9Z" fill="currentColor"/></g>
   </symbol>
   <use href="#triangle-flag" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="#fff"/>
 </svg>

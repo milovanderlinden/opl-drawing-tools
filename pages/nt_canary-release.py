@@ -2,7 +2,7 @@
 # a thick line) and a little to the new one (blue, a thin line), with a canary on the new one; and the four stages.
 # The same sizes and style as Blue Green Deployments: the router, environments, links and badges are in lib.py.
 # The share of the traffic is the width of the line, and the percentages and version numbers are written on it
-# (asked for on this page). Icons from Iconoir: group, data-transfer-both,
+# (asked for on this page). Icons from Material Design Icons (the parts of these names): group, data-transfer-both,
 # server, download-circle-solid and undo-circle-solid; the canary (svg/parts/canary.svg) is based on
 # "Domestic canary silhouette" by Skimel (Wikimedia Commons, CC BY-SA 4.0), so the drawings with it are CC BY-SA 4.0.
 # The rollout plan example keeps its image.

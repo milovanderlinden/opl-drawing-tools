@@ -1,6 +1,6 @@
 # 5 Elements Canvas: the header, the canvas with its two axes, the four groups in the quadrants (development,
 # operations, product with the owner's star, architecture) and leadership in the centre, the pains as red circles
-# with arrows to the groups they reach (the star is Iconoir's solid star), and two notes with ideas; and the five element icons. No words.
+# with arrows to the groups they reach (the star is the solid star), and two notes with ideas; and the five element icons. No words.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -15,7 +15,7 @@ LIGHTS={'dev':LIGHT[1],'ops':LIGHT[3],'prod':LIGHT[2],'arch':LIGHT[5],'lead':LIG
 AX='#a9bbcf'; LN='#6f8fb0'
 
 def pain(x,y,r=22):
-    """A pain: Iconoir's solid minus-circle in red, on a white disc that shows through its minus."""
+    """A pain: the solid minus-circle in red, on a white disc that shows through its minus."""
     return (f'<g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="{r*.8:.1f}" fill="#fff"/>'
         +part('minus-circle-solid',x-r,y-r,2*r,2*r,R)+'</g>')
 def to(p,k,gap=10):
@@ -35,7 +35,7 @@ for p,k in PAINS:
     if k: o+=to(p,k)
 for k,(x,y,r) in EL.items():
     o+=icon_disc(x,y,PART[k])
-o+=f'<g filter="url(#sh)">{icon("star-solid",617,722,60,G)}</g>'  # on the bottom right of the product disc
+o+=f'<g filter="url(#sh)">{icon("star-solid",616,636,54,G)}</g>'  # at the top right of the clipboard, as on the Product panel
 for p,k in PAINS: o+=pain(*p)
 o+=sticky(705,300,Y,-4,3,NOTE,NOTE)+sticky(895,300,Y,3,3,NOTE,NOTE)
 header('5-elements-canvas-illustration',o)
@@ -45,7 +45,7 @@ for k,name in PART.items():
     element_icon('5-elements-canvas-'+k,LIGHTS[k],name)
 
 # The worked example: the panels and the full canvas keep their text. Each is its raster base (svg/raster/, the old
-# image with its old icons taken out) with the Iconoir icons drawn on the white discs. In the full canvas two pains
+# image with its old icons taken out) with the icons drawn on the white discs. In the full canvas two pains
 # lie over the leadership disc, so the base is drawn once more over the bulb, clipped to those two circles.
 def base(name,w,h): return f'<image href="raster/{name}-base.webp" x="0" y="0" width="{w}" height="{h}"/>'
 for k in ['arch','dev','lead','ops','prod']:

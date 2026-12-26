@@ -1,5 +1,5 @@
 # Bytesize Architecture Sessions: the header, three people each drawing their own diagram of a system, brought
-# together into one shared diagram, with a stopwatch; and the four stages. Icons from Iconoir: user, database-solid,
+# together into one shared diagram, with a stopwatch; and the four stages. Icons from Material Design Icons (the parts of these names): user, database-solid,
 # timer and triangle-flag; the stages show their time on the timer parts (timer-5, -10, -30, -2).
 # The diagrams' boxes and lines are drawn here.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

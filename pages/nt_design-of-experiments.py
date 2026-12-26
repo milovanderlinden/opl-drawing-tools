@@ -1,7 +1,7 @@
 # Design of Experiments: the header, a hypothesis page leading to test tubes and a flask, and on to a pass; the
 # Build-Measure-Learn loop; the experiment card; the three kinds of result; and the stages Hypothesis, Design, Run and
 # Learn.
-# Icons from Iconoir: page, light-bulb, test-tube, flask, settings, graph-up, refresh, clock, triangle-flag,
+# Icons from Material Design Icons (the parts of these names): page, light-bulb, test-tube, flask, settings, graph-up, refresh, clock, triangle-flag,
 # warning-triangle, check-circle-solid, xmark-circle-solid and help-circle-solid; the pencil is lib.pencil.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math
@@ -10,7 +10,7 @@ from lib import *
 from lib import _n
 
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 def hypothesis(x,y,w):
     """A page, w wide and centred at x y, with a light bulb on a yellow disc at its corner: what the team believes,

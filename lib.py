@@ -105,7 +105,7 @@ def flask(x,y,s=1,c=G):
 def screen(x,y,w,h):
     return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{B}"/></g><rect x="{x+12}" y="{y+12}" width="{w-24}" height="{h-24}" rx="6" fill="#fff"/>'
 def person(x,y,s=1,c=SKIN[0]):
-    """A person with the head's centre at x y (svg/parts/user.svg, the Iconoir user)."""
+    """A person with the head's centre at x y (svg/parts/user.svg, the user)."""
     return part('user',x-36*s,y-22*s,72*s,102*s,c)
 def spark(x,y,w,h,vals,c,mark=None):
     n=len(vals); pts=' '.join(f'{x+w*i/(n-1):.0f},{y+h-h*v:.0f}' for i,v in enumerate(vals))
@@ -115,11 +115,11 @@ def spark(x,y,w,h,vals,c,mark=None):
     return o
 def cross(x,y,s=1,c="#fff",w=6): return f'<path d="M{x-10*s:.0f} {y-10*s:.0f} L{x+10*s:.0f} {y+10*s:.0f} M{x+10*s:.0f} {y-10*s:.0f} L{x-10*s:.0f} {y+10*s:.0f}" {st(w,c)}/>'
 def ok(x,y,r=16,c=G):
-    """A circle with a white check mark, centre x y, radius r (svg/parts/check-circle-solid.svg, the Iconoir icon)."""
+    """A circle with a white check mark, centre x y, radius r (svg/parts/check-circle-solid.svg, the icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+check(x,y,r/28,"#fff",3)  # too small: keep the mark 3 wide
     return part('check-circle-solid',x-r,y-r,2*r,2*r,c)
 def bad(x,y,r=16,c=P):
-    """A circle with a white cross, centre x y, radius r (svg/parts/xmark-circle-solid.svg, the Iconoir icon)."""
+    """A circle with a white cross, centre x y, radius r (svg/parts/xmark-circle-solid.svg, the icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+cross(x,y,r/24,"#fff",3)  # too small: keep the cross 3 wide
     return part('xmark-circle-solid',x-r,y-r,2*r,2*r,c)
 def contract(x,y,s=1,seal=True):
@@ -132,7 +132,7 @@ def contract(x,y,s=1,seal=True):
 def badge(x,y,m,c,path,desc,fs=18):
     return f'<rect x="{x}" y="{y}" width="560" height="52" rx="8" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="2"/><rect x="{x+8}" y="{y+8}" width="100" height="36" rx="6" fill="{c}"/>'+t(x+58,y+33,m,fs,"#fff",True)+t(x+124,y+33,path,fs,B,True,"start",M)+t(x+548,y+33,desc,15,"#5d7a99",False,"end")
 def laptop(x,y,c=B):
-    """A laptop whose screen is 120 wide with its top left corner at x y: the Iconoir laptop (lib.open_laptop)."""
+    """A laptop whose screen is 120 wide with its top left corner at x y: the laptop (lib.open_laptop)."""
     return open_laptop(x+60,y+40,2/3,c)
 def sketch(kind,x,y,w,h,c=B,sw=3):
     s=f'fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"'
@@ -214,7 +214,7 @@ def toggle(x,y,on,s=1):
     return f'<rect x="{x}" y="{y}" width="{90*s:.0f}" height="{48*s:.0f}" rx="{24*s:.0f}" fill="{c if on else "#e3e9f0"}" stroke="{c}" stroke-width="4"/><circle cx="{x+(66 if on else 24)*s:.0f}" cy="{y+24*s:.0f}" r="{17*s:.0f}" fill="#fff" stroke="{c}" stroke-width="3"/>'
 def group(x,y,c,s=1):
     """A group of people in colour c, where three overlapping people used to stand around x y
-    (svg/parts/group.svg, the Iconoir group)."""
+    (svg/parts/group.svg, the group)."""
     return part('group',x-50.3*s,y-7.6*s,100.6*s,79.2*s,c)
 def window(x,y,w,h,star=True):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff"/></g><rect x="{x}" y="{y}" width="{w}" height="{h*.16:.0f}" rx="12" fill="{B}"/><rect x="{x}" y="{y+h*.1:.0f}" width="{w}" height="{h*.06:.0f}" fill="{B}"/>'
@@ -268,7 +268,7 @@ def gitline(x,y,s=1,c=B,hi=None):
     for k,cx in enumerate((x-60*s,x,x+60*s)): o+=commit(cx,y,22*s,hi if (hi and k==2) else c)
     return o
 def mag(x,y,r=40,c=B):
-    """A magnifying glass with the lens centre at x y and lens radius r (svg/parts/search.svg, the Iconoir search icon).
+    """A magnifying glass with the lens centre at x y and lens radius r (svg/parts/search.svg, the search icon).
     The lens has no fill."""
     u=r/8
     return part('search',x-11*u,y-11*u,24*u,24*u,c)
@@ -318,16 +318,21 @@ def plist(x,y,w,h,cols=(Y,PK,LG)):
         o+=f'<rect x="{x+w*.12:.0f}" y="{yy-w*.05:.0f}" width="{w*.1:.0f}" height="{w*.1:.0f}" rx="4" fill="{c}"/><rect x="{x+w*.3:.0f}" y="{yy-w*.03:.0f}" width="{w*.55:.0f}" height="{w*.06:.0f}" rx="{w*.03:.0f}" fill="#c7d3df"/>'
     return o
 def fire(x,y,s=1,c=R,core=Y):
-    """A flame, the Iconoir fire-flame (svg/parts/fire-flame.svg), about 100*s wide with the tip at y-70*s:
+    """A flame, the fire-flame (svg/parts/fire-flame.svg), about 100*s wide with the tip at y-70*s:
     the outer flame and lines in colour c, the inner flame in core."""
     u=6.4*s
     return part('fire-flame',x-12*u,y-70*s-3*u,24*u,24*u,c,core)
+def fire_alert(x,top,bottom,c=R):
+    """A flame with an exclamation mark (svg/parts/fire-alert.svg): the flame from top to bottom, centred on x, the mark
+    to its right. The flame is 18 of the icon's 24 units tall, its middle 2 units left of the icon's centre."""
+    u=(bottom-top)/18
+    return icon('fire-alert',x+2*u,(top+bottom)/2,24*u,c)
 def map_marker(x,y,s=1,c=B):
     """A map marker with a white hole and a drop shadow, the hole 14*s above x y and the tip at y+80*s
     (svg/parts/map-marker.svg)."""
     return '<g filter="url(#sh)">'+part('map-marker',x-60*s,y-81*s,120*s,161*s,c)+'</g>'
 def lightbulb(x,y,s=1,c="#d9a400"):
-    """A light bulb, the Iconoir light-bulb (svg/parts/light-bulb.svg), in colour c, with the centre of its glass at x y
+    """A light bulb, the light-bulb (svg/parts/light-bulb.svg), in colour c, with the centre of its glass at x y
     and the glass about 65*s wide."""
     u=5.4*s
     return part('light-bulb',x-12*u,y-8.6*u,24*u,24*u,c)
@@ -367,7 +372,7 @@ def idea_pile(cx=490,cy=500,ask=()):
 SEATS=(470,640,800,960,1130)            # the seats at the meeting table (lib.team_table), from left to right
 def team_table(people,y=712,w=150,back=None):
     """People at a meeting table, as on Blameless Postmortem: people is a list of (seat, colour), seat an index in
-    SEATS; each is the Iconoir user icon w wide, centred at y, behind a brown table. back fills each person's shape
+    SEATS; each is the user icon w wide, centred at y, behind a brown table. back fills each person's shape
     in that colour, to hide what stands behind them (the elephant of An Elephant in the Room)."""
     o=''
     for k,c in people:
@@ -381,7 +386,7 @@ def votes(x,y,n,r=6,gap=15,per=4,c=R):
     return ''.join(f'<circle cx="{_n(x+(k%per)*gap)}" cy="{_n(y-(k//per)*gap)}" r="{r}" fill="{c}" stroke="#fff" stroke-width="{r/3:.1f}"/>' for k in range(n))
 def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     """A pencil about 200*s long with its point at x y, pointing at angle a (degrees, 0 = right, 90 = down), in colour c, filled with f
-    (svg/parts/edit-pencil.svg, the Iconoir icon, which points down to the left at 135 degrees: it is turned by a-135
+    (svg/parts/edit-pencil.svg, the icon, which points down to the left at 135 degrees: it is turned by a-135
     around its point)."""
     u=9*s
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
@@ -391,19 +396,19 @@ def timer(x,y,minutes,r=40):
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):
-    """An icon from svg/parts/<name>.svg (such as the Iconoir icons community, tools, refresh-double, computer,
+    """An icon from svg/parts/<name>.svg (such as the icons community, tools, refresh-double, computer,
     multi-bubble, bank), w wide and centred at x y, in colour c."""
     return part(name,x-w/2,y-w/2,w,w,c)
 
 def rocket_part(x,y,s=1,c=R):
     """A rocket in lines, pointing up, in a box 76*s by 84*s centred at x y with the nose at y-50*s
-    (svg/parts/rocket.svg, the Iconoir rocket). c is its colour. lib.rocket draws a filled one."""
+    (svg/parts/rocket.svg, the rocket). c is its colour. lib.rocket draws a filled one."""
     return f'<use href="parts/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}" color="{c}"/>'
 def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base=None,shadow=False):
     """An open laptop in the box of an earlier laptop part: its lid was 180*s wide, centred at x y, and its base ended
-    78*s below that. It is now the Iconoir laptop (svg/parts/laptop.svg), its screen .82 times as wide as that lid and
+    78*s below that. It is now the laptop (svg/parts/laptop.svg), its screen .82 times as wide as that lid and
     its base ending at the same place; lines in c, the screen filled with screen. base and shadow change nothing."""
-    u=.82*180*s/17.6   # the Iconoir screen is 17.6 of its 24 units wide; the icon is centred on x, its base at 22 units
+    u=.82*180*s/17.6   # the part keeps the box of the earlier Iconoir laptop: its screen is 17.6 of 24 units wide, centred on x, the base at 22 units
     return part('laptop',x-12*u,y+78*s-22*u,24*u,24*u,c,screen)
 def question_circle(x,y,r,c=B):
     """A circle with a white question mark, centre x y, radius r (svg/parts/help-circle-solid.svg)."""
@@ -412,7 +417,7 @@ def plus_circle(x,y,r,c=G):
     """A circle with a white plus, centre x y, radius r (svg/parts/plus-circle-solid.svg)."""
     return part('plus-circle-solid',x-r,y-r,2*r,2*r,c)
 def excl(x,y,r,c=P):
-    """A circle with a white exclamation mark, centre x y, radius r (svg/parts/warning-circle-solid.svg, the Iconoir icon)."""
+    """A circle with a white exclamation mark, centre x y, radius r (svg/parts/warning-circle-solid.svg, the icon)."""
     return part('warning-circle-solid',x-r,y-r,2*r,2*r,c)
 def building(x,y,s=1,c=B): return f'<rect x="{x-34*s:.0f}" y="{y-40*s:.0f}" width="{68*s:.0f}" height="{80*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'+''.join(f'<rect x="{x-24*s+(k%3)*18*s:.0f}" y="{y-30*s+(k//3)*20*s:.0f}" width="{11*s:.0f}" height="{12*s:.0f}" fill="#fff"/>' for k in range(9))
 def network(x,y,s=1,c=B): return f'<path d="M{x} {y-28*s:.0f} L{x-30*s:.0f} {y+24*s:.0f} M{x} {y-28*s:.0f} L{x+30*s:.0f} {y+24*s:.0f} M{x-30*s:.0f} {y+24*s:.0f} H{x+30*s:.0f}" {st(7*s,c)}/>'+''.join(f'<circle cx="{x+dx*s:.0f}" cy="{y+dy*s:.0f}" r="{14*s:.0f}" fill="{c}"/>' for dx,dy in ((0,-28),(-30,24),(30,24)))
@@ -430,7 +435,7 @@ def speech(x,y,s=1,c="#fff",edge=B): return f'<path d="M{x-40*s:.0f} {y-28*s:.0f
 def flag(x,y,s=1,c=G): return f'<path d="M{x} {y+60*s:.0f} V{y-60*s:.0f}" {st(8*s,B)}/><path d="M{x} {y-60*s:.0f} L{x+60*s:.0f} {y-42*s:.0f} L{x} {y-22*s:.0f}Z" fill="{c}"/>'
 def diamond(x,y,r,c=Y): return f'<path d="M{x} {y-r} L{x+r} {y} L{x} {y+r} L{x-r} {y}Z" fill="{c}" stroke="#d9a400" stroke-width="{max(2,r/8):.0f}"/>'
 def pbox(x,y,w,h,d,front=OR,side="#e8945c",top="#ffd2b3",star=True,feat=True,art="sketch"):
-    """3D product box: front w x h at (x,y), depth d up-right. art="icon" shows the Iconoir smartphone-device on the
+    """3D product box: front w x h at (x,y), depth d up-right. art="icon" shows the smartphone-device on the
     front instead of the sketched phone."""
     o=f'<g filter="url(#sh)"><path d="M{x} {y} L{x+d} {y-d*.6:.0f} H{x+w+d} L{x+w} {y}Z" fill="{top}"/><path d="M{x+w} {y} L{x+w+d} {y-d*.6:.0f} V{y+h-d*.6:.0f} L{x+w} {y+h}Z" fill="{side}"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{front}"/></g>'
     o+=f'<rect x="{x+w*.12:.0f}" y="{y+h*.08:.0f}" width="{w*.76:.0f}" height="{h*.11:.0f}" rx="{h*.03:.0f}" fill="#fff"/><rect x="{x+w*.2:.0f}" y="{y+h*.24:.0f}" width="{w*.6:.0f}" height="{h*.05:.0f}" rx="{h*.025:.0f}" fill="#fff" opacity=".75"/>'
@@ -453,7 +458,7 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     return o+'</g>'
 def gear(x,y,r,c,n=9,hole='#fff'):
     """A cog of radius r in colour c, centred at x y. With 9 teeth it links to svg/parts/settings-filled.svg
-    (the Iconoir settings icon, filled), whose hole is cut out; other numbers of teeth are drawn in place, with a hole
+    (the settings icon, filled), whose hole is cut out; other numbers of teeth are drawn in place, with a hole
     in colour hole."""
     if n==9: return part('settings-filled',x-1.03*r,y-1.03*r,2.06*r,2.06*r,c)
     pts=[]
@@ -524,7 +529,7 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     return o+'</g>'
 
 def flag_pole(x,y,w=120,c=B,fill=G):
-    """The Iconoir triangle-flag (svg/parts/triangle-flag.svg), w wide, with the foot of its pole at x y and the flag in fill
+    """The triangle-flag (svg/parts/triangle-flag.svg), w wide, with the foot of its pole at x y and the flag in fill
     (fill="none" for lines only)."""
     return icon('triangle-flag',x+w/6,y-w*.375,w,c).replace('/>',f' fill="{fill}"/>',1)
 def chart_area(x0,y0,x1,y1,cols=10,rows=5,w=8,ticks=False):
@@ -553,7 +558,7 @@ def router(x,y,s=1):
     return (f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-w*.42)}" width="{_n(w)}" height="{_n(w*.84)}" rx="{_n(12*s)}" fill="{B}"/></g>'
             f'<g transform="rotate(90 {_n(x)} {_n(y)})">'+icon('data-transfer-both',x,y,64*s,'#fff')+'</g>')
 def environment(x,y,c,s=1,label=None):
-    """An environment: a white card with a border in its colour and the Iconoir server in it. label (a version number,
+    """An environment: a white card with a border in its colour and the server in it. label (a version number,
     on Canary Release) puts the server higher and the label under it."""
     w,h=150*s,112*s
     card_=f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(12*s)}" fill="#fff" stroke="{c}" stroke-width="{_n(6*s)}"/></g>'
@@ -564,7 +569,7 @@ def share(x,y,label,c,s=1):
     w,h=(30+17*len(label))*s,34*s
     return f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(h/2)}" fill="#fff"/></g>'+allowed_text(x,y+8.5*s,label,round(24*s),c,True)
 def disc_badge(name,x,y,r,c):
-    """A solid Iconoir circle icon (such as check-circle-solid) of radius r at x y, on a white disc with a shadow."""
+    """A solid circle icon (such as check-circle-solid) of radius r at x y, on a white disc with a shadow."""
     return f'<g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r+3)}" fill="#fff"/></g>'+part(name,x-r,y-r,2*r,2*r,c)
 def link(x1,y1,x2,y2,c,w=8):
     """A live connection: a solid line in colour c."""

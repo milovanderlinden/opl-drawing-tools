@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a square, in lines: the "square" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/square.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a square: the "square" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/square/), @mdi/svg 7.4.47, svg/square.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="square" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M21 3.6V20.4C21 20.7314 20.7314 21 20.4 21H3.6C3.26863 21 3 20.7314 3 20.4V3.6C3 3.26863 3.26863 3 3.6 3H20.4C20.7314 3 21 3.26863 21 3.6Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.083) translate(-12 -12)"><path d="M3,3V21H21V3" fill="currentColor"/></g>
   </symbol>
   <use href="#square" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

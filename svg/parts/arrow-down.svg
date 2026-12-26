@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of an arrow down, in lines: the "arrow-down" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/arrow-down.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of an arrow down: the "arrow-down" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/arrow-down/), @mdi/svg 7.4.47, svg/arrow-down.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="arrow-down" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M12 3L12 21M12 21L20.5 12.5M12 21L3.5 12.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.171) translate(-12 -11.93)"><path d="M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z" fill="currentColor"/></g>
   </symbol>
   <use href="#arrow-down" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

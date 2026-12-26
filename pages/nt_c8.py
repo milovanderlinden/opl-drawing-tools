@@ -1,8 +1,8 @@
 # Crazy 8s: the header, a sheet folded into eight panels with a sketch in seven of them, the pencil about to fill the
 # eighth and the eight-minute timer; the eight sketches with a dot per minute; how to fold the sheet; the vote; and
-# the stages Prepare, Fold, Sketch and Share and vote. The sketches are Iconoir icons: smartphone-device, list,
-# view-grid, graph-up, map-pin, profile-circle, network and star; the people are the Iconoir user, the pencil is
-# lib.pencil (Iconoir edit-pencil) and the timer svg/parts/timer-8.svg.
+# the stages Prepare, Fold, Sketch and Share and vote. The sketches are icons: smartphone-device, list,
+# view-grid, graph-up, map-pin, profile-circle, network and star; the people are the user, the pencil is
+# lib.pencil (edit-pencil) and the timer svg/parts/timer-8.svg.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -12,7 +12,7 @@ from lib import _n
 IDEAS=['smartphone-device','list','view-grid','graph-up','map-pin','profile-circle','network','star']
 FOLD="#c7d3df"
 def sheet(x,y,w,h,filled=8,dots=None,shadow=True,iw=None):
-    """A sheet folded into eight panels (two rows of four), with the first filled panels sketched (Iconoir icons) and
+    """A sheet folded into eight panels (two rows of four), with the first filled panels sketched (icons) and
     dots, a dict of panel: number of voting dots."""
     pw,ph=w/4,h/2; iw=iw or min(pw,ph)*.62
     o=card(x,y,w,h,rx=max(6,w/90)) if shadow else f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#fff"/>'

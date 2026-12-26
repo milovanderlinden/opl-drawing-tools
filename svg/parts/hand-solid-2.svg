@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A hand with two fingers up, solid, for confidence voting: made from the "hand-front-left" icon from Material Design Icons by
+       Pictogrammers (https://pictogrammers.com/library/mdi/icon/hand-front-left/), @mdi/svg 7.4.47, svg/hand-front-left.svg,
+       by Google. The same path, with the top of each finger that is not raised lowered to a knuckle just above the palm,
+       and the thumb lowered too except on 5, so that only the raised fingers count.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the hand. lib.icon places it. -->
+  <symbol id="hand-solid-2" viewBox="0 0 24 24" overflow="visible">
+    <path d="M3 13.75V15.75C3 20.31 6.69 24 11.25 24S19.5 20.31 19.5 15.75V10.75C19.5 10.06 18.94 9.5 18.25 9.5S17 10.06 17 10.75V12H16V9.75C16 9.06 15.44 8.5 14.75 8.5S13.5 9.06 13.5 9.75V11H12.5V1.25C12.5 0.56 11.94 0 11.25 0S10 0.56 10 1.25V11H9V3.25C9 2.56 8.44 2 7.75 2C7.06 2 6.5 2.56 6.5 3.25V14.03C8.47 14.28 10 15.96 10 18H9C9 16.35 7.65 15 6 15H5.5V13.75C5.5 13.06 4.94 12.5 4.25 12.5S3 13.06 3 13.75Z" fill="currentColor"/>
+  </symbol>
+  <use href="#hand-solid-2" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

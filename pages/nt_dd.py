@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 DG="#5d6f8f"
-# The clouds are the Iconoir cloud, the bulb the Iconoir light-bulb (lib.lightbulb) and the diamonds the Iconoir rhombus.
+# The clouds are the cloud, the bulb the light-bulb (lib.lightbulb) and the diamonds the rhombus.
 CL="#9aa9bb"
 def cloud(x,y,s=1,c=CL): return icon('cloud',x,y,110*s,c)
 def bulb(x,y,s=1): return lightbulb(x,y,s)
@@ -14,7 +14,7 @@ def dd(cx,cy,hw,h,s=1,clouds=True):
         o+=f'<path d="M{mx:.0f} {cy-h/2+40*s:.0f} V{cy+h/2-40*s:.0f}" {st(8*s,"#f2d34e")}/>'
         if clouds: o+=cloud(mx-hw*.24,cy,.9*s)+cloud(mx+hw*.24,cy,.9*s)
     ax,bx=cx-g-hw-4*s,cx+g+hw+4*s
-    # The start and end markers: the Iconoir rhombus-arrow-right and check-circle (solid), the rhombus on a white shape that
+    # The start and end markers: the rhombus-arrow-right and check-circle (solid), the rhombus on a white shape that
     # shows through its cut-out (the check-circle part has its own).
     o+=f'<rect x="{ax-20*s:.0f}" y="{cy-20*s:.0f}" width="{40*s:.0f}" height="{40*s:.0f}" fill="#fff" transform="rotate(45 {ax:.0f} {cy})"/>'+icon('rhombus-arrow-right-solid',ax,cy,80*s,"#1f2d3d")
     o+=icon('check-circle-solid',bx,cy,64*s,"#1f2d3d")

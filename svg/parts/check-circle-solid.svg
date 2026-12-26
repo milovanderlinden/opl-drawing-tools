@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
-  <!-- A filled circle with a tick, with the centre at 0 0 and a radius of 100: the "check-circle" icon from Iconoir (solid),
-       https://github.com/iconoir-icons/iconoir, icons/solid/check-circle.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d.
-       The viewBox is cut to the circle, so it fills the box; a white disc behind the icon shows through the cut-out tick,
-       so the tick is white. Otherwise unchanged.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the circle. -->
+  <!-- A filled circle with a tick, with the centre at 0 0 and a radius of 100: the "check-circle" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/check-circle/), @mdi/svg 7.4.47, svg/check-circle.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. A white disc behind the icon shows through its cut-out shapes, so they are white.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="check-circle-solid" viewBox="1.25 1.25 21.5 21.5" overflow="visible">
-    <circle cx="12" cy="12" r="9" fill="#fff"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C6.06294 1.25 1.25 6.06294 1.25 12C1.25 17.9371 6.06294 22.75 12 22.75C17.9371 22.75 22.75 17.9371 22.75 12C22.75 6.06294 17.9371 1.25 12 1.25ZM7.53044 11.9697C7.23755 11.6768 6.76268 11.6768 6.46978 11.9697C6.17689 12.2626 6.17689 12.7374 6.46978 13.0303L9.46978 16.0303C9.76268 16.3232 10.2376 16.3232 10.5304 16.0303L17.5304 9.03033C17.8233 8.73744 17.8233 8.26256 17.5304 7.96967C17.2375 7.67678 16.7627 7.67678 16.4698 7.96967L10.0001 14.4393L7.53044 11.9697Z" fill="currentColor"/>
+    <g transform="translate(12 12) scale(1.071) translate(-12 -12)"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" fill="currentColor"/></g>
   </symbol>
   <use href="#check-circle-solid" x="-100" y="-100" width="200" height="200" color="#8c8c8c"/>
 </svg>

@@ -1,19 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a dashed square, in lines: the "square-dashed" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/square-dashed.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a dashed square: the "selection" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/selection/), @mdi/svg 7.4.47, svg/selection.svg, by Doug C. Hardester,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="square-dashed" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M7 4H4V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M4 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M11 4H13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M11 20H13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20 11V13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M17 4H20V7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7 20H4V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M17 20H20V17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.875) translate(-12 -12)"><path d="M2,4C2,2.89 2.9,2 4,2H7V4H4V7H2V4M22,4V7H20V4H17V2H20A2,2 0 0,1 22,4M20,20V17H22V20C22,21.11 21.1,22 20,22H17V20H20M2,20V17H4V20H7V22H4A2,2 0 0,1 2,20M10,2H14V4H10V2M10,20H14V22H10V20M20,10H22V14H20V10M2,10H4V14H2V10Z" fill="currentColor"/></g>
   </symbol>
   <use href="#square-dashed" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

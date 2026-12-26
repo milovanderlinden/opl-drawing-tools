@@ -2,7 +2,7 @@
 # 4, and the five faces under it; and the stages Copy, Customise, Share and Analyse. The scale and results examples on
 # the page are not drawn here.
 # Words kept, as asked (2026-12-25): the numbers 1 to 5 of the scale, the team's name and the numbers under the chart.
-# Icons from Iconoir: emoji-satisfied, emoji, emoji-quite, emoji-really and emoji-sad for the five steps, copy,
+# Icons from Material Design Icons (the parts of these names): emoji-satisfied, emoji, emoji-quite, emoji-really and emoji-sad for the five steps, copy,
 # send-diagonal and user; the pencil is lib.pencil.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math

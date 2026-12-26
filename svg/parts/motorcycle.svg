@@ -1,17 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a motorcycle, in lines: the "motorcycle" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/motorcycle.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a motorcycle: the "motorbike" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/motorbike/), @mdi/svg 7.4.47, svg/motorbike.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="motorcycle" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M5 19C7.20914 19 9 17.2091 9 15C9 12.7909 7.20914 11 5 11C2.79086 11 1 12.7909 1 15C1 17.2091 2.79086 19 5 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M19 15L16 6L17 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M16 8.5L11.5 8.5L7 11.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.5 15.5L12 15.5L13 13L16.5 8.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8.5 10C6.5 8.5 3.5 8.5 1.5 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M19 19C21.2091 19 23 17.2091 23 15C23 12.7909 21.2091 11 19 11C16.7909 11 15 12.7909 15 15C15 17.2091 16.7909 19 19 19Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.175) translate(-12 -12.5)"><path d="M17.42,10L13.41,6H9V8H12.59L14.59,10H6.5C4,10 2,12 2,14.5C2,17 4,19 6.5,19C8.72,19 10.56,17.38 10.92,15.27L13.04,14C13,14.17 13,14.33 13,14.5C13,17 15,19 17.5,19C20,19 22,17 22,14.5C22,12 20,10 17.5,10M8.84,15.26C8.5,16.27 7.58,17 6.47,17C5.09,17 3.97,15.88 3.97,14.5C3.97,13.12 5.09,12 6.47,12C7.59,12 8.5,12.74 8.84,13.75H6V15.25L8.84,15.26M17.47,17C16.09,17 14.97,15.88 14.97,14.5C14.97,13.12 16.09,12 17.47,12A2.5,2.5 0 0,1 19.97,14.5A2.5,2.5 0 0,1 17.47,17Z" fill="currentColor"/></g>
   </symbol>
   <use href="#motorcycle" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

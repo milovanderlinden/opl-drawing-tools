@@ -1,6 +1,6 @@
 # Daily Standup: the header, the team in front of its board, with the 15-minute timer; the panels, two ways to run it
 # and a remote stand-up; and the four stages.
-# Icons from Iconoir: user, warning-circle-solid, undo (also mirrored, for today), triangle-flag and parking; the timer-15 part; our sticky
+# Icons from Material Design Icons (the parts of these names): user, warning-circle-solid, undo (also mirrored, for today), triangle-flag and parking; the timer-15 part; our sticky
 # notes; orange arrows at the standard widths (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys
@@ -10,7 +10,7 @@ from lib import _n
 
 PN=NOTE*1.5   # a sticky note in a panel or on the header's board
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 def team_board(x,y,w,h,cols,nw,blocked=None):
     """A white board w by h with its top left at x y: columns, each with a grey heading bar, holding our sticky notes nw

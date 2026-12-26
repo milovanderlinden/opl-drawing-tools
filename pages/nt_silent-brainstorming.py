@@ -1,7 +1,7 @@
 # Silent Brainstorming: the header, the team at the meeting table of Blameless Postmortem (lib.team_table), each
 # with their own pile of sticky notes, a crossed-out speech bubble (nobody talks) and a timer; the stages Set the
 # question, Hand out notes, Write in silence, Go for quantity and Put them up; and the panel of next steps.
-# Icons from Iconoir: user, group, chat-bubble-xmark, chat-bubble, question-mark, edit-pencil (lib.pencil) and timer-5.
+# Icons from Material Design Icons (the parts of these names): user, group, chat-bubble-xmark, chat-bubble, question-mark, edit-pencil (lib.pencil) and timer-5.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,random
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -10,7 +10,7 @@ from lib import _n
 
 NC=[Y,PK,LG,BL,OR]
 def hush(x,y,w,fill="#fff"):
-    """Nobody talks: the Iconoir chat-bubble-xmark, w wide, centred at x y, the bubble filled white."""
+    """Nobody talks: the chat-bubble-xmark, w wide, centred at x y, the bubble filled white."""
     return icon('chat-bubble-xmark',x,y,w,B).replace('/>',f' fill="{fill}"/>',1)
 def pile(x,y,seed,n=3,size=NOTE):
     """A person's own pile of sticky notes, centred at x y."""

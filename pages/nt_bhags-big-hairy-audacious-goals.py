@@ -1,12 +1,12 @@
 # BHAGs (Big Hairy Audacious Goals): the header, a small team at the foot of a huge mountain, a dotted path up to a
-# flag on the peak, and the moon; and the four element icons. Icons from Iconoir: user, triangle-flag, half-moon, cloud,
+# flag on the peak, and the moon; and the four element icons. Icons from Material Design Icons (the parts of these names): user, triangle-flag, half-moon, cloud,
 # user-star, boxing-glove and refresh-circle. The mountains are drawn here as a contour; the path narrows to the top.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
 
-# The mountains as a grey contour, and a couple of clouds (Iconoir cloud) in the sky.
+# The mountains as a grey contour, and a couple of clouds (cloud) in the sky.
 # The ridge goes through these points, with small rocky steps between them; the main peak stays at 854 306 for the flag.
 RIDGE=[(256,802),(372,700),(440,648),(520,560),(590,490),(620,512),(648,540),(694,580),(738,500),(770,452),(812,372),
        (854,306),(892,360),(930,404),(980,470),(1030,548),(1074,600),(1106,648),(1150,606),(1204,576),(1250,640),(1300,712),(1362,802)]
@@ -37,7 +37,7 @@ while d<=total:
     o+=f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{R}"/>'
     d+=r*2.6+6
     if k>=len(pts)-2: break
-o+=icon('triangle-flag',874,262,120,B).replace('/>',' fill="none"/>',1)    # the Iconoir flag in lines, its pole on the peak
+o+=icon('triangle-flag',874,262,120,B).replace('/>',' fill="none"/>',1)    # the flag in lines, its pole on the peak
 o+=icon('cloud',440,300,180,"#b3c2d1")+icon('cloud',1330,470,140,"#b3c2d1")
 o+=icon('half-moon',1170,320,120,"#c9d6e3").replace('/>',' fill="#fff"/>',1)
 for x,c in ((580,R),(640,"#2b8fd6"),(700,"#dea200")): o+=icon('user',x,767,70,c)   # the team at the foot

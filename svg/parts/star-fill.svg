@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a star that takes a fill, in lines: made from the "star" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/star.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d: the same path, with the fill left to the <use> (svg/parts/star.svg is the plain, lines-only one).
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the star. lib.icon places it. -->
+  <!-- An icon of a star: the "star" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/star/), @mdi/svg 7.4.47, svg/star.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="star-fill" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M8.58737 8.23597L11.1849 3.00376C11.5183 2.33208 12.4817 2.33208 12.8151 3.00376L15.4126 8.23597L21.2215 9.08017C21.9668 9.18848 22.2638 10.0994 21.7243 10.6219L17.5217 14.6918L18.5135 20.4414C18.6409 21.1798 17.8614 21.7428 17.1945 21.3941L12 18.678L6.80547 21.3941C6.1386 21.7428 5.35909 21.1798 5.48645 20.4414L6.47825 14.6918L2.27575 10.6219C1.73617 10.0994 2.03322 9.18848 2.77852 9.08017L8.58737 8.23597Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -11.53)"><path d="M12,17.27L18.18,21L16.54,13.97L22,9.24L14.81,8.62L12,2L9.19,8.62L2,9.24L7.45,13.97L5.82,21L12,17.27Z" fill="currentColor"/></g>
   </symbol>
   <use href="#star-fill" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

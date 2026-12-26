@@ -1,7 +1,7 @@
 # C4 Architecture: the header, four nested frames for the four levels (context, containers, components, code) with
 # a magnifying glass zooming in, without words; and the stages Context, Containers, Components and Code, with the
 # names of their boxes. The example diagrams on the page are not drawn here.
-# Icons from Iconoir: user, computer, server, smartphone-device, data-transfer-both, database-solid, user-circle, list,
+# Icons from Material Design Icons (the parts of these names): user, computer, server, smartphone-device, data-transfer-both, database-solid, user-circle, list,
 # shield-check, bank, code-brackets and search.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

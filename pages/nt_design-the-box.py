@@ -1,6 +1,6 @@
 # Design the Box: the header, a product box being drawn on, with two people; the panels, the faces of the box and the
 # box combined with other practices; and the four stages.
-# The product box (lib.pbox) with the Iconoir smartphone-device on its front; icons from Iconoir: user, light-bulb and
+# The product box (lib.pbox) with the smartphone-device on its front; icons from Material Design Icons (the parts of these names): user, light-bulb and
 # check-circle-solid; the standard pencil; our sticky notes; orange arrows at the standard widths (lib.ARROW_HD,
 # ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -10,7 +10,7 @@ from lib import *
 from lib import _n
 
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 def box(x,y,w,h,d,**k): return pbox(x,y,w,h,d,art="icon",**k)
 

@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of two arrows, one up and one down, in lines: the "data-transfer-both" icon from Iconoir (regular),
-       https://github.com/iconoir-icons/iconoir, icons/regular/data-transfer-both.svg at commit
-       39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of two arrows, one up and one down: the "swap-vertical" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/swap-vertical/), @mdi/svg 7.4.47, svg/swap-vertical.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="data-transfer-both" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M17 20V4M17 4L20 7M17 4L14 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M7 4V20M7 20L10 17M7 20L4 17" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.9722) translate(-12 -12)"><path d="M9,3L5,7H8V14H10V7H13M16,17V10H14V17H11L15,21L19,17H16Z" fill="currentColor"/></g>
   </symbol>
   <use href="#data-transfer-both" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

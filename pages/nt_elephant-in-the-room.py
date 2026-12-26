@@ -1,6 +1,6 @@
 # An Elephant in the Room: the header, a friendly elephant behind the meeting table of Blameless Postmortem
 # (lib.team_table), four people at it, a speech bubble and sticky notes; and the five
-# stages. Icons from Iconoir: user, check, shield-check, question-mark and calendar; the elephant is our own part.
+# stages. Icons from Material Design Icons (the parts of these names): user, check, shield-check, question-mark and calendar; the elephant is our own part.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))

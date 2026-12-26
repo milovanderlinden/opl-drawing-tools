@@ -1,7 +1,7 @@
 # The AEIOU empathy map for printing, black and white, A4 landscape: the head in profile in the middle (svg/parts/
-# head-profile.svg, made from Iconoir's learning icon), the five AEIOU areas around it with the icons of the AEIOU
-# Observation Framework (Iconoir running, city, multi-bubble, cube and group), and boxes for pains (Iconoir flash) and
-# the goal (Iconoir triangle-flag). Its words are the form's: allowed_text.
+# head-profile.svg, the MDI head), the five AEIOU areas around it with the icons of the AEIOU
+# Observation Framework (running, city, multi-bubble, cube and group), and boxes for pains (flash) and
+# the goal (triangle-flag). Its words are the form's: allowed_text.
 # One SVG page (svg/pdf_aeiou-empathy-map.svg) makes both static/images/aeiou-empathy-map-printable.webp, shown on
 # Empathy Mapping and AEIOU Observation Framework, and the download static/downloads/aeiou-empathy-map.pdf.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

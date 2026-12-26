@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
-  <!-- A filled circle with an arrow down, with the centre at 0 0 and a radius of 100: the "download-circle" icon from Iconoir (solid),
-       https://github.com/iconoir-icons/iconoir, icons/solid/download-circle.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d.
-       The viewBox is cut to the circle, so it fills the box; a white disc behind the icon shows through the cut-out
-       arrow, so the arrow is white. Otherwise unchanged.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the circle. -->
+  <!-- A filled circle with an arrow down, with the centre at 0 0 and a radius of 100: the "download-circle" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/download-circle/), @mdi/svg 7.4.47, svg/download-circle.svg, by Austin Andrews,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. A white disc behind the icon shows through its cut-out shapes, so they are white.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="download-circle-solid" viewBox="1.25 1.25 21.5 21.5" overflow="visible">
-    <circle cx="12" cy="12" r="9" fill="#fff"/>
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M1.25 12C1.25 6.06294 6.06294 1.25 12 1.25C17.9371 1.25 22.75 6.06294 22.75 12C22.75 17.9371 17.9371 22.75 12 22.75C6.06294 22.75 1.25 17.9371 1.25 12ZM8.25 17C8.25 16.5858 8.58579 16.25 9 16.25L15 16.25C15.4142 16.25 15.75 16.5858 15.75 17C15.75 17.4142 15.4142 17.75 15 17.75H9C8.58579 17.75 8.25 17.4142 8.25 17ZM16.0303 10.0303L12.5303 13.5303C12.2374 13.8232 11.7626 13.8232 11.4697 13.5303L7.96967 10.0303C7.67678 9.73744 7.67678 9.26256 7.96967 8.96967C8.26256 8.67678 8.73744 8.67678 9.03033 8.96967L11.25 11.1893V6C11.25 5.58579 11.5858 5.25 12 5.25C12.4142 5.25 12.75 5.58579 12.75 6V11.1893L14.9697 8.96967C15.2626 8.67678 15.7374 8.67678 16.0303 8.96967C16.3232 9.26256 16.3232 9.73744 16.0303 10.0303Z" fill="currentColor"/>
+    <g transform="translate(12 12) scale(1.071) translate(-12 -12)"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M12 2C17.5 2 22 6.5 22 12C22 17.5 17.5 22 12 22C6.5 22 2 17.5 2 12C2 6.5 6.5 2 12 2M8 17H16V15H8V17M16 10H13.5V6H10.5V10H8L12 14L16 10Z" fill="currentColor"/></g>
   </symbol>
   <use href="#download-circle-solid" x="-100" y="-100" width="200" height="200" color="#8c8c8c"/>
 </svg>

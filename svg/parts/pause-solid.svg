@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a pause sign, two filled bars: the "pause" icon from Iconoir (solid), https://github.com/iconoir-icons/iconoir,
-       icons/solid/pause.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…". lib.icon places it. -->
+  <!-- An icon of a pause sign, two filled bars: the "pause" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/pause/), @mdi/svg 7.4.47, svg/pause.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="pause-solid" viewBox="0 0 24 24" overflow="visible">
-    <g>
-      <path d="M6 18.4V5.6C6 5.26863 6.26863 5 6.6 5H9.4C9.73137 5 10 5.26863 10 5.6V18.4C10 18.7314 9.73137 19 9.4 19H6.6C6.26863 19 6 18.7314 6 18.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M14 18.4V5.6C14 5.26863 14.2686 5 14.6 5H17.4C17.7314 5 18 5.26863 18 5.6V18.4C18 18.7314 17.7314 19 17.4 19H14.6C14.2686 19 14 18.7314 14 18.4Z" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
-    </g>
+    <g transform="translate(12 12) scale(1.107) translate(-12 -12)"><path d="M14,19H18V5H14M6,19H10V5H6V19Z" fill="currentColor"/></g>
   </symbol>
   <use href="#pause-solid" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

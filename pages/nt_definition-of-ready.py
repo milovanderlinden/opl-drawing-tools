@@ -1,7 +1,7 @@
 # Definition of Ready: the header, a backlog item goes through the Definition of Ready to the team, who start on it; the
 # panels, a board with the Definition of Ready and the Definition of Done between its columns, and INVEST; and the
 # four stages.
-# Icons from Iconoir: clipboard-check, check-circle-solid, user, thumbs-up, apple-swift, chat-bubble-empty, star-fill (the star, to take a fill), calculator,
+# Icons from Material Design Icons (the parts of these names): clipboard-check, check-circle-solid, user, thumbs-up, apple-swift, chat-bubble-empty, star-fill (the star, to take a fill), calculator,
 # compress, community and flask. Our sticky notes; orange arrows at the standard widths (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys
@@ -11,7 +11,7 @@ from lib import _n
 
 PN=NOTE*2   # a sticky note in a panel (1200 by 800): twice the standard size
 def filled(name,x,y,w,c,f):
-    """A fill-able Iconoir part, w wide and centred at x y, with lines in c and filled with f."""
+    """A fill-able part, w wide and centred at x y, with lines in c and filled with f."""
     return icon(name,x,y,w,c).replace('/>',f' fill="{f}"/>',1)
 
 # Header: a yellow backlog item, the Definition of Ready, and the team who start on it.

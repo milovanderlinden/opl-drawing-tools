@@ -1,6 +1,7 @@
 # 4Ls Retrospective: the header, a board in four quarters (liked, learned, lacked, longed for), each with its icon and
 # sticky notes in its colour; and the four element icons. The quarter names are on the page, not in the drawing.
-# Icons: Iconoir heart, light-bulb and star, and for lacked the Iconoir square-dashed with the question-mark part in it.
+# Icons from Material Design Icons (the parts of these names): heart, light-bulb, battery-low (lacked) and star.
+# The header and the element icons use the same mark for each quarter.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,random
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -10,8 +11,7 @@ from lib import *
 Q=[('liked',"#fff3cc",Y,4),('learned',"#ddeffa",BL,4),('lacked',"#fde0e6",PK,3),('longed',"#e6f4d9",LG,4)]
 def mark(k,x,y,w,c=B):
     """The icon of quarter k, w wide and centred at x y."""
-    if k=='lacked': q=w*.0048; return icon('square-dashed',x,y,w,c)+qmark(x,y+5*q,q,R)  # the mark's box is centred 5*q above its stem
-    return icon({'liked':'heart','learned':'light-bulb','longed':'star'}[k],x,y,w,c)
+    return icon({'liked':'heart','learned':'light-bulb','lacked':'battery-low','longed':'star'}[k],x,y,w,c)
 
 rnd=random.Random(4)
 BX,BY,BW,BH,g=430,200,740,600,16           # the board, and the space around and between the quarters

@@ -1,5 +1,5 @@
 # Agile Agenda: the header, an agenda for one day on a blank canvas: a column of hours (bars, not numbers),
-# two tracks of notes, each with its owner's face (Iconoir emoji), a clock (Iconoir clock), and one note moved
+# two tracks of notes, each with its owner's face (emoji), a clock (clock), and one note moved
 # from its slot to a new one, with a dotted arc.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

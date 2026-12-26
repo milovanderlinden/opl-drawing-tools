@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A battery that is nearly empty: the "battery-low" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/battery-low/), @mdi/svg 7.4.47, svg/battery-low.svg, by Austin Andrews, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="battery-low" viewBox="0 0 24 24" overflow="visible">
+    <path d="M16 20H8V6H16M16.67 4H15V2H9V4H7.33C6.6 4 6 4.6 6 5.33V20.67C6 21.4 6.6 22 7.33 22H16.67C17.41 22 18 21.41 18 20.67V5.33C18 4.6 17.4 4 16.67 4M15 16H9V19H15V16" fill="currentColor"/>
+  </symbol>
+  <use href="#battery-low" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

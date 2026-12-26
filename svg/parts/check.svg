@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a check mark, in lines: the "check" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/check.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a check mark: the "check-bold" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/check-bold/), @mdi/svg 7.4.47, svg/check-bold.svg, by Michael Richins,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="check" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.7419) translate(-12.25 -12.65)"><path d="M9,20.42L2.79,14.21L5.62,11.38L9,14.77L18.88,4.88L21.71,7.71L9,20.42Z" fill="currentColor"/></g>
   </symbol>
   <use href="#check" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

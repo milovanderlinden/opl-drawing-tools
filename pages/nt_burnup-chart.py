@@ -1,8 +1,8 @@
 # Burnup Chart: the header, a release burnup on a blank canvas: the work done (green) rises towards the scope
-# (blue), which steps up twice; a dashed forecast meets the scope at the Iconoir flag; sticky notes and the pencil
-# (Iconoir edit-pencil) next to it, one note with a plus (Iconoir plus-circle-solid) for the work added; and the
+# (blue), which steps up twice; a dashed forecast meets the scope at the flag; sticky notes and the pencil
+# (edit-pencil) next to it, one note with a plus (plus-circle-solid) for the work added; and the
 # stages Draw the scope, Track the work done, Move the scope and Forecast. The example keeps its text: the earlier image
-# is the base (svg/raster/burnup-chart-example-base.webp), and only its flag is drawn again, as the Iconoir flag.
+# is the base (svg/raster/burnup-chart-example-base.webp), and only its flag is drawn again, as the flag.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -35,13 +35,13 @@ def base(): return card(22,16,356,228,rx=12)+chart_area(SX0,SY0,SX1,SY1,w=5)
 FLAT=[(0,.66),(10,.66)]
 stage('burnup-chart-scope',base()+scope(SX0,SY0,SX1,SY1,FLAT,5))
 p=xy(SX0,SY0,SX1,SY1,4,DONE[4])
-stage('burnup-chart-done',base()+scope(SX0,SY0,SX1,SY1,FLAT,5)+done(SX0,SY0,SX1,SY1,5,5)+pencil(p[0]+6,p[1]+4,115,.32))
+stage('burnup-chart-done',base()+scope(SX0,SY0,SX1,SY1,FLAT,5)+done(SX0,SY0,SX1,SY1,5,5)+pencil(p[0]+18,p[1]+26,115,.32))
 stage('burnup-chart-change',base()+scope(SX0,SY0,SX1,SY1,SCOPE[:4]+[(10,.8)],5)+done(SX0,SY0,SX1,SY1,6,5)+f'<g filter="url(#sh)"><circle cx="{SX0+(SX1-SX0)*.3:.0f}" cy="49" r="19" fill="#fff"/></g>'+part('plus-circle-solid',SX0+(SX1-SX0)*.3-19,30,38,38,P))
 f,end=forecast(SX0,SY0,SX1,SY1,5)
 stage('burnup-chart-forecast',base()+scope(SX0,SY0,SX1,SY1,w=5)+f+done(SX0,SY0,SX1,SY1,w=5)+flag_pole(end[0],end[1],60,B,G))
 
 # The release burnup example: the old flag covered in white (with the grid line behind it drawn again), and the
-# Iconoir flag in its place, its pole on the end of the scope line.
+# flag in its place, its pole on the end of the scope line.
 o='<image href="raster/burnup-chart-example-base.webp" x="0" y="0" width="1200" height="820"/>'
 o+='<rect x="1044" y="118" width="62" height="93" fill="#fff"/><path d="M1089.5 150 V211" stroke="#dae0e4" stroke-width="2"/>'
 o+=flag_pole(1051.5,218.5,120,B,G)

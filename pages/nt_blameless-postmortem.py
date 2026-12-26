@@ -1,6 +1,6 @@
 # Blameless Postmortem: the header, the incident on a timeline (alert, search, two fixes, solved) above the team at
 # a table; and the stages Set the stage (a shield with a heart), Walk the timeline and Act and share.
-# Icons from Iconoir: bell, search, wrench, check, user, shield and heart-solid. Gather keeps its earlier drawing.
+# Icons from Material Design Icons (the parts of these names): bell, search, wrench, check, user, shield and heart-solid. Gather keeps its earlier drawing.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))

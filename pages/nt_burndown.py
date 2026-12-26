@@ -1,6 +1,6 @@
 # Burndown: the header, a sprint burndown on a blank canvas: the work left (orange) follows the dashed target line
-# down to zero, where the Iconoir flag marks the end of the sprint, with sticky notes and the pencil (Iconoir edit-pencil)
-# next to it; the stages Draw the axes, Draw the target line, Burn it down and Talk about it (Iconoir chat-bubble-question);
+# down to zero, where the flag marks the end of the sprint, with sticky notes and the pencil (edit-pencil)
+# next to it; the stages Draw the axes, Draw the target line, Burn it down and Talk about it (chat-bubble-question);
 # and the four shapes. Bars stand in for the numbers and days. The example and the photo keep their images.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

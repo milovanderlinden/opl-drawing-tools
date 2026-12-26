@@ -1,13 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a parking sign, in lines: the "parking" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/parking.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and the order of the paths.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the circle; the circle is drawn first. lib.icon places it. -->
+  <!-- An icon of a parking sign: the "parking" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/parking/), @mdi/svg 7.4.47, svg/parking.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="parking" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <circle cx="12" cy="12" r="10" stroke="currentColor"/>
-      <path fill="none" d="M10 15.5V12.7M10 12.7C10.4762 12.7 11.7143 12.7 12.8571 12.7C13.5714 12.7 15 12.7 15 10.6C15 8.5 13.5714 8.5 12.8571 8.5L10 8.5V12.7Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.194) translate(-12.5 -12)"><path d="M13.2,11H10V7H13.2A2,2 0 0,1 15.2,9A2,2 0 0,1 13.2,11M13,3H6V21H10V15H13A6,6 0 0,0 19,9C19,5.68 16.31,3 13,3Z" fill="currentColor"/></g>
   </symbol>
   <use href="#parking" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

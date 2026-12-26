@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="78" height="139" viewBox="5.95 0.65 12.55 23.1">
-  <!-- A rocket pointing up, in lines: the "rocket" icon from Iconoir (https://github.com/iconoir-icons/iconoir,
-       icons/regular/rocket.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d), unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines (lib.rocket_part: orange). -->
+  <!-- A rocket pointing up: the "rocket" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/rocket/), @mdi/svg 7.4.47, svg/rocket.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="rocket" viewBox="5.95 0.65 12.55 23.1" overflow="visible">
-    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16.0614 10.4037L14 17L10 17L7.93865 10.4037C7.35085 8.52273 7.72417 6.47307 8.93738 4.92015L11.5272 1.6052C11.7674 1.29772 12.2326 1.29772 12.4728 1.6052L15.0626 4.92015C16.2758 6.47307 16.6491 8.52273 16.0614 10.4037Z"/>
-      <path d="M10 20C10 22 12 23 12 23C12 23 14 22 14 20"/>
-      <path d="M8.5 12.5C5 15 7 19 7 19L10 17"/>
-      <path d="M15.9312 12.5C19.4312 15 17.4312 19 17.4312 19L14.4312 17"/>
-      <path d="M12 11C10.8954 11 10 10.1046 10 9C10 7.89543 10.8954 7 12 7C13.1046 7 14 7.89543 14 9C14 10.1046 13.1046 11 12 11Z"/>
-    </g>
+    <g transform="translate(12.23 12.2) scale(1) translate(-12.23 -11.69)"><path d="M20 22L16.14 20.45C16.84 18.92 17.34 17.34 17.65 15.73L20 22M7.86 20.45L4 22L6.35 15.73C6.66 17.34 7.16 18.92 7.86 20.45M12 2C12 2 17 4 17 12C17 15.1 16.25 17.75 15.33 19.83C15 20.55 14.29 21 13.5 21H10.5C9.71 21 9 20.55 8.67 19.83C7.76 17.75 7 15.1 7 12C7 4 12 2 12 2M12 12C13.1 12 14 11.1 14 10C14 8.9 13.1 8 12 8C10.9 8 10 8.9 10 10C10 11.1 10.9 12 12 12Z" fill="currentColor"/></g>
   </symbol>
   <use href="#rocket" x="5.95" y="0.65" width="12.55" height="23.1" color="#8c8c8c"/>
 </svg>

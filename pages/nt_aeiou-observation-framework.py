@@ -34,7 +34,7 @@ for i,(c,ns,rs,ls) in enumerate(zip(COLS,NOTES,ROT,LINES)):
 o+=f'<g filter="url(#sh)">{mag(1262,668,80,B)}</g>'
 header('aeiou-observation-framework-illustration',o)
 
-# The five element icons of the Introduction: an Iconoir icon on a light circle in the colour of its letter,
+# The five element icons of the Introduction: an icon on a light circle in the colour of its letter,
 # with the letter in a small disc at the top right, in the standard size (lib.element_icon).
 ICONS=[('activities','running',3),('environments','city',2),('interactions','multi-bubble',1),('objects','cube',4),('users','group',0)]
 def badge(ch,c):

@@ -1,7 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#1f2d3d"
 QC=("#fde0d6","#dbe8f6","#fff1c9","#e9edf2")   # do, schedule, delegate, delete
-def flame(x,y,s=1): return f'<path d="M{x} {y-60*s:.0f} C{x+40*s:.0f} {y-20*s:.0f} {x+52*s:.0f} {y+10*s:.0f} {x+38*s:.0f} {y+36*s:.0f} C{x+24*s:.0f} {y+60*s:.0f} {x-24*s:.0f} {y+60*s:.0f} {x-38*s:.0f} {y+36*s:.0f} C{x-52*s:.0f} {y+8*s:.0f} {x-30*s:.0f} {y-14*s:.0f} {x-12*s:.0f} {y-26*s:.0f} C{x-8*s:.0f} {y-10*s:.0f} {x+4*s:.0f} {y-4*s:.0f} {x+6*s:.0f} {y-10*s:.0f} C{x+10*s:.0f} {y-26*s:.0f} {x+6*s:.0f} {y-44*s:.0f} {x} {y-60*s:.0f}Z" fill="{R}"/><path d="M{x} {y+4*s:.0f} C{x+20*s:.0f} {y+20*s:.0f} {x+20*s:.0f} {y+44*s:.0f} {x} {y+46*s:.0f} C{x-20*s:.0f} {y+44*s:.0f} {x-20*s:.0f} {y+22*s:.0f} {x} {y+4*s:.0f}Z" fill="{Y}"/>'
+def flame(x,y,s=1): return fire_alert(x,y-60*s,y+60*s)   # the fire-alert icon
 def cal(x,y,s=1):
     o=f'<g filter="url(#sh)"><rect x="{x-60*s:.0f}" y="{y-50*s:.0f}" width="{120*s:.0f}" height="{110*s:.0f}" rx="{10*s:.0f}" fill="#fff"/></g><rect x="{x-60*s:.0f}" y="{y-50*s:.0f}" width="{120*s:.0f}" height="{28*s:.0f}" rx="{10*s:.0f}" fill="{B}"/><rect x="{x-60*s:.0f}" y="{y-34*s:.0f}" width="{120*s:.0f}" height="{12*s:.0f}" fill="{B}"/>'
     for k in range(12):

@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An eye, with a filled pupil: the "eye" icon from Iconoir (solid), https://github.com/iconoir-icons/iconoir,
-       icons/solid/eye.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the eye. lib.icon places it. -->
+  <!-- An eye, with a filled pupil: the "eye" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/eye/), @mdi/svg 7.4.47, svg/eye.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="eye-solid" viewBox="0 0 24 24" overflow="visible">
-    <path d="M3 13C6.6 5 17.4 5 21 13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M12 17C10.3431 17 9 15.6569 9 14C9 12.3431 10.3431 11 12 11C13.6569 11 15 12.3431 15 14C15 15.6569 13.6569 17 12 17Z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(12 12) scale(0.7667) translate(-12 -12)"><path d="M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5Z" fill="currentColor"/></g>
   </symbol>
   <use href="#eye-solid" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

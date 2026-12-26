@@ -1,5 +1,5 @@
 # Blue Green Deployments: the header, users connected to a router that sends their traffic to the blue
-# environment, while the green one stands by for a roll back; and the four stages. Icons from Iconoir: group,
+# environment, while the green one stands by for a roll back; and the four stages. Icons from Material Design Icons (the parts of these names): group,
 # data-transfer-both (on its side, for the router), server, and the badges download-circle-solid,
 # check-circle-solid, xmark-circle-solid and undo-circle-solid. The versions are told apart by colour, not by text.
 # The router, environments and links are in lib.py, shared with Canary Release.

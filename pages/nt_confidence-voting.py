@@ -4,20 +4,23 @@
 # stages.
 # Words kept, as asked (2026-12-25): the count, the questions, the goals, the average and the tally, and all the words
 # and numbers of the scale and the example vote.
-# The hands are svg/parts/hand-0.svg to hand-5.svg, made from Iconoir's open-select-hand-gesture with fingers raised or
-# curled as needed, and the thumb folded over the palm except on 5. Icons from Iconoir: user, chat-bubble-question, community and rhombus-arrow-right-solid.
+# The hands are svg/parts/hand-solid-0.svg to hand-solid-5.svg: the hand-front-left icon from Material Design Icons,
+# with the fingers that are not raised lowered to knuckles, and the thumb lowered except on 5. Icons from Material Design Icons (the parts of these names): user, chat-bubble-question, community and rhombus-arrow-right-solid.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
 from lib import _n
 
+STRONG={OR:R,LG:G}    # a light fill of the earlier line hands becomes its strong colour on a solid hand
+def solid(c,f): return c if f=="#fff" else STRONG.get(f,f)
 def hand(n,x,y,w,c=B,f="#fff"):
-    """The hand that votes n (0, a fist, to 5, an open hand), w wide, with its wrist at x y."""
-    return part(f'hand-{n}',x-w*15/24,y-w*22/24,w,w,c,f)
+    """The hand that votes n (0, a fist, to 5, an open hand), w wide, with its wrist at x y, solid in colour f, or in c
+    when f is white (the fill of the earlier line hands)."""
+    return part(f'hand-solid-{n}',x-w*11.25/24,y-w*23/24,w,w,solid(c,f))   # the wrist: the middle of the palm's foot
 def handc(n,cx,cy,w,c=B,f="#fff"):
-    """The hand that votes n, w wide, with the middle of the hand at cx cy."""
-    return part(f'hand-{n}',cx-w*11.5/24,cy-w*12/24,w,w,c,f)
+    """The hand that votes n, w wide, with the middle of the hand at cx cy, coloured as in hand."""
+    return part(f'hand-solid-{n}',cx-w*11.25/24,cy-w*12/24,w,w,solid(c,f))
 def bubble(x,y,w,h,words,fs,c=B,tail="left"):
     """A speech bubble w by h, its top left at x y, with words in it and a tail down at the left or right."""
     tx=x+w*.22 if tail=="left" else x+w*.78

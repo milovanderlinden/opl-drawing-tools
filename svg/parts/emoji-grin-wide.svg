@@ -1,15 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a face with a wide open grin, in lines: made from the "emoji" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/emoji.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d: the same circle and eyes, with another mouth.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the face. lib.icon places it. -->
+  <!-- An icon of a face with a wide open grin: the "emoticon-excited" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/emoticon-excited/), @mdi/svg 7.4.47, svg/emoticon-excited.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. A white disc behind the icon shows through its cut-out shapes, so they are white.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="emoji-grin-wide" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path fill="currentColor" d="M6 12.5H18C18 12.5 17.6 19.5 12 19.5C6.4 19.5 6 12.5 6 12.5Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15.5 9C15.2239 9 15 8.77614 15 8.5C15 8.22386 15.2239 8 15.5 8C15.7761 8 16 8.22386 16 8.5C16 8.77614 15.7761 9 15.5 9Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8.5 9C8.22386 9 8 8.77614 8 8.5C8 8.22386 8.22386 8 8.5 8C8.77614 8 9 8.22386 9 8.5C9 8.77614 8.77614 9 8.5 9Z" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(1.075) translate(-12 -12)"><circle cx="12" cy="12" r="8" fill="#fff"/><path d="M12,2C6.47,2 2,6.47 2,12C2,17.53 6.47,22 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2M8.88,7.82L11,9.94L9.94,11L8.88,9.94L7.82,11L6.76,9.94L8.88,7.82M12,17.5C9.67,17.5 7.69,16.04 6.89,14H17.11C16.31,16.04 14.33,17.5 12,17.5M16.18,11L15.12,9.94L14.06,11L13,9.94L15.12,7.82L17.24,9.94L16.18,11Z" fill="currentColor"/></g>
   </symbol>
   <use href="#emoji-grin-wide" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

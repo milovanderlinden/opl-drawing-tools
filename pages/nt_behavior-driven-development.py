@@ -1,6 +1,6 @@
 # Behavior-Driven Development: the header, the business side and a developer sharing one speech bubble with the
 # three steps of a scenario (given, when, then: orange keywords, as bars, not words) and a green check; and the
-# stages Discover, Formulate and Automate. Icons from Iconoir: user-bag, learning, check-circle-solid and check.
+# stages Discover, Formulate and Automate. Icons from Material Design Icons (the parts of these names): user-bag, learning, check-circle-solid and check.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))

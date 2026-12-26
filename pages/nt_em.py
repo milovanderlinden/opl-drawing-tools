@@ -1,7 +1,7 @@
 # Empathy Mapping: the header, a head in profile with a heart and a star inside, among sticky notes; an empathy
 # map with the symbols of the printable AEIOU empathy map; and the stages Go big, Sticky notes, Colours, A face and A name.
-# Icons from Iconoir: city, multi-bubble, cube, group, running, triangle-flag, flash,
-# heart-solid, star-solid, emoji-quite and label; the head is svg/parts/head-profile.svg, made from Iconoir's learning
+# Icons from Material Design Icons (the parts of these names): city, multi-bubble, cube, group, running, triangle-flag, flash,
+# heart-solid, star-solid, emoji-quite and label; the head is svg/parts/head-profile.svg, the MDI head
 # icon; the pencil is lib.pencil.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

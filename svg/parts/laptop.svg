@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a laptop, in lines: the "laptop" icon from Iconoir (regular), https://github.com/iconoir-icons/iconoir,
-       icons/regular/laptop.svg at commit 39834e3f193bc0cca2c36bebb6a650471977433d, unchanged apart from the box and one path added behind the lines, the screen, to take the fill.
-       Copyright (c) 2021 Luca Burgio, MIT License: see LICENSE-iconoir.txt in this folder.
-       Colour: color="…" for the lines, and fill="…" (none by default) for the screen. lib.icon places it. -->
+  <!-- An icon of a laptop: the "laptop" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/laptop/), @mdi/svg 7.4.47, svg/laptop.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="laptop" viewBox="0 0 24 24" overflow="visible">
-    <g stroke-width="1.5">
-      <path d="M3.2 14.2222V4C3.2 2.89543 4.09543 2 5.2 2H18.8C19.9046 2 20.8 2.89543 20.8 4V14.2222Z" stroke="none"/>
-      <path fill="none" d="M3.2 14.2222V4C3.2 2.89543 4.09543 2 5.2 2H18.8C19.9046 2 20.8 2.89543 20.8 4V14.2222M3.2 14.2222H20.8M3.2 14.2222L1.71969 19.4556C1.35863 20.7321 2.31762 22 3.64418 22H20.3558C21.6824 22 22.6414 20.7321 22.2803 19.4556L20.8 14.2222" stroke="currentColor" stroke-width="1.5"/>
-      <path fill="none" d="M11 19L13 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12) scale(0.925) translate(-12 -12)"><path d="M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z" fill="currentColor"/></g>
   </symbol>
   <use href="#laptop" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c" fill="none"/>
 </svg>

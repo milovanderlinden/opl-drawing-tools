@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36.0 -36.0 72 72">
-  <!-- An icon of a kick scooter, in lines in the style of the Iconoir icons (a 24 grid, lines 1.5 wide, round ends):
-       Iconoir has no scooter. Made in this repository. Colour: color="…" for the lines. lib.icon places it. -->
+  <!-- An icon of a kick scooter in the style of the Iconoir icons (a 24 grid, lines 1.5 wide, round ends): the "scooter" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/scooter/), @mdi/svg 7.4.47, svg/scooter.svg, by Google,
+       solid, scaled and moved to fill the place of the Iconoir icon this part had before. 
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
   <symbol id="kick-scooter" viewBox="0 0 24 24" overflow="visible">
-    <g fill="none" stroke-width="1.5">
-      <circle cx="5.5" cy="18.5" r="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <circle cx="18.5" cy="18.5" r="2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      <path d="M5.5 16.5H17.6M18.5 16.5L16.5 4M14.5 4H18.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <g transform="translate(12 12.25) scale(0.925) translate(-12 -12.5)"><path d="M7.82 19H15V18C15 15.79 16.79 14 19 14H19.74L17.84 5.56C17.63 4.65 16.82 4 15.89 4H12V6H15.89L17.29 12.25H17.28C15.12 12.9 13.47 14.73 13.09 17H7.82C7.34 15.66 5.96 14.76 4.4 15.06C3.22 15.29 2.27 16.26 2.05 17.44C1.7 19.34 3.16 21 5 21C6.3 21 7.4 20.16 7.82 19M5 19C4.45 19 4 18.55 4 18S4.45 17 5 17 6 17.45 6 18 5.55 19 5 19M19 15C17.34 15 16 16.34 16 18S17.34 21 19 21 22 19.66 22 18 20.66 15 19 15M19 19C18.45 19 18 18.55 18 18S18.45 17 19 17 20 17.45 20 18 19.55 19 19 19Z" fill="currentColor"/></g>
   </symbol>
   <use href="#kick-scooter" x="-36.0" y="-36.0" width="72" height="72" color="#8c8c8c"/>
 </svg>

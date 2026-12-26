@@ -1,4 +1,4 @@
-# Agile Health Check: the header, on a blank canvas: a heartbeat line and a heart (Iconoir heart-solid), and five
+# Agile Health Check: the header, on a blank canvas: a heartbeat line and a heart (heart-solid), and five
 # statements, each a coloured label (a bar, not words) with a scale from red to green, the team's dot votes on it
 # and an orange marker at the median.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
