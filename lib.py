@@ -12,6 +12,8 @@ ICON_R=92; ICON_W=104   # an element icon image: a light circle of radius 92, th
 DISC_R=52; DISC_W=76    # an icon in a drawing: a white disc of radius 52 with a shadow, the icon 76 wide
 NOTE=72                 # a sticky note in a drawing: 72 by 72
 PENCIL=1                # the pencil (lib.pencil) at scale 1, about 200 long: the size of the 10 for 10 header
+ARROW_HD=12; ARROW_PN=10; ARROW_ST=6   # the line width of an arrow (lib.arrow, big_arrow, curve) in a header, a panel and a stage;
+                        # the head marker grows with it. Arrows inside a drawn diagram (a story on a board) match its icons.
 LIGHT=["#fff3cc","#ddeffa","#e6f4d9","#ffe6d6","#fde0e6","#ece6fa"]  # light colours: yellow, blue, green, orange, pink, lilac
 
 SKIN=["#5d7a99","#8aa2bb","#3f5f80","#7d93ab"]
@@ -74,14 +76,17 @@ def card(x,y,w,h,c="#fff",rx=14): return f'<g filter="url(#sh)"><rect x="{x}" y=
 def arrow(x1,y1,x2,y2,c=R,w=7):
     """A straight arrow from x1 y1 to x2 y2, with the arrow head marker."""
     return curve(f'M{x1} {y1} L{x2} {y2}',c,w)
-def big_arrow(x1,y1,x2,y2,c=R,w=18,hl=38,hw=30):
-    """A bold arrow from x1 y1 to its tip at x2 y2: a round-ended shaft w wide and a solid head
-    hl long and 2*hw wide with rounded corners, with a soft shadow."""
-    L=math.hypot(x2-x1,y2-y1); ux,uy=(x2-x1)/L,(y2-y1)/L; nx,ny=-uy,ux
-    bx,by=x2-hl*ux,y2-hl*uy; ex,ey=x2-(hl-8)*ux,y2-(hl-8)*uy
-    head=f'M{_n(bx+hw*nx)} {_n(by+hw*ny)} L{_n(x2)} {_n(y2)} L{_n(bx-hw*nx)} {_n(by-hw*ny)}Z'
-    return (f'<g filter="url(#sh)"><path d="M{_n(x1)} {_n(y1)} L{_n(ex)} {_n(ey)}" {st(w,c)}/>'
-            f'<path d="{head}" fill="{c}" stroke="{c}" stroke-width="10" stroke-linejoin="round"/></g>')
+def big_arrow(x1,y1,x2,y2,c=R,w=ARROW_HD,hl=None,hw=None):
+    """A bold arrow from x1 y1 to its tip at x2 y2: a round-ended line w wide with the arrow head marker (lib.HEAD),
+    like lib.arrow and without a shadow (a filter on a straight line would hide it). The marker is 2*w long; the line stops w/2 short of x2 y2, so that the head's round end
+    reaches the tip. hl and hw (the size of an earlier solid head) change nothing."""
+    L=math.hypot(x2-x1,y2-y1); ux,uy=(x2-x1)/L,(y2-y1)/L
+    return f'<path d="M{_n(x1)} {_n(y1)} L{_n(x2-ux*w/2)} {_n(y2-uy*w/2)}" {st(w,c)} {HEAD}/>'
+def cycle_arrow(cx,cy,r,a0,a1,c=R,w=ARROW_ST):
+    """A circular arrow, clockwise from angle a0 to a1 (degrees, 0 = right, 90 = down), with the arrow head marker at
+    its end. The Feedback stage of Minimum Viable Product and the Revisit stages of Definition of Done and Ready."""
+    pt=lambda a:f'{_n(cx+r*math.cos(math.radians(a)))} {_n(cy+r*math.sin(math.radians(a)))}'
+    return curve(f'M{pt(a0)} A{r} {r} 0 {int((a1-a0)%360>180)} 1 {pt(a1)}',c,w)
 def curve(d,c=B,w=7):
     """A line along the path d (curves too) with the arrow head marker at its end, turned to the line's direction."""
     return f'<path d="{d}" {st(w,c)} {HEAD}/>'
@@ -424,11 +429,12 @@ def mapicon(x,y,s=1): return f'<rect x="{x-60*s:.0f}" y="{y-45*s:.0f}" width="{1
 def speech(x,y,s=1,c="#fff",edge=B): return f'<path d="M{x-40*s:.0f} {y-28*s:.0f} H{x+40*s:.0f} V{y+16*s:.0f} H{x-4*s:.0f} L{x-22*s:.0f} {y+34*s:.0f} V{y+16*s:.0f} H{x-40*s:.0f}Z" fill="{c}" stroke="{edge}" stroke-width="{6*s:.1f}" stroke-linejoin="round"/>'
 def flag(x,y,s=1,c=G): return f'<path d="M{x} {y+60*s:.0f} V{y-60*s:.0f}" {st(8*s,B)}/><path d="M{x} {y-60*s:.0f} L{x+60*s:.0f} {y-42*s:.0f} L{x} {y-22*s:.0f}Z" fill="{c}"/>'
 def diamond(x,y,r,c=Y): return f'<path d="M{x} {y-r} L{x+r} {y} L{x} {y+r} L{x-r} {y}Z" fill="{c}" stroke="#d9a400" stroke-width="{max(2,r/8):.0f}"/>'
-def pbox(x,y,w,h,d,front=OR,side="#e8945c",top="#ffd2b3",star=True,feat=True):
-    """3D product box: front w x h at (x,y), depth d up-right."""
+def pbox(x,y,w,h,d,front=OR,side="#e8945c",top="#ffd2b3",star=True,feat=True,art="sketch"):
+    """3D product box: front w x h at (x,y), depth d up-right. art="icon" shows the Iconoir smartphone-device on the
+    front instead of the sketched phone."""
     o=f'<g filter="url(#sh)"><path d="M{x} {y} L{x+d} {y-d*.6:.0f} H{x+w+d} L{x+w} {y}Z" fill="{top}"/><path d="M{x+w} {y} L{x+w+d} {y-d*.6:.0f} V{y+h-d*.6:.0f} L{x+w} {y+h}Z" fill="{side}"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{front}"/></g>'
     o+=f'<rect x="{x+w*.12:.0f}" y="{y+h*.08:.0f}" width="{w*.76:.0f}" height="{h*.11:.0f}" rx="{h*.03:.0f}" fill="#fff"/><rect x="{x+w*.2:.0f}" y="{y+h*.24:.0f}" width="{w*.6:.0f}" height="{h*.05:.0f}" rx="{h*.025:.0f}" fill="#fff" opacity=".75"/>'
-    o+=f'<rect x="{x+w*.15:.0f}" y="{y+h*.38:.0f}" width="{w*.7:.0f}" height="{h*.4:.0f}" rx="{w*.04:.0f}" fill="#fff" opacity=".9"/>'+sketch("phone",x+w*.15,y+h*.38,w*.7,h*.4,B,max(3,w/45))
+    o+=f'<rect x="{x+w*.15:.0f}" y="{y+h*.38:.0f}" width="{w*.7:.0f}" height="{h*.4:.0f}" rx="{w*.04:.0f}" fill="#fff" opacity=".9"/>'+(icon('smartphone-device',x+w/2,y+h*.58,h*.5,B) if art=="icon" else sketch("phone",x+w*.15,y+h*.38,w*.7,h*.4,B,max(3,w/45)))
     if star:
         cx,cy,r=x+w*.9,y+h*.3,w*.17
         pts=' '.join(f'{cx+(r if k%2==0 else r*.7)*math.cos(k*math.pi/8):.0f},{cy+(r if k%2==0 else r*.7)*math.sin(k*math.pi/8):.0f}' for k in range(16))
