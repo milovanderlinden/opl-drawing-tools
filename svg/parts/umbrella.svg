@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- An umbrella: the "umbrella" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/umbrella/), @mdi/svg 7.4.47, svg/umbrella.svg, by Simran, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="umbrella" viewBox="0 0 24 24" overflow="visible">
+    <path d="M12,2A9,9 0 0,1 21,11H13V19A3,3 0 0,1 10,22A3,3 0 0,1 7,19V18H9V19A1,1 0 0,0 10,20A1,1 0 0,0 11,19V11H3A9,9 0 0,1 12,2Z" fill="currentColor"/>
+  </symbol>
+  <use href="#umbrella" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

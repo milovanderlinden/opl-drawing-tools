@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="-40 -40 80 80">
+  <!-- A timer for 60 minutes, centred at 0 0 with a radius of 40: a white disc, an orange ring for all 60 minutes,
+       and the number 60 in the middle. Its colours are part of the drawing.
+       lib.timer places it, with a shadow. -->
+  <symbol id="timer-60" viewBox="-40 -40 80 80" overflow="visible">
+    <circle cx="0" cy="0" r="40" fill="#fff"/>
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#ec6624" stroke-width="10"/>
+    <text x="0" y="7.5" text-anchor="middle" font-family="DejaVu Sans" font-weight="bold" font-size="21" fill="#154273">60</text>
+  </symbol>
+  <use href="#timer-60" x="-40" y="-40" width="80" height="80"/>
+</svg>

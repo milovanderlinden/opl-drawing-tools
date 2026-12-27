@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A hand holding a coin, for payment: the "hand-coin" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/hand-coin/), @mdi/svg 7.4.47, svg/hand-coin.svg, by Jeff Anders, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="hand-coin" viewBox="0 0 24 24" overflow="visible">
+    <path d="M16 12C18.76 12 21 9.76 21 7S18.76 2 16 2 11 4.24 11 7 13.24 12 16 12M21.45 17.6C21.06 17.2 20.57 17 20 17H13L10.92 16.27L11.25 15.33L13 16H15.8C16.15 16 16.43 15.86 16.66 15.63S17 15.12 17 14.81C17 14.27 16.74 13.9 16.22 13.69L8.95 11H7V20L14 22L22.03 19C22.04 18.47 21.84 18 21.45 17.6M5 11H.984V22H5V11Z" fill="currentColor"/>
+  </symbol>
+  <use href="#hand-coin" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
