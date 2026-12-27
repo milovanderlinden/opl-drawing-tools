@@ -322,6 +322,19 @@ def fire(x,y,s=1,c=R,core=Y):
     the outer flame and lines in colour c, the inner flame in core."""
     u=6.4*s
     return part('fire-flame',x-12*u,y-70*s-3*u,24*u,24*u,c,core)
+def gauge(x,y,r,frac,c=G,track="#d5dde6",needle=B):
+    """A gauge, as on the Accelerate metrics blog header: a half ring of radius r with its centre at x y (the flat side
+    down), filled in c from the left up to frac (0 to 1) over a grey track, and a needle in needle pointing at frac,
+    .75 of r long, with a round hub. The ring is .22*r thick. It reaches r above y and .11*r below it."""
+    a=math.pi*(1-frac); ex=x+r*.75*math.cos(a); ey=y-r*.75*math.sin(a)
+    return (f'<path d="M{_n(x-r)} {_n(y)} A{_n(r)} {_n(r)} 0 0 1 {_n(x+r)} {_n(y)}" {st(r*.22,track)}/>'
+            f'<path d="M{_n(x-r)} {_n(y)} A{_n(r)} {_n(r)} 0 0 1 {x+r*math.cos(a):.0f} {y-r*math.sin(a):.0f}" {st(r*.22,c)}/>'
+            f'<path d="M{_n(x)} {_n(y)} L{ex:.0f} {ey:.0f}" {st(r*.1,needle)}/><circle cx="{_n(x)}" cy="{_n(y)}" r="{r*.12:.0f}" fill="{needle}"/>')
+def gauge_tile(x,y,frac,c=G,w=300,h=210):
+    """A gauge on a white tile with a shadow, as on the Accelerate metrics blog header: the tile w by h with its top
+    left at x y, the gauge (lib.gauge) of radius w/3 centred across it, its hub at 160/210 of the tile's height."""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" filter="url(#sh)"/>'
+            +gauge(x+w/2,y+h*160/210,w/3,frac,c))
 def fire_alert(x,top,bottom,c=R):
     """A flame with an exclamation mark (svg/parts/fire-alert.svg): the flame from top to bottom, centred on x, the mark
     to its right. The flame is 18 of the icon's 24 units tall, its middle 2 units left of the icon's centre."""
@@ -392,7 +405,7 @@ def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
 
 def timer(x,y,minutes,r=40):
-    """A timer for 1, 2, 5, 8, 10, 15 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
+    """A timer for 1, 2, 5, 8, 10, 15, 25 or 30 minutes (svg/parts/timer-<minutes>.svg), centred at x y with radius r, with a shadow."""
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):

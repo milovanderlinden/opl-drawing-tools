@@ -8,29 +8,38 @@ def clipboard(x,y,s,checks):
     return o
 def book(x,y,w,h,c): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{c}" stroke="{B}" stroke-width="5"/><rect x="{x+8}" y="{y+14}" width="{w-16}" height="8" rx="4" fill="#fff" opacity=".7"/>'
 plus=plus_circle
-def gauge(x,y,r,frac,c):
-    import math
-    a=math.pi*(1-frac); ex=x+r*.75*math.cos(a); ey=y-r*.75*math.sin(a)
-    return f'<path d="M{x-r} {y} A{r} {r} 0 0 1 {x+r} {y}" {st(r*.22,"#d5dde6")}/><path d="M{x-r} {y} A{r} {r} 0 0 1 {x+r*math.cos(a):.0f} {y-r*math.sin(a):.0f}" {st(r*.22,c)}/><path d="M{x} {y} L{ex:.0f} {ey:.0f}" {st(r*.1,B)}/><circle cx="{x}" cy="{y}" r="{r*.12:.0f}" fill="{B}"/>'
 def tile(x,y,w,h): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" filter="url(#sh)"/>'
 
-# 1. rollouts: laptop, rocket launching, clipboard with three checks
-H=lap(600,560,1.5)+f'<g transform="rotate(30 610 330)">{rocket_part(610,330,2.1)}</g>'+f'<path d="M560 420 Q540 470 500 480" {st(10,OR)}/><path d="M590 440 Q590 490 560 520" {st(8,Y)}/>'+clipboard(1020,470,1.3,3)
-header('blog-software-rollouts-illustration',safe(H,1.3,800,470))
+# 1. rollouts: a laptop with a rocket taking off from it (rocket-launch), and a clipboard (clipboard-text) whose three
+# lines (at 8, 12 and 16 of its 24 units, from 7) each start with a green check
+def checklist(x,y,w):
+    u=w/24; o=icon('clipboard-text',x,y,w,B)
+    for ly in (8,12,16):
+        cx,cy=x+(7.6-12)*u,y+(ly-12)*u
+        o+=f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{1.5*u:.1f}" fill="#fff"/>'+icon('check-circle-solid',round(cx,1),round(cy,1),3.1*u,G)
+    return o
+H=lap(620,600,1.6)+icon('rocket-launch',640,330,250,R)+checklist(1030,470,380)
+header('blog-software-rollouts-illustration',H)
 
-# 2. contribute: a shelf of books, three people adding to it
-H=f'<rect x="440" y="560" width="720" height="22" rx="8" fill="{B}"/>'
-for k,(w,h,c) in enumerate(((60,200,R),(50,170,Y),(70,220,BL),(56,180,G),(64,210,PK),(52,160,OR))):
-    H+=book(470+sum(x for x,_,_ in ((60,0,0),(50,0,0),(70,0,0),(56,0,0),(64,0,0),(52,0,0))[:k])+k*14,560-h,w,h,c)
-H+=f'<g transform="rotate(-14 1010 400)">{book(980,370,62,190,LG)}</g>'+plus(1060,330,34)
-H+=person(560,680,1.0,SKIN[0])+person(800,690,1.0,SKIN[2])+person(1040,680,1.0,SKIN[1])
-header('blog-contribute-illustration',safe(H,1.3,800,520))
+# 2. contribute: a shelf of books (the MDI book, 16 of its 24 units wide and 20 tall, standing on its foot at 22),
+# a new green book with a plus (book-plus) coming to the shelf, and three people below
+SHELF=520
+def shelf_book(x,h,c):
+    """The book icon h tall standing on the shelf, its left edge at x; returns the drawing and its right edge."""
+    S=h*24/20; return icon('book',x-4/24*S+S/2,SHELF-22/24*S+S/2,S,c),x+16/24*S
+H=f'<rect x="440" y="{SHELF}" width="740" height="24" rx="8" fill="{B}"/>'
+x=462
+for h,c in ((190,R),(160,Y),(205,BL)):
+    d,x=shelf_book(x,h,c); H+=d; x+=14
+H+=f'<g transform="rotate(-12 1075 390)">{icon("book-plus",1075,390,170,G)}</g>'
+H+=person(560,660,1.2,SKIN[0])+person(800,670,1.2,SKIN[2])+person(1040,660,1.2,SKIN[1])
+header('blog-contribute-illustration',H)
 
 # 3. DORA: four gauge tiles
 H=''
 for k,(fr,c) in enumerate(((.8,G),(.65,G),(.3,G),(.85,BL))):
     x=470+(k%2)*360; y=250+(k//2)*250
-    H+=tile(x,y,300,210)+gauge(x+150,y+160,100,fr,c)
+    H+=gauge_tile(x,y,fr,c)
 header('blog-dora-metrics-illustration',safe(H,1.4,800,480))
 
 # 4. DDD: bounded contexts with linked models
@@ -49,25 +58,44 @@ for k in range(6):
     x=440+(k%3)*180; y=250+(k//3)*180
     H+=f'<rect x="{x}" y="{y}" width="160" height="160" rx="12" fill="{["#e3f1fb","#dff0d0","#fde6d8","#fff4cc","#fde3ea","#e3e9f0"][k]}"/>'+person(x+80,y+60,0.9,SKIN[k%4])
 H+=f'<rect x="640" y="630" width="120" height="50" fill="{B}"/><rect x="560" y="680" width="280" height="22" rx="10" fill="#3f5f80"/>'
+import random
+rnd=random.Random(11)   # our sticky notes (lib.sticky), each placed, turned and written on at random
 for k,c in enumerate((Y,PK,BL,LG)):
-    H+=f'<rect x="{1030+(k%2)*110}" y="{280+(k//2)*120}" width="96" height="96" rx="6" fill="{c}" filter="url(#sh)" transform="rotate({(-4,3,2,-3)[k]} {1078+(k%2)*110} {328+(k//2)*120})"/>'
-H+=timer(1130,560,70,"") if False else f'<circle cx="1130" cy="590" r="70" fill="#fff" stroke="{B}" stroke-width="8"/><path d="M1130 590 V545 M1130 590 L1160 605" {st(8,B)}/>'
+    H+=sticky(round(1078+(k%2)*110+rnd.uniform(-8,8),1),round(328+(k//2)*120+rnd.uniform(-8,8),1),c,round(rnd.uniform(-8,8),1),rnd.choice((2,3,4)),96,96)
+H+=timer(1130,590,15,74)   # a 15-minute timebox (svg/parts/timer-15.svg)
 header('blog-remote-facilitation-illustration',safe(H,1.25,800,470))
 
-# 6. home working space: desk, laptop, lamp, plant, chair, window
-H=f'<rect x="460" y="230" width="260" height="200" rx="10" fill="#e3f1fb" stroke="{B}" stroke-width="7"/><path d="M590 230 V430 M460 330 H720" {st(6,B)}/><circle cx="1080" cy="300" r="40" fill="{Y}"/>'
-H+=f'<rect x="420" y="560" width="760" height="26" rx="8" fill="#8a5a3c"/><path d="M470 586 V720 M1130 586 V720" {st(14,"#8a5a3c")}/>'
-H+=lap(800,480,1.2)
-H+=f'<path d="M1000 556 V420 L1060 370" {st(10,B)}/><path d="M1030 340 L1110 340 L1090 400 L1040 380Z" fill="{Y}" stroke="{B}" stroke-width="6" stroke-linejoin="round"/><rect x="970" y="545" width="60" height="14" rx="6" fill="{B}"/>'
-H+=f'<path d="M520 560 L540 490 H600 L620 560Z" fill="{OR}"/><path d="M570 490 Q530 420 500 410 M570 490 Q580 410 560 380 M570 490 Q620 430 650 420" {st(9,G)}/>'
-H+=f'<rect x="740" y="610" width="140" height="30" rx="10" fill="{B}"/><path d="M810 640 V710 M770 720 H850" {st(10,B)}/>'
-header('blog-home-working-space-illustration',safe(H,1.25,800,475))
+# 6. home working space: a desk with a laptop, a plant (sprout in a pot) and a desk lamp (desk-lamp-on), a window
+# (window-closed-variant) with the sun (weather-sunny) in its top right pane, and an office chair (chair-rolling)
+DESK=600; WOOD="#8a5a3c"
+def window(x,y,S):
+    """The window icon S wide centred at x y, its panes (5..19 by 4..20 of 24 units) light blue, the sun in the top
+    right pane (13..19 by 4..11)."""
+    u=S/24
+    o=f'<rect x="{x-7*u:.0f}" y="{y-8*u:.0f}" width="{14*u:.0f}" height="{16*u:.0f}" fill="#e3f1fb"/>'
+    o+=icon('weather-sunny',round(x+4*u,1),round(y-4.5*u,1),round(7*u,1),Y)
+    return o+icon('window-closed-variant',x,y,S,B)
+H=window(560,290,270)
+H+=f'<rect x="430" y="{DESK}" width="740" height="26" rx="8" fill="{WOOD}"/><path d="M480 {DESK+26} V800 M1120 {DESK+26} V800" {st(14,WOOD)}/>'
+H+=lap(800,DESK-90,1.15)
+H+=f'<path d="M500 {DESK} L515 {DESK-55} H585 L600 {DESK}Z" fill="{OR}"/>'+icon('sprout',550,DESK-55-10*5,120,G)   # sprout: foot at 22 of 24
+H+=icon('desk-lamp-on',1060,round(DESK-10*230/24,1),230,B)                                                  # lamp: foot at 22 of 24
+H+=icon('chair-rolling',800,DESK+125,240,B)
+header('blog-home-working-space-illustration',H)
 
-# 7. open decision: people around a fork in the road, one path with a check
-H=f'<path d="M800 740 V560 Q800 480 660 400 M800 560 Q800 480 940 400" {st(60,"#d5dde6")}/><path d="M800 740 V560 Q800 480 940 400" {st(60,LG)}/>'
-H+=ok(980,350,52)+f'<circle cx="620" cy="360" r="40" fill="#d5dde6"/>'
+# 7. open decision: people with speech bubbles (chat-bubble-empty) around a fork (call-split); the branch to the
+# right, with the stem, in green and ending at a check, the one to the left in grey
+def fork(x,y,S):
+    """The call-split icon S wide centred at x y: grey, with the part right of 11 of its 24 units (the stem and the
+    right branch) drawn again in green over it."""
+    u=S/24; cx=x+(11-12)*u
+    clip=f'<clipPath id="fork-right"><rect x="{cx:.0f}" y="{y-S/2:.0f}" width="{S/2+u:.0f}" height="{S:.0f}"/></clipPath>'
+    return (f'<defs>{clip}</defs>'+icon('call-split',x,y,S,"#c7d3df")
+            +f'<g clip-path="url(#fork-right)">'+icon('call-split',x,y,S,G)+'</g>')
+FS=480; u=FS/24   # not S: lib uses S for its image folder
+H=fork(800,500,FS)+ok(round(800+8*u+34,1),round(500-8*u-34,1),46)        # the check just past the right arrow's tip (20 4)
 H+=person(560,560,1.0,SKIN[0])+person(1040,580,1.0,SKIN[1])+person(650,680,0.9,SKIN[2])+person(960,690,0.9,SKIN[3])
-H+=speech(500,450,0.9,"#fff")+speech(1110,470,0.9,"#fff")
+H+=icon('chat-bubble-empty',500,450,84,B)+icon('chat-bubble-empty',1110,470,84,B)
 header('blog-open-decision-framework-illustration',safe(H,1.25,800,545))
 
 # 8. multiplier: one leader, arrows to many people

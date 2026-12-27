@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A book: the "book" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/book/), @mdi/svg 7.4.47, svg/book.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="book" viewBox="0 0 24 24" overflow="visible">
+    <path d="M18,22A2,2 0 0,0 20,20V4C20,2.89 19.1,2 18,2H12V9L9.5,7.5L7,9V2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18Z" fill="currentColor"/>
+  </symbol>
+  <use href="#book" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
