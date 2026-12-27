@@ -19,8 +19,9 @@ LIGHT=["#fff3cc","#ddeffa","#e6f4d9","#ffe6d6","#fde0e6","#ece6fa"]  # light col
 SKIN=["#5d7a99","#8aa2bb","#3f5f80","#7d93ab"]
 SH='<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#154273" flood-opacity=".2"/></filter>'
 # An arrow head that SVG places at the end of a line, turned to the line's direction and in its colour and width:
-# add marker-end="url(#ah)" (lib.HEAD) to a path. svg() puts it in every drawing's defs.
-AH='<marker id="ah" viewBox="-3 -2.5 4 5" refX="0" refY="0" markerWidth="4" markerHeight="5" orient="auto" overflow="visible"><path d="M-2 -1.6 L0 0 L-2 1.6" fill="none" stroke="context-stroke" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></marker>'
+# add marker-end="url(#ah)" (lib.HEAD) to a path, or marker-start for a head at the start (auto-start-reverse turns
+# it round there). svg() puts it in every drawing's defs.
+AH='<marker id="ah" viewBox="-3 -2.5 4 5" refX="0" refY="0" markerWidth="4" markerHeight="5" orient="auto-start-reverse" overflow="visible"><path d="M-2 -1.6 L0 0 L-2 1.6" fill="none" stroke="context-stroke" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></marker>'
 HEAD='marker-end="url(#ah)"'
 SK=["phone","list","grid","chart","map","card","flow","star"]
 PARTS=os.path.join(SVG,'parts')+os.sep  # shared shapes, as <symbol>s that drawings link to

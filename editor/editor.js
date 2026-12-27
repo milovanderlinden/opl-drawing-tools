@@ -281,6 +281,11 @@ function draw() {
     for (let y = Math.ceil(vb.y / step) * step; y <= vb.y + vb.height; y += step) d += `M${vb.x} ${y}H${vb.x + vb.width}`;
     o += `<path d="${d}" stroke="#154273" stroke-opacity=".12" stroke-width="${u}"/>`;
   }
+  if ($('#mid').checked) {   // the centre of the drawing: a line across each way and a small ring where they meet
+    const mx = vb.x + vb.width / 2, my = vb.y + vb.height / 2;
+    o += `<path d="M${mx} ${vb.y}V${vb.y + vb.height}M${vb.x} ${my}H${vb.x + vb.width}" stroke="#2b8fd6" stroke-width="${1.5 * u}" stroke-dasharray="${10 * u} ${6 * u}" opacity=".8"/>`;
+    o += `<circle cx="${mx}" cy="${my}" r="${8 * u}" fill="none" stroke="#2b8fd6" stroke-width="${1.5 * u}"/>`;
+  }
   if (kind() === 'hd' && $('#wide').checked)   // the wide crop, 2.2 : 1 (crops.py): mobile and cards
     o += `<rect x="0" y="136" width="1600" height="728" fill="none" stroke="#76b82a" stroke-width="${2 * u}" stroke-dasharray="${8 * u} ${6 * u}" opacity=".9"/>`;
   if (kind() === 'hd' && $('#safe').checked)   // the safe square: in every crop
@@ -310,6 +315,8 @@ function draw() {
   props();
 }
 $('#safe').addEventListener('change', draw);
+$('#mid').checked = localStorage.getItem('mid') === '1';
+$('#mid').addEventListener('change', () => { localStorage.setItem('mid', $('#mid').checked ? '1' : '0'); draw(); });
 $('#wide').addEventListener('change', draw);
 new ResizeObserver(() => draw()).observe(stage);
 
@@ -349,6 +356,31 @@ function straighten() {
     setSeg(el, 'L', [S.pts[0], S.pts[3]]);
   });
 }
+
+// ---------- arrow heads ----------
+// Our head is the marker #ah of lib.AH. On a line's start it is turned round: orient="auto-start-reverse", which
+// draws a marker-end as orient="auto" does.
+const lineLike = t => t && (t.tagName === 'line' || t.tagName === 'polyline' || (t.tagName === 'path' && t.getAttribute('fill') === 'none'));
+const headLines = () => sel.map(target).filter(lineLike);
+function headProps() {
+  const ls = headLines();
+  $('#headbox').hidden = !ls.length;
+  if (!ls.length) return;
+  $('#headstart').checked = ls.every(t => t.getAttribute('marker-start'));
+  $('#headend').checked = ls.every(t => t.getAttribute('marker-end'));
+}
+function setHead(at, on) {
+  change(() => {
+    const ls = headLines();
+    if (!ls.length) return false;
+    ensureDefs();
+    const m = root.querySelector('marker#ah');
+    if (m) m.setAttribute('orient', 'auto-start-reverse');
+    for (const t of ls) on ? t.setAttribute('marker-' + at, 'url(#ah)') : t.removeAttribute('marker-' + at);
+  });
+}
+$('#headstart').addEventListener('change', e => setHead('start', e.target.checked));
+$('#headend').addEventListener('change', e => setHead('end', e.target.checked));
 
 function info() {
   const i = $('#info');
@@ -402,7 +434,8 @@ function describe(el, detail = true) {
   if (t.tagName === 'path') {
     const c = colourName(t.getAttribute('stroke') !== 'none' && t.getAttribute('stroke') || t.getAttribute('fill'));
     const S = seg(t);
-    if (t.getAttribute('marker-end')) return with_(S && S.type === 'L' ? 'Arrow' : S ? 'Curved arrow (Bézier)' : 'Curved arrow', c);
+    if (t.getAttribute('marker-start') && t.getAttribute('marker-end')) return with_(S && S.type === 'L' ? 'Double arrow' : 'Curved double arrow', c);
+    if (t.getAttribute('marker-end') || t.getAttribute('marker-start')) return with_(S && S.type === 'L' ? 'Arrow' : S ? 'Curved arrow (Bézier)' : 'Curved arrow', c);
     if (S) return with_(S.type === 'L' ? 'Line' : 'Curve (Bézier)', c);
     return with_('Path', c);
   }
@@ -537,6 +570,7 @@ function props() {
   $('#boardbtns').hidden = !(sel.length === 1 && isBoard(sel[0]));
   stickyProps();
   gaugeProps();
+  headProps();
   const S = sel.length === 1 && seg(target(sel[0]));
   $('#segbox').hidden = !S;
   if (S) { $('#curveit').hidden = S.type !== 'L'; $('#straighten').hidden = S.type !== 'C'; }
@@ -876,6 +910,7 @@ document.addEventListener('keydown', e => {
   if (k === 'PageUp') return run(() => commands.raise(e));
   if (k === 'PageDown') return run(() => commands.lower(e));
   if (k.toLowerCase() === 'h') return run(flip);
+  if (k.toLowerCase() === 'c' && !ctrl) return run(() => { $('#mid').checked = !$('#mid').checked; $('#mid').dispatchEvent(new Event('change')); });
   if (k.toLowerCase() === 'g') return run(() => { $('#grid').checked = !gridOn(); $('#grid').dispatchEvent(new Event('change')); status(gridOn() ? `Grid on, ${gridSize()}.` : 'Grid off.'); });
   if (k.toLowerCase() === 'r') return run(commands.reroll);
 });

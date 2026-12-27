@@ -24,6 +24,7 @@
     <span class="sep"></span>
     <label title="Snap to a grid (G)"><input type="checkbox" id="grid"> Grid</label>
     <select id="gridsize" title="The grid's size, in drawing units"><option>10</option><option selected>20</option><option>25</option><option>40</option><option>50</option></select>
+    <label title="Lines through the centre of the drawing (C)"><input type="checkbox" id="mid"> <span class="key md"></span> Centre</label>
     <span class="sep"></span>
     <span id="zones">
       <label title="The square safe zone of a header, x 420–1180, y 170–830: what every crop shows, also the half-width crop on a desktop"><input type="checkbox" id="safe" checked> <span class="key sq"></span> Square</label>
@@ -45,6 +46,10 @@
       <div id="segbox" class="grid2" hidden>
         <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag">Curve</button>
         <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends">Straight</button>
+      </div>
+      <div id="headbox" class="row" hidden title="The arrow head (our marker) at the start or the end of the selected lines">Arrow head
+        <label><input type="checkbox" id="headstart"> start</label>
+        <label><input type="checkbox" id="headend"> end</label>
       </div>
       <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" type="number" min="0" max="100" step="5"> %</div>
       <div id="stickybox" hidden>
@@ -107,7 +112,7 @@
 <details id="keys">
   <summary>Keys</summary>
   <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a part inside a shape · drag on the background: select an area</p>
-  <p>Arrows: move 1 (Shift: 10; with the grid on: one grid step, Shift: 1) · G: grid on or off · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · line and curve points: drag them; orange dots are ends, white ones Bézier control points (Shift: 15° steps)</p>
+  <p>Arrows: move 1 (Shift: 10; with the grid on: one grid step, Shift: 1) · G: grid on or off · C: centre lines on or off · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · line and curve points: drag them; orange dots are ends, white ones Bézier control points (Shift: 15° steps)</p>
   <p>Ctrl+Z / Ctrl+Shift+Z: undo, redo · Ctrl+D: duplicate · Del: delete · Ctrl+G, Ctrl+Shift+G: group, ungroup · Page Up/Down: raise, lower · H: mirror · R: re-roll stickies · Ctrl+A: all · Esc: none · Ctrl+S: save</p>
 </details>
 <script src="/editor.js"></script>
