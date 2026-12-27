@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A document: the "file-document" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/file-document/), @mdi/svg 7.4.47, svg/file-document.svg, by Austin Andrews, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="file-document" viewBox="0 0 24 24" overflow="visible">
+    <path d="M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M15,18V16H6V18H15M18,14V12H6V14H18Z" fill="currentColor"/>
+  </symbol>
+  <use href="#file-document" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

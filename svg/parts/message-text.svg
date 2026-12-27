@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A speech bubble with lines of text: the "message-text" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/message-text/), @mdi/svg 7.4.47, svg/message-text.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="message-text" viewBox="0 0 24 24" overflow="visible">
+    <path d="M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M6,9H18V11H6M14,14H6V12H14M18,8H6V6H18" fill="currentColor"/>
+  </symbol>
+  <use href="#message-text" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

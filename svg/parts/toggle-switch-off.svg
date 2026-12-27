@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A switch that is off: the "toggle-switch-off" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/toggle-switch-off/), @mdi/svg 7.4.47, svg/toggle-switch-off.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="toggle-switch-off" viewBox="0 0 24 24" overflow="visible">
+    <path d="M17,7H7A5,5 0 0,0 2,12A5,5 0 0,0 7,17H17A5,5 0 0,0 22,12A5,5 0 0,0 17,7M7,15A3,3 0 0,1 4,12A3,3 0 0,1 7,9A3,3 0 0,1 10,12A3,3 0 0,1 7,15Z" fill="currentColor"/>
+  </symbol>
+  <use href="#toggle-switch-off" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

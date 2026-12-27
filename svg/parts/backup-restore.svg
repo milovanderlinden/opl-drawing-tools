@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A circular arrow back, for a rollback: the "backup-restore" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/backup-restore/), @mdi/svg 7.4.47, svg/backup-restore.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="backup-restore" viewBox="0 0 24 24" overflow="visible">
+    <path d="M12,3A9,9 0 0,0 3,12H0L4,16L8,12H5A7,7 0 0,1 12,5A7,7 0 0,1 19,12A7,7 0 0,1 12,19C10.5,19 9.09,18.5 7.94,17.7L6.5,19.14C8.04,20.3 9.94,21 12,21A9,9 0 0,0 21,12A9,9 0 0,0 12,3M14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12Z" fill="currentColor"/>
+  </symbol>
+  <use href="#backup-restore" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

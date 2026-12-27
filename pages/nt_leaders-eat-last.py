@@ -1,5 +1,5 @@
 # Leaders Eat Last: the header, a leader (MDI account-tie) beside the team in a row,
-# each with a full bowl, on our board; the umbrella panel, a leader's umbrella sheltering the team from the rain; the
+# each with a different dish, on our board; the umbrella panel, a leader's umbrella sheltering the team from the rain; the
 # stages Be early (sunrise), Offer a drink (coffee), Ask how to help (a question bubble), Stay the extra hour (our
 # 60-minute timer) and Give credit (a trophy to the team). Icons from Material Design Icons.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -11,8 +11,8 @@ def leader(x,y,s=1):
 # header, on our board
 BX,BY,BW,BH=240,200,1120,600; o=card(BX,BY,BW,BH,rx=20)
 o+=leader(1140,400,1.9)
-for i,x in enumerate((370,520,670,820)):
-    o+=person(x,440,1.35,SKIN[i%4])+icon('noodles',x,610,100,FOOD)
+for i,(x,dish) in enumerate(zip((340,470,600,730,860),('food','food-croissant','food-hot-dog','egg-fried','bread-slice'))):
+    o+=person(x,440,1.3,SKIN[i%4])+icon(dish,x,610,95,FOOD)
 header('leaders-eat-last-illustration',o)
 # umbrella panel: the leader's umbrella over the team, rain around it
 o=icon('umbrella',600,340,700,LEAD)+group(400,450,B,1.25)+group(790,450,B,1.25)   # the team on both sides of the shaft

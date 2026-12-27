@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A container on a train car: the "train-car-container" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/train-car-container/), @mdi/svg 7.4.47, svg/train-car-container.svg, by Colton Wiscombe, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="train-car-container" viewBox="0 0 24 24" overflow="visible">
+    <path d="M1 6V17H2C2 18.11 2.9 19 4 19S6 18.11 6 17H18C18 18.11 18.9 19 20 19S22 18.11 22 17H23V6H1M21 15H19V9H17V15H15V9H13V15H11V9H9V15H7V9H5V15H3V8H21V15Z" fill="currentColor"/>
+  </symbol>
+  <use href="#train-car-container" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
