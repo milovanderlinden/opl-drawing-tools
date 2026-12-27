@@ -1,39 +1,59 @@
+# Start at the End: the header, a person with a map pin at the start of a dotted path to a flag and a star at the end,
+# and an arrow back from the end to the start, on our board; the stages Success (flag and star), Failure (alert),
+# Questions and Assumptions (our sticky notes with writing and a help-circle or alert-circle in the corner) and
+# Prioritise (sticky notes with voting dots); the board panel in four parts. Icons from Material Design Icons.
+# Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
-def pin(x,y,s,c): return f'<path d="M{x} {y} C{x-40*s:.0f} {y-50*s:.0f} {x-40*s:.0f} {y-96*s:.0f} {x} {y-96*s:.0f} C{x+40*s:.0f} {y-96*s:.0f} {x+40*s:.0f} {y-50*s:.0f} {x} {y}Z" fill="{c}" filter="url(#sh)"/><circle cx="{x}" cy="{y-62*s:.0f}" r="{14*s:.0f}" fill="#fff"/>'
-def star(cx,cy,r,c=Y):
-    pts=' '.join(f'{cx+(r if k%2==0 else r*.45)*math.sin(k*math.pi/5):.0f},{cy-(r if k%2==0 else r*.45)*math.cos(k*math.pi/5):.0f}' for k in range(10))
-    return f'<polygon points="{pts}" fill="{c}" stroke="#e0a800" stroke-width="3" stroke-linejoin="round"/>'
-import math
-# header
-o=f'<path d="M560 760 C700 760 660 560 800 560 S920 440 1020 440" fill="none" stroke="{B}" stroke-width="12" stroke-dasharray="4 28" stroke-linecap="round"/>'
-o+=person(520,620,2.0,SKIN[1])+pin(520,560,1.2,G)
-o+=flag(1040,420,1.7,R)+star(1150,300,60)
-o+=f'<path d="M1010 560 C940 650 840 700 700 720" fill="none" stroke="{OR}" stroke-width="12" stroke-linecap="round"/><path d="M728 694 L692 722 L732 748" {st(12,OR)}/>'
-header('start-at-the-end-illustration',safe(o,0.85,840,520))
+import math, random
+rnd=random.Random(8)
+def star(x,y,w,c="#f2b705"): return icon('star-solid',x,y,w,c)
+_fc=[0]
+def flag2(x,y,w,c=B,fill=G):
+    """The triangle-flag (MDI flag-triangle) w wide with the foot of its pole at x y: the pole in c, the flag in fill,
+    split by two clip paths at 10 of its 24 units."""
+    _fc[0]+=1; k=_fc[0]; cx,cy=x+w/6,y-w*.375; sx=cx-w/2+10*w/24; t=cy-w/2-10; b=cy+w/2+10
+    return (f'<clipPath id="fp{k}"><rect x="{_n(cx-w/2-10)}" y="{_n(t)}" width="{_n(sx-cx+w/2+10)}" height="{_n(b-t)}"/></clipPath>'
+            f'<clipPath id="ff{k}"><rect x="{_n(sx)}" y="{_n(t)}" width="{_n(cx+w/2+10-sx)}" height="{_n(b-t)}"/></clipPath>'
+            f'<g clip-path="url(#fp{k})">'+icon('triangle-flag',cx,cy,w,c)+f'</g><g clip-path="url(#ff{k})">'+icon('triangle-flag',cx,cy,w,fill)+'</g>')
+def alert(x,y,w,c=R): return icon('warning-triangle',x,y,w,c)
+def cnote(x,y,w,c,rot,ic,icc,lines=None):
+    """Our sticky note w square centred at x y, with writing (random 2, 3 or 4 lines) and the icon ic in its top right
+    corner, on a small white disc."""
+    cx,cy=x+w*.38,y-w*.38
+    return (sticky(x,y,c,rot,lines or rnd.choice((2,3,4)),w,w)+f'<g transform="rotate({_n(rot)} {_n(x)} {_n(y)})"><circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(w*.15)}" fill="#fff"/>'
+            +icon(ic,cx,cy,round(w*.36,1),icc)+'</g>')
+def vdots(x,y,n,r=9,c=R):
+    """n voting dots in a row centred at x y."""
+    return ''.join(f'<circle cx="{_n(x+(k-(n-1)/2)*r*2.3)}" cy="{_n(y)}" r="{r}" fill="{c}"/>' for k in range(n))
+def rnote(x,y,w,h,c):
+    """A sticky note with random writing, a little turned."""
+    return sticky(x,y,c,rnd.uniform(-4,4),rnd.choice((2,3,4)),w,h)
+# header, on our board
+BX,BY,BW,BH=240,200,1120,600; o=card(BX,BY,BW,BH,rx=20)
+o+=f'<path d="M520 690 C700 690 720 560 860 560 S1000 650 1070 650" fill="none" stroke="{B}" stroke-width="12" stroke-dasharray="4 28" stroke-linecap="round"/>'
+o+=person(440,560,1.7,SKIN[1])+icon('map-pin',440,410,110,G)
+o+=flag2(1100,690,280,B,G)+star(1240,330,120)
+o+=curve("M1040 380 C900 260 680 280 560 400",R,ARROW_HD)
+header('start-at-the-end-illustration',o)
 # stages
-s1=flag(180,150,1.2,G)+star(280,90,40)
-s2=f'<path d="M110 200 L200 60 L290 200Z" fill="{R}" stroke="{R}" stroke-width="14" stroke-linejoin="round"/><rect x="194" y="105" width="12" height="52" rx="6" fill="#fff"/><circle cx="200" cy="177" r="8" fill="#fff"/>'
-s3=note(90,60,100,84,BL,-4,0)+qmark(140,94,.7,B)+note(210,90,100,84,BL,3,0)+qmark(260,126,.7,B)
-s4=note(90,60,100,84,Y,-4,0)+excl(140,102,24,P)+note(210,90,100,84,Y,3,0)+excl(260,132,24,P)
-s5=''.join(note(80+k*84,70,70,58,[BL,Y,BL][k],[-3,2,4][k],2) for k in range(3))+''.join(f'<circle cx="{x}" cy="{y}" r="9" fill="{R}"/>' for x,y in ((110,160),(130,160),(150,160),(120,180),(200,160),(290,160),(300,180)))
-for n,b in (('success',s1),('failure',s2),('questions',s3),('assumptions',s4),('prioritise',s5)): stage('start-at-the-end-'+n,b)
-# panel: board
+stage('start-at-the-end-success', flag2(170,235,200,B,G)+star(300,95,90))
+stage('start-at-the-end-failure', alert(200,135,200))
+stage('start-at-the-end-questions', cnote(135,125,105,BL,-4,'help-circle-solid',B)+cnote(265,140,105,BL,3,'help-circle-solid',B))
+stage('start-at-the-end-assumptions', cnote(135,125,105,Y,-4,'warning-circle-solid',P)+cnote(265,140,105,Y,3,'warning-circle-solid',P))
+stage('start-at-the-end-prioritise', ''.join(sticky(105+k*95,130,[BL,Y,BL][k],[-3,2,4][k],2,84,84)+vdots(105+k*95,158,n,7) for k,n in enumerate((3,1,2))))
+# panel: the board in four parts
 o=''
 Q=[(100,90,G,'s'),(620,90,R,'f'),(100,430,BL,'q'),(620,430,Y,'a')]
 for x,y,c,k in Q:
     o+=f'<rect x="{x}" y="{y}" width="480" height="300" rx="16" fill="#fff" filter="url(#sh)"/><rect x="{x}" y="{y}" width="480" height="20" rx="10" fill="{c}"/>'
-    if k=='s':
-        o+=flag(x+60,y+190,.8,G)+star(x+120,y+110,26)
-        o+=''.join(note(x+180+(j%2)*140,y+50+(j//2)*120,110,90,LG,[-3,3,2,-2][j],2) for j in range(4))
-    if k=='f':
-        o+=f'<path d="M{x+30} {y+200} L{x+80} {y+110} L{x+130} {y+200}Z" fill="{R}" stroke="{R}" stroke-width="10" stroke-linejoin="round"/><rect x="{x+76}" y="{y+138}" width="8" height="34" rx="4" fill="#fff"/><circle cx="{x+80}" cy="{y+186}" r="6" fill="#fff"/>'
-        o+=''.join(note(x+180+(j%2)*140,y+50+(j//2)*120,110,90,PK,[3,-3,-2,2][j],2) for j in range(4))
-    if k=='q':
-        o+=qmark(x+80,y+120,1.0,B)
-        o+=''.join(note(x+180+(j%2)*140,y+50+(j//2)*120,110,90,BL,[-2,3,3,-3][j],2) for j in range(3))
-    if k=='a':
-        o+=excl(x+80,y+150,40,P)
-        o+=''.join(note(x+180+(j%2)*140,y+50+(j//2)*120,110,90,Y,[2,-3,3,-2][j],2) for j in range(3))
-o+=''.join(f'<circle cx="{x}" cy="{y}" r="11" fill="{R}"/>' for x,y in ((300,640),(322,640),(344,640),(440,520),(840,640),(862,640),(950,520)))
+    nc={'s':LG,'f':PK,'q':BL,'a':Y}[k]; n=4 if k in 'sf' else 3
+    if k=='s': o+=flag2(x+60,y+235,110,B,G)+star(x+130,y+95,52)
+    if k=='f': o+=alert(x+85,y+160,110)
+    if k=='q': o+=icon('help-circle-solid',x+85,y+160,100,B)
+    if k=='a': o+=icon('warning-circle-solid',x+85,y+160,100,P)
+    for j in range(n):
+        nx,ny=x+235+(j%2)*140,y+100+(j//2)*120
+        if k in 'qa':   # voting dots on the notes, below two lines of writing
+            o+=sticky(nx,ny,nc,rnd.uniform(-4,4),2,110,96)+vdots(nx,ny+26,{('q',0):1,('q',1):0,('q',2):3,('a',0):2,('a',1):1,('a',2):0}[k,j],10)
+        else: o+=rnote(nx,ny,110,96,nc)
 panel('start-at-the-end-board-drawing',o)
-print('ok')

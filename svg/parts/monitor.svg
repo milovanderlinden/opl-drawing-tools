@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A computer monitor: its screen is 3 to 21 by 4 to 16 of its 24 units: the "monitor" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/monitor/), @mdi/svg 7.4.47, svg/monitor.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="monitor" viewBox="0 0 24 24" overflow="visible">
+    <path d="M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z" fill="currentColor"/>
+  </symbol>
+  <use href="#monitor" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
