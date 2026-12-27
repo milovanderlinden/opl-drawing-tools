@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OPL drawing editor</title>
+<link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+<header>
+  <strong id="title">OPL drawing editor</strong>
+  <span class="tools">
+    <button data-do="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button data-do="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <span class="sep"></span>
+    <button data-do="dup" title="Duplicate (Ctrl+D)">Duplicate</button>
+    <button data-do="del" title="Delete (Del)">Delete</button>
+    <button data-do="group" title="Group (Ctrl+G)">Group</button>
+    <button data-do="ungroup" title="Ungroup (Ctrl+Shift+G)">Ungroup</button>
+    <span class="sep"></span>
+    <button data-do="lower" title="Lower (Page Down; Shift: to the back)">Lower</button>
+    <button data-do="raise" title="Raise (Page Up; Shift: to the front)">Raise</button>
+    <button data-do="flip" title="Mirror left to right (H)">Mirror</button>
+    <button data-do="reroll" title="Turn and write the stickies again, at random (R)">Re-roll stickies</button>
+    <span class="sep"></span>
+    <label title="Show the header's safe zone, x 420–1180, y 170–830"><input type="checkbox" id="safe" checked> Safe zone</label>
+    <button data-do="save" class="primary" title="Save the SVG and render the image (Ctrl+S)">Save and render</button>
+  </span>
+</header>
+<main>
+  <aside>
+    <section>
+      <h2>Open</h2>
+      <input id="find" type="search" placeholder="Filter drawings, e.g. st_event" autocomplete="off">
+      <select id="list" size="10"></select>
+    </section>
+    <section>
+      <h2>New</h2>
+      <div class="row">
+        <select id="newkind"><option value="hd">header 1600×1000</option><option value="pn" selected>panel 1200×800</option><option value="st">stage 400×260</option></select>
+      </div>
+      <div class="row"><input id="newname" placeholder="image name, e.g. my-practice-flow"><button id="newgo">New</button></div>
+    </section>
+    <section>
+      <h2>Colour</h2>
+      <div id="palette"></div>
+      <p class="hint">Click a colour to use it for new shapes and to recolour the selection's main colour.</p>
+    </section>
+    <section>
+      <h2>Add</h2>
+      <div class="grid2">
+        <button data-add="sticky">Sticky</button>
+        <button data-add="sticky-sq">Square sticky</button>
+        <button data-add="arrow">Arrow</button>
+        <button data-add="card">Card</button>
+        <button data-add="person">Person</button>
+        <button data-add="pencil">Pencil</button>
+        <button data-add="timer">Timer</button>
+        <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
+      </div>
+      <h3>Icons</h3>
+      <label class="hint"><input type="checkbox" id="ondisc"> on a white disc with a shadow</label>
+      <input id="pfind" type="search" placeholder="Filter icons, e.g. account" autocomplete="off">
+      <div id="parts"></div>
+    </section>
+  </aside>
+  <div id="stage">
+    <p id="empty">Open a drawing on the left, or start a new one.</p>
+    <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+</main>
+<footer><span id="status">Ready.</span><span id="info"></span></footer>
+<details id="keys">
+  <summary>Keys</summary>
+  <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a part inside a shape · drag on the background: select an area</p>
+  <p>Arrows: move 1 (Shift: 10) · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · arrow ends: drag them (Shift: 15° steps)</p>
+  <p>Ctrl+Z / Ctrl+Shift+Z: undo, redo · Ctrl+D: duplicate · Del: delete · Ctrl+G, Ctrl+Shift+G: group, ungroup · Page Up/Down: raise, lower · H: mirror · R: re-roll stickies · Ctrl+A: all · Esc: none · Ctrl+S: save</p>
+</details>
+<script src="/editor.js"></script>
+</body>
+</html>

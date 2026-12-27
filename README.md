@@ -17,6 +17,7 @@ The drawings follow a few rules:
 | `pages/` | One script per page, such as `nt_tnv.py` for Team Net Value, that draws all images of that page. |
 | `svg/` | The SVG source of every drawing, written by `lib.py` the first time an image is rendered, and never overwritten by it. |
 | `render-svg.py` | Renders SVG files edited by hand to the website's images, without running the page scripts. |
+| `editor/` | A drawing editor in the browser: open, change and save the SVG files in `svg/`, and add stickies, arrows and icons drawn by `lib.py`. |
 | `crops.py` | A contact sheet that shows how a header image is cropped on a practice page. |
 | `alt.py` | Sets the alt text of the images of a practice page. |
 | `pdfE.py` | Draws a printable canvas as a PDF. |
@@ -49,6 +50,18 @@ python3 ../opl-drawing-tools/render-svg.py --watch hd_team-net-value-illustratio
 ```
 
 Then commit the SVG here and the image in the website. A drawing changed by hand no longer matches its page script, so don't run that script again, or make the same change in the script first.
+
+### Editing in the browser
+
+The editor in `editor/` changes a drawing with the mouse instead of in the SVG text. Start it from this repository, with the website next to it, and open http://127.0.0.1:1112:
+
+```sh
+python3 editor/serve.py
+```
+
+Pick a drawing on the left, or start a new header, panel or stage. Click a shape to select it (Alt+click picks a part inside a shape), drag it to move it, and use the round handle to turn it and the corner square to scale it. Drag the ends of an arrow to change it. The palette recolours a shape's main colour. Add adds stickies, arrows, cards, people, the pencil, timers and the icons of `svg/parts/`, drawn by `lib.py` in the sizes of a header, panel or stage. *Save and render* writes `svg/<name>.svg` and renders it with `render-svg.py`, like an edit by hand. The *Keys* box lists the keyboard shortcuts.
+
+The editor keeps the drawing rules: only the palette's colours, scaling that keeps a shape's proportions (it warns about a stretched sticky), no text tool, and a save is refused if a drawing has more text than before. It shows a header's safe zone. It listens only on 127.0.0.1 and reads and writes only the files in `svg/`.
 
 ### Shared parts
 
