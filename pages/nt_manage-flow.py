@@ -12,9 +12,6 @@ o+=''.join(f'<path d="M{x} 548 L{800+(x-800)*.4:.0f} 530" {st(7,"#c7d3df")}/>' f
 o+=ok(1060,460,36)
 header('manage-flow-illustration',safe(o,1.15,780,505))
 # panel: busy people vs work done
-def gauge(x,y,r,frac,c):
-    a=math.pi*(1-frac); ex=x+r*math.cos(a); ey=y-r*math.sin(a)
-    return f'<path d="M{x-r} {y} A{r} {r} 0 0 1 {x+r} {y}" {st(18,"#dfe6ee")}/><path d="M{x-r} {y} A{r} {r} 0 0 1 {ex:.0f} {ey:.0f}" {st(18,c)}/><path d="M{x} {y} L{x+(r-26)*math.cos(a):.0f} {y-(r-26)*math.sin(a):.0f}" {st(8,D)}/><circle cx="{x}" cy="{y}" r="10" fill="{D}"/>'
 o=f'<path d="M600 90 V710" {st(4,"#d5dde6")}/>'
 o+=gauge(300,250,120,.97,P)
 for k,(x,c) in enumerate(((180,"#ec6624"),(300,"#1f6fd1"),(420,"#2f9e44"))):

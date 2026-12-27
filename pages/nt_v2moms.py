@@ -3,11 +3,10 @@ def heart(x,y,s=1,c=R): return f'<path d="M{x} {y+30*s:.0f} C{x-60*s:.0f} {y-10*
 def eye(x,y,s): return f'<path d="M{x-40*s:.0f} {y} Q{x} {y-34*s:.0f} {x+40*s:.0f} {y} Q{x} {y+34*s:.0f} {x-40*s:.0f} {y}Z" fill="#fff" stroke="{B}" stroke-width="{5*s:.0f}"/><circle cx="{x}" cy="{y}" r="{13*s:.0f}" fill="{B}"/>'
 def steps(x,y,s): return ''.join(f'<rect x="{x-40*s+k*27*s:.0f}" y="{y+20*s-k*20*s:.0f}" width="{27*s:.0f}" height="{20*s+k*20*s:.0f}" fill="{G}" stroke="#fff" stroke-width="{2*s:.0f}"/>' for k in range(3))+f'<path d="M{x-34*s:.0f} {y+6*s:.0f} L{x+30*s:.0f} {y-40*s:.0f}" {st(5*s,B)}/><path d="M{x+14*s:.0f} {y-40*s:.0f} L{x+32*s:.0f} {y-42*s:.0f} L{x+28*s:.0f} {y-24*s:.0f}" {st(5*s,B)}/>'
 def rock(x,y,s): return f'<path d="M{x-44*s:.0f} {y+26*s:.0f} L{x-30*s:.0f} {y-14*s:.0f} L{x-6*s:.0f} {y-30*s:.0f} L{x+24*s:.0f} {y-20*s:.0f} L{x+44*s:.0f} {y+26*s:.0f}Z" fill="#8e9aa6" stroke="{B}" stroke-width="{4*s:.0f}" stroke-linejoin="round"/>'
-def gauge(x,y,s):
-    import math
-    a=math.radians(-35)
-    return f'<path d="M{x-40*s:.0f} {y+14*s:.0f} A{40*s:.0f} {40*s:.0f} 0 0 1 {x+40*s:.0f} {y+14*s:.0f}" {st(12*s,"#e3e9f0")}/><path d="M{x-40*s:.0f} {y+14*s:.0f} A{40*s:.0f} {40*s:.0f} 0 0 1 {x+28*s:.0f} {y-14*s:.0f}" {st(12*s,BL)}/><path d="M{x} {y+14*s:.0f} L{x+30*s*math.cos(a):.0f} {y+14*s+30*s*math.sin(a):.0f}" {st(5*s,B)}/><circle cx="{x}" cy="{y+14*s:.0f}" r="{6*s:.0f}" fill="{B}"/>'
-IC=[eye,lambda x,y,s:heart(x,y+4*s,.9*s,R),steps,rock,gauge]
+def meter(x,y,s):
+    """The measures: our gauge (lib.gauge), small, its hub at x y+14*s."""
+    return gauge(x,y+14*s,40*s,.8,BL)
+IC=[eye,lambda x,y,s:heart(x,y+4*s,.9*s,R),steps,rock,meter]
 def v2doc(x,y,w,h,s,lines_=True):
     o=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{12*s:.0f}" fill="#fff" stroke="{B}" stroke-width="{5*s:.0f}" filter="url(#sh)"/>'
     rh=h/5

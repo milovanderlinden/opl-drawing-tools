@@ -1,11 +1,5 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 RED="#d9483b"
-def gauge(x,y,r,frac=.8,s=1):
-    o=f'<path d="M{x-r} {y} A{r} {r} 0 0 1 {x+r} {y}" fill="none" stroke="#c7d3df" stroke-width="{r*.22:.0f}"/>'
-    a=math.pi*(1-frac)
-    o+=f'<path d="M{x-r} {y} A{r} {r} 0 0 1 {x+r*math.cos(a):.0f} {y-r*math.sin(a):.0f}" fill="none" stroke="{G}" stroke-width="{r*.22:.0f}"/>'
-    o+=f'<path d="M{x} {y} L{x+r*.75*math.cos(a):.0f} {y-r*.75*math.sin(a):.0f}" {st(r*.08,B)}/><circle cx="{x}" cy="{y}" r="{r*.1:.0f}" fill="{B}"/>'
-    return o
 def chart(x,y,w,h,s=1,vals=None,thr=.7,c=G):
     vals=vals or [.92,.95,.9,.94,.96,.6,.93,.95,.97,.94,.96,.95]
     o=card(x,y,w,h)

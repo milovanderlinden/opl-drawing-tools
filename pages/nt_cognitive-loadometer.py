@@ -1,9 +1,10 @@
-# Cognitive Loadometer: the header, a gauge of the five steps of the Subjective Cognitive Load Scale with the needle near
-# 4, and the five faces under it; and the stages Copy, Customise, Share and Analyse. The scale and results examples on
-# the page are not drawn here.
-# Words kept, as asked (2026-12-25): the numbers 1 to 5 of the scale, the team's name and the numbers under the chart.
-# Icons from Material Design Icons (the parts of these names): emoji-satisfied, emoji, emoji-quite, emoji-really and emoji-sad for the five steps, copy,
-# send-diagonal and user; the pencil is lib.pencil.
+# Cognitive Loadometer: the header, our gauge (lib.gauge) with the needle at 3, half way along the five steps of the Subjective
+# Cognitive Load Scale, filled in the colour of step 3, and five faces under it, from happy to unhappy, each in the
+# colour of its step; and the
+# stages Copy, Customise, Share and Analyse, and the results example. The scale example on the page is not drawn here.
+# Words kept, as asked (2026-12-25): the team's name and the numbers under the chart.
+# Icons from Material Design Icons (the parts of these names): emoji-satisfied, emoji, emoji-quite, emoji-really and
+# emoji-sad for the five steps, copy, send-diagonal and user; the pencil is lib.pencil.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -11,32 +12,20 @@ from lib import *
 from lib import _n
 
 SCALE=("#4cae4f","#9bc53d","#fbbf2f","#f7943f","#e5374d")   # the five steps, from green 1 to red 5
-FACES=('emoji-satisfied','emoji','emoji-quite','emoji-really','emoji-sad')
-PURPLE="#7e57c2"; INK="#2b3a4a"
+FACES=('emoji-satisfied','emoji','emoji-quite','emoji-really','emoji-sad')   # happy to unhappy
+PURPLE="#7e57c2"
 def face(k,x,y,w):
     """The face of step k (0 to 4), w wide, centred at x y, in the step's colour."""
-    return icon(FACES[k],x,y,w,INK).replace('/>',f' fill="{SCALE[k]}"/>',1)
+    return icon(FACES[k],x,y,w,SCALE[k])
 def faces(x,y,w,gap):
     return ''.join(face(k,x+(k-2)*gap,y,w) for k in range(5))
-def pt(cx,cy,r,a): return cx+r*math.cos(math.radians(a)),cy+r*math.sin(math.radians(a))
-def gauge(cx,cy,r0,r1,value,s=1):
-    """A half gauge centred at cx cy, from r1 inside to r0 outside, with the five steps and the needle at value (1 to 5)."""
-    o=''
-    for k in range(5):
-        a0,a1=180+k*36+1,180+(k+1)*36-1
-        (x0,y0),(x1,y1),(x2,y2),(x3,y3)=pt(cx,cy,r0,a0),pt(cx,cy,r0,a1),pt(cx,cy,r1,a1),pt(cx,cy,r1,a0)
-        o+=f'<path d="M{_n(x0)} {_n(y0)} A{r0} {r0} 0 0 1 {_n(x1)} {_n(y1)} L{_n(x2)} {_n(y2)} A{r1} {r1} 0 0 0 {_n(x3)} {_n(y3)}Z" fill="{SCALE[k]}"/>'
-        nx,ny=pt(cx,cy,(r0+r1)/2,180+k*36+18)
-        o+=allowed_text(nx,ny+.21*(r0-r1)*.9,str(k+1),_n(.5*(r0-r1)),"#fff",True)
-    ri=r1-.2*(r0-r1)
-    (ax,ay),(bx,by)=pt(cx,cy,ri,180),pt(cx,cy,ri,360)
-    o+=f'<path d="M{_n(ax)} {_n(ay)} A{_n(ri)} {_n(ri)} 0 0 1 {_n(bx)} {_n(by)}" fill="none" stroke="{B}" stroke-width="{_n(16*s)}" stroke-linecap="round"/>'
-    a=180+(value-.5)*36; tx,ty=pt(cx,cy,ri*.95,a); lx,ly=pt(cx,cy,10*s,a+90); rx,ry=pt(cx,cy,10*s,a-90)
-    o+=f'<path d="M{_n(lx)} {_n(ly)} L{_n(tx)} {_n(ty)} L{_n(rx)} {_n(ry)}Z" fill="{B}"/>'
-    return o+f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(20*s)}" fill="{B}"/><circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(8*s)}" fill="#fff"/>'
+def load(x,y,r,value):
+    """Our gauge (lib.gauge) for value on the scale of 1 to 5, filled in the colour of that step."""
+    return gauge(x,y,r,(value-1)/4,SCALE[min(4,round(value)-1)])
 
-# Header: the gauge, and the five faces under it.
-header('cognitive-loadometer-illustration',gauge(800,590,320,200,3.8,1.6)+faces(800,745,96,124))
+# Header, on our board: the gauge, and the five faces under it.
+BX,BY,BW,BH=240,200,1120,600; o=card(BX,BY,BW,BH,rx=20)
+header('cognitive-loadometer-illustration',o+load(800,570,250,3)+faces(800,705,100,135))
 
 def form(x,y,w,h,title=None):
     """The form: a card with a purple band, a title, a question and the five faces to choose from."""
@@ -49,7 +38,7 @@ def form(x,y,w,h,title=None):
 stage('cognitive-loadometer-copy',form(40,70,180,135)+form(150,40,180,135)
       +icon_disc(326,198,body=icon("copy",326,198,DISC_W*.9,B).replace('/>',' fill="#fff"/>',1)))
 # 2 · Customise: the team's name in the form, with a pencil.
-stage('cognitive-loadometer-customise',form(80,40,240,170,'Team Rocket')+pencil(262,84,150,.55))
+stage('cognitive-loadometer-customise',form(80,40,240,170,'Team Rocket')+pencil(305,92,150,.5))
 # 3 · Share: the link goes out to the team.
 o=form(30,62,190,140)
 o+=icon('send-diagonal',264,132,84,B).replace('/>',f' fill="{OR}"/>',1)
@@ -63,3 +52,22 @@ for k,v in enumerate((.18,.55,.75,.36,0)):
     o+=allowed_text(x+15,214,str(k+1),16,"#5b6b7c")
 o+=f'<path d="M96 187 H308" stroke="#9aa7b5" stroke-width="3"/>'
 stage('cognitive-loadometer-analyse',o)
+
+# The results example: the answers of Team Rocket as bars in the colours of the steps, with the coloured faces and
+# numbers under them, the average as a dashed line, and the average over six sprints in a small chart on a card.
+# Words kept, as on the earlier picture: the title, the counts, the average and the first and last sprint.
+o=allowed_text(80,62,'Team Rocket · 10 responses',28,B,True,'start')
+X0,BASE,TOP,SL=180,480,320,150          # the first bar's centre, the base line, the height of 4 answers, the slot
+for k,n in enumerate((1,3,4,2,0)):
+    x=X0+k*SL; h=TOP*n/4
+    if n: o+=f'<rect x="{x-60}" y="{_n(BASE-h)}" width="120" height="{_n(h)}" rx="8" fill="{SCALE[k]}"/>'+allowed_text(x,BASE-h-14,str(n),24,B,True)
+    o+=face(k,x,530,56)+allowed_text(x,586,str(k+1),20,"#5b6b7c",True)
+o+=f'<path d="M100 {BASE} H870" stroke="#9aa7b5" stroke-width="3" stroke-linecap="round"/>'
+ax=X0+(2.7-1)*SL
+o+=f'<path d="M{_n(ax)} 132 V{BASE}" stroke="{R}" stroke-width="4" stroke-dasharray="10 8"/>'+allowed_text(ax,118,'average 2.7',22,R,True)
+o+=card(900,110,340,300,"#fff",16)+allowed_text(924,152,'Over time',22,B,True,'start')
+vals=(2.2,2.5,2.9,3.5,2.9,2.5); pts=[(940+k*54,380-(v-1)*70) for k,v in enumerate(vals)]
+o+=f'<path d="M930 380 H1220" stroke="#9aa7b5" stroke-width="2"/>'+'<path d="M'+' L'.join(f'{_n(a)} {_n(b)}' for a,b in pts)+f'" {st(5,B)}/>'
+o+=''.join(f'<circle cx="{_n(a)}" cy="{_n(b)}" r="8" fill="{SCALE[min(4,round(v)-1)]}" stroke="#fff" stroke-width="2"/>' for (a,b),v in zip(pts,vals))
+o+=allowed_text(940,402,'sprint 1',14,"#5b6b7c",False,'start')+allowed_text(1210,402,'sprint 6',14,"#5b6b7c",False,'end')
+render('ex_cognitive-loadometer-results',svg(1300,600,o,bg=False,white=True),'static/images/cognitive-loadometer-results.webp')

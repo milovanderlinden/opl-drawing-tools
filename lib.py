@@ -324,11 +324,13 @@ def fire(x,y,s=1,c=R,core=Y):
     return part('fire-flame',x-12*u,y-70*s-3*u,24*u,24*u,c,core)
 def gauge(x,y,r,frac,c=G,track="#d5dde6",needle=B):
     """A gauge, as on the Accelerate metrics blog header: a half ring of radius r with its centre at x y (the flat side
-    down), filled in c from the left up to frac (0 to 1) over a grey track, and a needle in needle pointing at frac,
+    down), filled in c from the left up to frac (0 to 1) over a grey track, the fill round at the start and flat at frac, and a needle in needle pointing at frac,
     .75 of r long, with a round hub. The ring is .22*r thick. It reaches r above y and .11*r below it."""
     a=math.pi*(1-frac); ex=x+r*.75*math.cos(a); ey=y-r*.75*math.sin(a)
     return (f'<path d="M{_n(x-r)} {_n(y)} A{_n(r)} {_n(r)} 0 0 1 {_n(x+r)} {_n(y)}" {st(r*.22,track)}/>'
-            f'<path d="M{_n(x-r)} {_n(y)} A{_n(r)} {_n(r)} 0 0 1 {x+r*math.cos(a):.0f} {y-r*math.sin(a):.0f}" {st(r*.22,c)}/>'
+            f'<path d="M{_n(x-r)} {_n(y)} A{_n(r)} {_n(r)} 0 0 1 {x+r*math.cos(a):.0f} {y-r*math.sin(a):.0f}" fill="none" stroke="{c}" stroke-width="{_n(r*.22)}"/>'
+            f'<circle cx="{_n(x-r)}" cy="{_n(y)}" r="{_n(r*.11)}" fill="{c}"/>'   # a round start, and a flat end at frac
+            +(f'<circle cx="{_n(x+r)}" cy="{_n(y)}" r="{_n(r*.11)}" fill="{c}"/>' if frac>=.999 else '')+   # round when full
             f'<path d="M{_n(x)} {_n(y)} L{ex:.0f} {ey:.0f}" {st(r*.1,needle)}/><circle cx="{_n(x)}" cy="{_n(y)}" r="{r*.12:.0f}" fill="{needle}"/>')
 def gauge_tile(x,y,frac,c=G,w=300,h=210):
     """A gauge on a white tile with a shadow, as on the Accelerate metrics blog header: the tile w by h with its top
