@@ -10,17 +10,12 @@ def note(cx,cy,c,lines=None,rot=None):
     """Our sticky note, 100 by 84, centred at cx cy, with writing (random 2, 3 or 4 lines), a little turned."""
     return sticky(cx,cy,c,rot if rot is not None else rnd.uniform(-6,6),lines or rnd.choice((2,3,4)),100,84)
 def solid_arrow(p0,c1,c2,p1,c=R,w=ARROW_HD):
-    """A curved line from p0 to p1 (a cubic with controls c1 c2) ending in a solid triangle head with its tip at p1,
-    turned along the curve's end."""
-    dx,dy=p1[0]-c2[0],p1[1]-c2[1]; L=math.hypot(dx,dy) or 1; ux,uy=dx/L,dy/L
-    hl,hw=w*3.4,w*2.6                      # head length and width
-    bx,by=p1[0]-ux*hl,p1[1]-uy*hl         # the middle of the head's base: the line stops here
-    pts=f'{_n(p1[0])},{_n(p1[1])} {_n(bx-uy*hw)},{_n(by+ux*hw)} {_n(bx+uy*hw)},{_n(by-ux*hw)}'
-    d=f'M{p0[0]} {p0[1]} C{c1[0]} {c1[1]} {c2[0]} {c2[1]} {_n(bx+ux*2)} {_n(by+uy*2)}'
-    return f'<path d="{d}" {st(w,c)}/><polygon points="{pts}" fill="{c}" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
+    """Our arrow (lib.curve): a curved line from p0 to p1 (a cubic with controls c1 c2), with the arrow head marker on
+    the line itself, its tip at p1."""
+    return curve(f'M{p0[0]} {p0[1]} C{c1[0]} {c1[1]} {c2[0]} {c2[1]} {p1[0]} {p1[1]}',c,w)
 def badge(x,y,sym):
     """A white disc with a shadow at x y, holding the tray's symbol."""
-    return f'<g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="40" fill="#fff"/></g>'+sym
+    return f'<g><g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="40" fill="#fff"/></g>'+sym+'</g>'
 def tray(cx,y,c,n,sym):
     """A white tray holding n neutral (yellow) notes, its symbol on the top right corner."""
     w=260; o=card(cx-w/2,y,w,130,"#fff",14)

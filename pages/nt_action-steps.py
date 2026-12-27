@@ -1,11 +1,13 @@
 # Action Steps: the header, footprints walking to an action-step card with notes on its edges.
 # The footprints are the foot-print part from Material Design Icons, left and right in turn, all in dark blue.
-# The card comes from the earlier image (svg/raster/action-steps-illustration-card.webp, the card alone,
-# and -shadow.webp, its shadow); the notes are drawn again in the standard size, on top of the card.
+# The card is our card with its shadow, slightly turned, with an orange top bar and four rows: who, what, when and
+# with, as the MDI icons account, clipboard-text, calendar and account-group, each with a line to write on.
+# Our sticky notes (100:84) lie on its top and bottom edges.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
+from lib import _n
 
 import math
 (SX,SY),(EX,EY),N,FW,SIDE=(300,745),(760,450),6,96,30   # first and last step, steps, foot width, half the stride width
@@ -20,21 +22,31 @@ for k in range(N):
     flip,rot=(' scale(-1 1)',ANG+TILT) if side<0 else ('',ANG-TILT)   # every foot mirrored from the first version
     o+=(f'<g transform="translate({x:.0f} {y:.0f}) rotate({rot:.1f}){flip}">'
         +icon('foot-print',0,0,FW,B)+'</g>')
-o+='<image href="raster/action-steps-illustration-shadow.webp" x="780" y="180" width="640" height="660"/>'
-o+='<image href="raster/action-steps-illustration-card.webp" x="800" y="230" width="600" height="540"/>'
+
+def action_card(x,y,s):
+    """The action card, as one group: its box 600*s by 540*s with the top left corner at x y (the size of the earlier
+    picture), the card 520*s by 470*s in it, turned 3 degrees, with our shadow, an orange top bar and four rows."""
+    w,h=520*s,470*s; cx,cy=x+300*s,y+270*s; x0,y0=cx-w/2,cy-h/2; bar=82*s; rx=16*s
+    o=f'<g transform="rotate(3 {_n(cx)} {_n(cy)})">'+card(_n(x0),_n(y0),_n(w),_n(h),'#fff',_n(rx))
+    o+=(f'<path d="M{_n(x0)} {_n(y0+bar)} V{_n(y0+rx)} A{_n(rx)} {_n(rx)} 0 0 1 {_n(x0+rx)} {_n(y0)} H{_n(x0+w-rx)} '
+        f'A{_n(rx)} {_n(rx)} 0 0 1 {_n(x0+w)} {_n(y0+rx)} V{_n(y0+bar)} Z" fill="{R}"/>'
+        f'<rect x="{_n(x0+44*s)}" y="{_n(y0+29*s)}" width="{_n(260*s)}" height="{_n(24*s)}" rx="{_n(12*s)}" fill="#ffe6d6"/>')
+    for k,(name,bw) in enumerate((('account',180),('clipboard-text',165),('calendar',265),('account-group',190))):
+        ry=y0+(150+k*86)*s
+        o+=icon(name,x0+84*s,ry,54*s,B)
+        o+=f'<rect x="{_n(x0+180*s)}" y="{_n(ry-10*s)}" width="{_n(bw*s)}" height="{_n(20*s)}" rx="{_n(10*s)}" fill="#b3c2d3"/>'
+        o+=f'<path d="M{_n(x0+180*s)} {_n(ry+26*s)} H{_n(x0+w-40*s)}" {st(max(1,2.5*s),"#e3e9ef")}/>'
+    return o+'</g>'
+o+=action_card(800,230,1)
 # The notes lie on top of the card's top and bottom edges.
 import random
 rnd=random.Random(7)                                    # the notes are placed and turned at random, the same each run
 for cx,cy,c,r in [(1060,250,Y,-9),(1196,268,BL,6),(1318,254,PK,-4),(996,748,LG,11),(1136,766,OR,-7)]:
-    o+=sticky(cx+rnd.uniform(-14,14),cy+rnd.uniform(-14,14),c,r+rnd.uniform(-4,4),rnd.choice((2,3,4)),NOTE,NOTE)
+    o+=sticky(cx+rnd.uniform(-14,14),cy+rnd.uniform(-14,14),c,r+rnd.uniform(-4,4),rnd.choice((2,3,4)),86,86*.84)
 header('action-steps-illustration',o)
 
 # The four stages, in the stage size: icons from Material Design Icons (user, chat-bubble, chat-bubble-empty,
 # chat-bubble-question), lib.pencil, our sticky notes, and the action card from the header, smaller.
-def action_card(x,y,s):
-    """The header's action card (with its shadow), its top left corner at x y, s times its size in the header."""
-    return (f'<image href="raster/action-steps-illustration-shadow.webp" x="{x-20*s:.1f}" y="{y-50*s:.1f}" width="{640*s:.1f}" height="{660*s:.1f}"/>'
-            f'<image href="raster/action-steps-illustration-card.webp" x="{x:.1f}" y="{y:.1f}" width="{600*s:.1f}" height="{540*s:.1f}"/>')
 SOFT="#5d7a99"
 # 1 Talk: three people, two of them talking.
 o=''.join(icon('user',x,y,84) for x,y in ((90,182),(200,170),(310,182)))

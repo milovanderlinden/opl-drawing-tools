@@ -10,7 +10,7 @@ B="#154273"; R="#ec6624"; G="#76b82a"; P="#c2410c"; Y="#ffd166"; BL="#8fd3f4"; P
 # use these, not sizes of your own.
 ICON_R=92; ICON_W=104   # an element icon image: a light circle of radius 92, the icon 104 wide, in a 240 canvas
 DISC_R=52; DISC_W=76    # an icon in a drawing: a white disc of radius 52 with a shadow, the icon 76 wide
-NOTE=72                 # a sticky note in a drawing: 72 by 72
+NOTE=72                 # a sticky note in a drawing: 72 wide, in our shape of 100:84 (lib.sticky makes the height)
 PENCIL=1                # the pencil (lib.pencil) at scale 1, about 200 long: the size of the 10 for 10 header
 ARROW_HD=12; ARROW_PN=10; ARROW_ST=6   # the line width of an arrow (lib.arrow, big_arrow, curve) in a header, a panel and a stage;
                         # the head marker grows with it. Arrows inside a drawn diagram (a story on a board) match its icons.
@@ -360,10 +360,13 @@ def cogs_mono(x,y,s=1,c=B):
     return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c)
 
 def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None,ink="#000",ink_op=.28,shadow=True,border=None,bw=2):
-    """A sticky note w by h centred at cx cy, turned r degrees, with 0, 2, 3 or 4 lines of writing and a shadow
+    """A sticky note w wide centred at cx cy, turned r degrees, with 0, 2, 3 or 4 lines of writing and a shadow
     (svg/parts/sticky-note.svg, sticky-note-two, sticky-note-four, sticky-note-blank). The lines are ink at
     ink_op (a dark shade by default; lib.note uses white at .7). op makes the whole note see-through.
-    shadow=False leaves the shadow out; border gives it an outline bw wide in that colour."""
+    shadow=False leaves the shadow out; border gives it an outline bw wide in that colour.
+    Every sticky has our shape, 100:84 (2026-12-27): its height is always .84 of w, and h is ignored, so a
+    note is never square or stretched."""
+    h=w*.84
     name={0:'sticky-note-blank',2:'sticky-note-two',3:'sticky-note',4:'sticky-note-four'}[lines]
     o=(f' opacity="{op}"' if op is not None else '')+(' filter="url(#sh)"' if shadow else '')
     b=f' stroke="{border}" stroke-width="{bw}"' if border else ''
@@ -524,8 +527,8 @@ def header(name,body): render('hd_'+name,svg(1600,1000,body),f'static/images/{na
 def icon_disc(x,y,name=None,c=B,body=None):
     """An icon on a white disc with a shadow, centred at x y, in the standard size: the part name in colour c, or body,
     a drawing made for a box DISC_W wide centred at x y."""
-    return (f'<g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{DISC_R}" fill="#fff"/></g>'
-            +(body if body is not None else icon(name,x,y,DISC_W,c)))
+    return (f'<g><g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{DISC_R}" fill="#fff"/></g>'
+            +(body if body is not None else icon(name,x,y,DISC_W,c))+'</g>')   # one group: the disc and its icon move together
 def element_icon(image,light,name=None,c=B,body=None):
     """An element icon image (svg/ic_<image>.svg): the part name in colour c, or body, a drawing made for a box ICON_W
     wide centred at 120 120, on a light circle, on a transparent background, in the standard size."""
@@ -585,7 +588,7 @@ def share(x,y,label,c,s=1):
     return f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(h/2)}" fill="#fff"/></g>'+allowed_text(x,y+8.5*s,label,round(24*s),c,True)
 def disc_badge(name,x,y,r,c):
     """A solid circle icon (such as check-circle-solid) of radius r at x y, on a white disc with a shadow."""
-    return f'<g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r+3)}" fill="#fff"/></g>'+part(name,x-r,y-r,2*r,2*r,c)
+    return f'<g><g filter="url(#sh)"><circle cx="{_n(x)}" cy="{_n(y)}" r="{_n(r+3)}" fill="#fff"/></g>'+part(name,x-r,y-r,2*r,2*r,c)+'</g>'
 def link(x1,y1,x2,y2,c,w=8):
     """A live connection: a solid line in colour c."""
     return f'<path d="M{_n(x1)} {_n(y1)} L{_n(x2)} {_n(y2)}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'

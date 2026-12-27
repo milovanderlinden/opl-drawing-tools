@@ -22,23 +22,56 @@
     <button data-do="flip" title="Mirror left to right (H)">Mirror</button>
     <button data-do="reroll" title="Turn and write the stickies again, at random (R)">Re-roll stickies</button>
     <span class="sep"></span>
-    <label title="Show the header's safe zone, x 420–1180, y 170–830"><input type="checkbox" id="safe" checked> Safe zone</label>
+    <label title="Snap to a grid (G)"><input type="checkbox" id="grid"> Grid</label>
+    <select id="gridsize" title="The grid's size, in drawing units"><option>10</option><option selected>20</option><option>25</option><option>40</option><option>50</option></select>
+    <span class="sep"></span>
+    <span id="zones">
+      <label title="The square safe zone of a header, x 420–1180, y 170–830: what every crop shows, also the half-width crop on a desktop"><input type="checkbox" id="safe" checked> <span class="key sq"></span> Square</label>
+      <label title="The wide crop of a header, 2.2 : 1, y 136–864 over the full width: mobile and cards"><input type="checkbox" id="wide" checked> <span class="key wd"></span> Rectangle</label>
+    </span>
     <button data-do="save" class="primary" title="Save the SVG and render the image (Ctrl+S)">Save and render</button>
   </span>
 </header>
 <main>
   <aside>
+    <section id="propsec" hidden>
+      <h2>Properties</h2>
+      <div id="props"></div>
+      <div class="grid3">
+        <button data-do="centreX" title="Centre the selection from left to right in the drawing">Centre ↔</button>
+        <button data-do="centreY" title="Centre the selection from top to bottom in the drawing">Centre ↕</button>
+        <button data-do="centre" title="Centre the selection in the drawing">Centre</button>
+      </div>
+      <div id="segbox" class="grid2" hidden>
+        <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag">Curve</button>
+        <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends">Straight</button>
+      </div>
+      <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" type="number" min="0" max="100" step="5"> %</div>
+      <div id="stickybox" hidden>
+        <div class="grid4" title="The writing on the selected stickies">
+          <button data-lines="0">Blank</button><button data-lines="2">2 lines</button><button data-lines="3">3 lines</button><button data-lines="4">4 lines</button>
+        </div>
+        <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre">Make 100:84</button>
+      </div>
+      <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20 (lib.card)">Make board</button>
+      <div class="grid2" id="boardbtns" hidden>
+        <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower">Square board</button>
+        <button data-do="boardRect" title="1120 × 600, centred: our usual board">Rectangle board</button>
+      </div>
+    </section>
     <section>
       <h2>Open</h2>
-      <input id="find" type="search" placeholder="Filter drawings, e.g. st_event" autocomplete="off">
-      <select id="list" size="10"></select>
+      <input id="find" type="search" placeholder="Filter drawings, e.g. st_event-modeling" autocomplete="off">
+      <div id="list"></div>
+      <p class="hint">The file name says where an image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage, <b>ex_</b> example, <b>ic_</b> icon. The image keeps the name without it: svg/st_x.svg becomes static/images/x.webp.</p>
     </section>
     <section>
       <h2>New</h2>
       <div class="row">
-        <select id="newkind"><option value="hd">header 1600×1000</option><option value="pn" selected>panel 1200×800</option><option value="st">stage 400×260</option></select>
+        <select id="newkind"><option value="hd">Header (hd_): top of a page, 1600 × 1000</option><option value="pn" selected>Panel (pn_): in the text, 1200 × 800</option><option value="st">Stage (st_): a step, 400 × 260</option></select>
       </div>
-      <div class="row"><input id="newname" placeholder="image name, e.g. my-practice-flow"><button id="newgo">New</button></div>
+      <div class="row" id="newboardrow"><select id="newboard" title="The white board that holds a header's drawing"><option value="rect">on a rectangle board, 1120 × 600</option><option value="square">on a square board, 740 × 600</option><option value="">without a board</option></select></div>
+      <div class="row"><input id="newname" placeholder="image name, e.g. my-practice-flow" title="Without the prefix: the editor adds it"><button id="newgo">New</button></div>
     </section>
     <section>
       <h2>Colour</h2>
@@ -48,12 +81,14 @@
     <section>
       <h2>Add</h2>
       <div class="grid2">
-        <button data-add="sticky">Sticky</button>
-        <button data-add="sticky-sq">Square sticky</button>
+        <button data-add="sticky" title="One of our stickies, 100:84">Sticky</button>
+        <select id="stickyvar" title="The writing on a new sticky"><option value="">random lines</option><option value="0">blank</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
         <button data-add="arrow">Arrow</button>
         <button data-add="card">Card</button>
-        <button data-add="person">Person</button>
-        <button data-add="pencil">Pencil</button>
+        <button data-add="board" title="A header's board, behind everything">Board</button>
+        <select id="board" title="The board's shape"><option value="rect">Rectangle</option><option value="square">Square</option></select>
+        <button data-add="gauge" title="Our gauge (lib.gauge), filled to the percentage">Gauge</button>
+        <label class="pct" title="How far the gauge is filled"><input id="gaugepct" type="number" min="0" max="100" step="5" value="50"> %</label>
         <button data-add="timer">Timer</button>
         <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
       </div>
@@ -72,7 +107,7 @@
 <details id="keys">
   <summary>Keys</summary>
   <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a part inside a shape · drag on the background: select an area</p>
-  <p>Arrows: move 1 (Shift: 10) · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · arrow ends: drag them (Shift: 15° steps)</p>
+  <p>Arrows: move 1 (Shift: 10; with the grid on: one grid step, Shift: 1) · G: grid on or off · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · line and curve points: drag them; orange dots are ends, white ones Bézier control points (Shift: 15° steps)</p>
   <p>Ctrl+Z / Ctrl+Shift+Z: undo, redo · Ctrl+D: duplicate · Del: delete · Ctrl+G, Ctrl+Shift+G: group, ungroup · Page Up/Down: raise, lower · H: mirror · R: re-roll stickies · Ctrl+A: all · Esc: none · Ctrl+S: save</p>
 </details>
 <script src="/editor.js"></script>

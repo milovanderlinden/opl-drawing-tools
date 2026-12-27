@@ -16,7 +16,7 @@ A changed part in svg/parts/ counts as a change to every drawing that links to i
 keep that PNG open in your editor next to the SVG, and it shows the drawing with its parts,
 as the website gets it. Stop watching with Ctrl+C.
 
-The SVG name without its prefix (hd_, pn_, st_ or ic_) is the image name:
+The SVG name without its prefix (hd_, pn_, st_, ex_ or ic_) is the image name:
 svg/hd_x.svg becomes static/images/x.webp in the website repository. That is the current
 folder when it has static/images, or else ../openpracticelibrary next to this repository.
 """
@@ -31,7 +31,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVG = os.path.join(HERE, "svg")
-PREFIXES = ("hd_", "pn_", "st_", "ic_")
+PREFIXES = ("hd_", "pn_", "st_", "ex_", "ic_")
 
 
 def site_images():
@@ -143,7 +143,7 @@ def main(args):
         base = base[:-4] if base.endswith(".svg") else base
         src = os.path.join(SVG, base + ".svg")
         if not base.startswith(PREFIXES) or not os.path.isfile(src):
-            print(f"skipped  {name}: not an svg/hd_, pn_ or st_ file")
+            print(f"skipped  {name}: not an svg/hd_, pn_, st_, ex_ or ic_ file")
             failed = True
             continue
         render(base, images, os.path.join(scratch, base + ".png"))

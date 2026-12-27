@@ -32,6 +32,7 @@ import lib  # noqa: E402
 
 NAME = re.compile(r"^(hd|pn|st|ex|ic)_[\w.-]+$")
 FILE = re.compile(r"^[\w.-]+\.svg$")
+RASTER = re.compile(r"^[\w.-]+\.(webp|png|jpg)$")
 STATIC = {"/": ("index.html", "text/html"), "/editor.js": ("editor.js", "text/javascript"),
           "/editor.css": ("editor.css", "text/css")}
 
@@ -50,6 +51,13 @@ SIZES = {
     "st": {"note": 70, "arrow": lib.ARROW_ST, "icon": 48},
     "ex": {"note": 100, "arrow": lib.ARROW_PN, "icon": lib.DISC_W},
     "ic": {"note": 72, "arrow": lib.ARROW_PN, "icon": lib.ICON_W},
+}
+
+
+# The boards of a header: the white panel with a shadow that holds its drawing.
+BOARDS = {
+    "rect": lib.card(240, 200, 1120, 600, rx=20),    # the usual board (Event Modeling, Event Storming, Abstraction Laddering)
+    "square": lib.card(430, 200, 740, 600, rx=20),   # the square board (4Ls Retrospective, Eisenhower Matrix)
 }
 
 
@@ -83,8 +91,9 @@ def snippet(q):
     x, y, w = num(q, "x", 200), num(q, "y", 130), num(q, "w", 72)
     rnd = random.Random()
     if kind == "sticky":
-        sq = q.get("square", ["0"])[0] == "1"
-        return lib.sticky(x, y, c, round(rnd.uniform(-4, 4), 1), rnd.choice((2, 3, 4)), w, w if sq else w * .84)
+        lines = q.get("lines", [""])[0]
+        lines = int(lines) if lines in ("0", "2", "3", "4") else rnd.choice((2, 3, 4))
+        return lib.sticky(x, y, c, round(rnd.uniform(-4, 4), 1), lines, w, w * .84)   # our shape, 100:84
     if kind == "arrow":
         return lib.arrow(round(x - w), round(y), round(x + w), round(y), c, num(q, "lw", lib.ARROW_PN))
     if kind == "part":
@@ -104,16 +113,19 @@ def snippet(q):
         r = w * lib.DISC_R / lib.DISC_W
         return (f'<g><g filter="url(#sh)"><circle cx="{lib._n(x)}" cy="{lib._n(y)}" r="{lib._n(r)}" fill="#fff"/></g>'
                 f'<use href="parts/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/></g>')
+    if kind == "gauge":   # lib.gauge, in a group that keeps its numbers, so that the editor can draw it again
+        pct = max(0.0, min(100.0, num(q, "pct", 50)))
+        r = num(q, "r", 90)
+        return (f'<g data-gauge="{lib._n(pct)}" data-x="{lib._n(x)}" data-y="{lib._n(y)}" data-r="{lib._n(r)}">'
+                + lib.gauge(x, y, r, pct / 100, c) + '</g>')
+    if kind == "board":
+        return BOARDS.get(q.get("board", [""])[0])
     if kind == "card":
         h = num(q, "h", w * .7)
         return lib.card(round(x - w / 2), round(y - h / 2), round(w), round(h), c)
     if kind == "timer":
         m = int(num(q, "m", 5))
         return lib.timer(x, y, m if m in (1, 2, 5, 8, 10, 15, 25, 30, 60) else 5, w / 2)
-    if kind == "pencil":
-        return lib.pencil(x, y, 135, w / 200)
-    if kind == "person":
-        return lib.person(x, y, w / 72, c)
     return None
 
 
@@ -169,6 +181,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(EDITOR, *STATIC[p])
         if p.startswith("/svg/parts/") and FILE.match(p[11:]):
             return self.file(PARTS, p[11:], "image/svg+xml")
+        if p.startswith("/svg/raster/") and RASTER.match(p[12:]):   # pictures that a few drawings link to
+            return self.file(os.path.join(SVG, "raster"), p[12:], "image/" + p.rsplit(".", 1)[1].replace("jpg", "jpeg"))
         if p.startswith("/svg/") and FILE.match(p[5:]):
             return self.file(SVG, p[5:], "image/svg+xml")
         if p == "/api/drawings":
@@ -179,7 +193,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"palette": PALETTE, "sizes": SIZES, "defs": lib.SH + lib.AH})
         if p == "/api/blank":
             kind = q.get("kind", ["pn"])[0]
-            blank = {"hd": lambda: lib.svg(1600, 1000, ""), "pn": lambda: lib.svg(1200, 800, "", bg=False, white=True),
+            board = BOARDS.get(q.get("board", [""])[0], "")
+            blank = {"hd": lambda: lib.svg(1600, 1000, board), "pn": lambda: lib.svg(1200, 800, "", bg=False, white=True),
                      "st": lambda: lib.svg(400, 260, "")}.get(kind)
             return self.send(200, {"svg": blank()}) if blank else self.send(400, {"error": "unknown kind"})
         if p == "/api/snippet":

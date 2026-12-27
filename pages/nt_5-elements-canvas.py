@@ -29,7 +29,7 @@ PAINS=[((470,340),None),((500,440),None),((520,570),'prod'),((470,650),None),
        ((1130,350),None),((1110,440),'arch'),((1130,640),None)]
 o=f'<g stroke="{AX}" stroke-width="8" stroke-linecap="round">'
 # Each axis as two halves from the centre, so both ends get the arrow head.
-for x2,y2 in ((440,CY),(1160,CY),(CX,185),(CX,815)): o+=f'<line x1="{CX}" y1="{CY}" x2="{x2}" y2="{y2}" {HEAD}/>'
+for x2,y2 in ((455,CY),(1145,CY),(CX,225),(CX,775)):   # inside the board, 25 from its edges o+=f'<line x1="{CX}" y1="{CY}" x2="{x2}" y2="{y2}" {HEAD}/>'
 o+='</g>'
 for p,k in PAINS:
     if k: o+=to(p,k)
