@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- An open door: the "door-open" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/door-open/), @mdi/svg 7.4.47, svg/door-open.svg, by Haley Halcyon, unchanged.
+       The door is on the left (3 to 10 of its 24 units), the open doorway on the right (12 to 19 by 5 to 19).
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="door-open" viewBox="0 0 24 24" overflow="visible">
+    <path d="M12,3C10.89,3 10,3.89 10,5H3V19H2V21H22V19H21V5C21,3.89 20.11,3 19,3H12M12,5H19V19H12V5M5,11H7V13H5V11Z" fill="currentColor"/>
+  </symbol>
+  <use href="#door-open" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

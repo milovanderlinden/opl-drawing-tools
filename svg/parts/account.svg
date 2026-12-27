@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- A person: the "account" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/account/), @mdi/svg 7.4.47, svg/account.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="account" viewBox="0 0 24 24" overflow="visible">
+    <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" fill="currentColor"/>
+  </symbol>
+  <use href="#account" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

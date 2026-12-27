@@ -42,14 +42,17 @@ for k,(fr,c) in enumerate(((.8,G),(.65,G),(.3,G),(.85,BL))):
     H+=gauge_tile(x,y,fr,c)
 header('blog-dora-metrics-illustration',safe(H,1.4,800,480))
 
-# 4. DDD: bounded contexts with linked models
+# 4. DDD: three bounded contexts (dashed circles), each holding a few linked domain things on icon discs (lib.icon_disc):
+# sales (account, cart, tag), shipping (package-variant-closed, truck), billing (receipt-text, credit-card);
+# lines link things across the contexts
 H=''
 for cx,cy,r,c in ((620,430,190,"#e3f1fb"),(1000,380,150,"#dff0d0"),(940,660,120,"#fde6d8")):
     H+=f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c}" stroke="{B}" stroke-width="6" stroke-dasharray="18 12"/>'
-nodes=[(560,370,B),(680,360,R),(620,500,G),(980,330,B),(1060,430,Y),(920,640,P),(1000,700,BL)]
+nodes=[(545,365,'account',B),(700,355,'cart',R),(620,515,'tag',G),(965,330,'package-variant-closed',B),(1060,435,'truck',R),
+       (888,640,'receipt-text',G),(992,680,'credit-card',B)]
 for a,b in ((0,1),(0,2),(1,2),(3,4),(5,6),(1,3),(2,5)):
     H+=f'<path d="M{nodes[a][0]} {nodes[a][1]} L{nodes[b][0]} {nodes[b][1]}" {st(6,B)}/>'
-H+=''.join(f'<circle cx="{x}" cy="{y}" r="30" fill="{c}" stroke="#fff" stroke-width="6"/>' for x,y,c in nodes)
+H+=''.join(icon_disc(x,y,n,c) for x,y,n,c in nodes)
 header('blog-domain-driven-design-illustration',safe(H,1.3,820,500))
 
 # 5. remote facilitation: video call grid with sticky notes on the side
@@ -98,22 +101,33 @@ H+=person(560,560,1.0,SKIN[0])+person(1040,580,1.0,SKIN[1])+person(650,680,0.9,S
 H+=icon('chat-bubble-empty',500,450,84,B)+icon('chat-bubble-empty',1110,470,84,B)
 header('blog-open-decision-framework-illustration',safe(H,1.25,800,545))
 
-# 8. multiplier: one leader, arrows to many people
-H=person(620,440,1.5,SKIN[2])+f'<circle cx="620" cy="490" r="150" fill="none" stroke="{Y}" stroke-width="10" opacity=".8"/>'
+# 8. multiplier: one leader (account-star, the star in yellow) in a yellow ring, orange arrows to many people
+def leader(x,y,LS):
+    """The account-star icon LS wide centred at x y, its star (left of 9.5 and above 15 of 24 units) drawn again in yellow."""
+    u=LS/24
+    clip=f'<clipPath id="leader-star"><rect x="{x-LS/2:.0f}" y="{y-LS/2:.0f}" width="{9.5*u:.0f}" height="{15*u:.0f}"/></clipPath>'   # the star ends at 14.8, the body starts below 15 there
+    x0,y0=x-LS/2,y-LS/2   # the rest of the icon: right of 9.5, or below 15, so no dark edge shows round the star
+    rest=(f'<clipPath id="leader-rest"><rect x="{x0+9.5*u:.0f}" y="{y0:.0f}" width="{14.5*u:.0f}" height="{LS:.0f}"/>'
+          f'<rect x="{x0:.0f}" y="{y0+15*u:.0f}" width="{LS:.0f}" height="{9*u:.0f}"/></clipPath>')
+    return (f'<defs>{clip}{rest}</defs><g clip-path="url(#leader-rest)">'+icon('account-star',x,y,LS,SKIN[2])+'</g>'
+            +f'<g clip-path="url(#leader-star)">'+icon('account-star',x,y,LS,Y)+'</g>')
+H=f'<circle cx="620" cy="490" r="150" fill="none" stroke="{Y}" stroke-width="10" opacity=".8"/>'+leader(620,490,240)
 for k,(x,y,s_) in enumerate(((920,300,.8),(920,470,.8),(920,640,.8),(1080,230,.7),(1080,380,.7),(1080,530,.7),(1080,680,.7))):
     H+=person(x,y,s_,SKIN[k%4])
-for y in (320,490,660): H+=arrow(720,470,860,y+10,G,8)
+for y in (320,490,660): H+=arrow(784,490,870,y+10 if y!=490 else 490,R,ARROW_HD)
 header('blog-multiplier-illustration',safe(H,1.3,830,470))
 
-# 9. culture why: concentric circles with a question mark at the centre, people around
-H=''.join(f'<circle cx="800" cy="460" r="{r}" fill="{c}" stroke="{B}" stroke-width="6"/>' for r,c in ((250,"#e3f1fb"),(170,"#dff0d0"),(90,Y)))+qmark(800,450,1.4,B)
+# 9. culture why: concentric circles with the question mark (help-circle-solid) at the centre, people around
+H=''.join(f'<circle cx="800" cy="460" r="{r}" fill="{c}" stroke="{B}" stroke-width="6"/>' for r,c in ((250,"#e3f1fb"),(170,"#dff0d0"),(90,Y)))+icon('help-circle-solid',800,460,150,B)   # the MDI help-circle at the centre
 for k,(x,y) in enumerate(((470,620),(1130,620),(460,330),(1140,330))): H+=person(x,y,0.9,SKIN[k])
 header('blog-culture-why-illustration',safe(H,1.25,800,480))
 
-# 10. open organization: an open door with connected people in a network around it
-H=f'<rect x="680" y="260" width="240" height="440" rx="10" fill="#fff4cc" stroke="{B}" stroke-width="8"/><path d="M680 260 L600 300 V740 L680 700Z" fill="{OR}" stroke="{B}" stroke-width="8" stroke-linejoin="round"/><circle cx="625" cy="500" r="10" fill="{B}"/>'
-pts=[(450,330),(420,560),(1150,320),(1180,560),(800,800)]
-for x,y in pts: H+=f'<path d="M800 480 L{x} {y}" {st(5,BL)} stroke-dasharray="12 10"/>'
+# 10. open organization: an open door (door-open) with a person in the doorway, connected to people in a network around it
+DW=480; du=DW/24   # the door-open icon, its doorway (12..19 by 5..19 of 24 units) centred on 800 470, lit yellow
+dx,dy=800-3.5*du,470
+H=f'<rect x="{dx:.0f}" y="{dy-7*du:.0f}" width="{7*du:.0f}" height="{14*du:.0f}" fill="#fff4cc"/>'+icon('door-open',round(dx,1),dy,DW,B)
+pts=[(450,330),(420,560),(1150,320),(1180,560)]
+H=''.join(f'<path d="M800 480 L{x} {y}" {st(5,BL)} stroke-dasharray="12 10"/>' for x,y in pts)+H   # the lines behind the door
 H+=person(800,440,1.3,SKIN[2])
 for k,(x,y) in enumerate(pts[:4]): H+=f'<circle cx="{x}" cy="{y+30}" r="60" fill="#fff" filter="url(#sh)"/>'+person(x,y,0.7,SKIN[k])
 header('blog-open-organization-illustration',safe(H,1.2,800,520))
