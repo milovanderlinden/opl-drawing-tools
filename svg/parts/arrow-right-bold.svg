@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- An arrow, for when: the "arrow-right-bold" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/arrow-right-bold/), @mdi/svg 7.4.47, svg/arrow-right-bold.svg, by Austin Andrews, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="arrow-right-bold" viewBox="0 0 24 24" overflow="visible">
+    <path d="M4,15V9H12V4.16L19.84,12L12,19.84V15H4Z" fill="currentColor"/>
+  </symbol>
+  <use href="#arrow-right-bold" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>

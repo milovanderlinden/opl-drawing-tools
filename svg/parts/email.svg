@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
+  <!-- An envelope: the "email" icon from Material Design Icons by Pictogrammers
+       (https://pictogrammers.com/library/mdi/icon/email/), @mdi/svg 7.4.47, svg/email.svg, by Google, unchanged.
+       Apache License 2.0: see LICENSE-mdi.txt in this folder.
+       Colour: color="…" for the icon. lib.icon places it. -->
+  <symbol id="email" viewBox="0 0 24 24" overflow="visible">
+    <path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" fill="currentColor"/>
+  </symbol>
+  <use href="#email" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
+</svg>
