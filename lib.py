@@ -500,6 +500,38 @@ def allowed_text(x,y,s,*a,**k):
     """The one way past the guard: text the user asked for in a drawing, such as the percentages and version numbers
     of Canary Release (asked for on 2026-12-25). Same arguments as t."""
     return _t(x,y,s,*a,**k)
+_FONTS={}
+def text_width(s,fs,bold=False):
+    """The width of s in DejaVu Sans at size fs, measured with the font itself."""
+    if bold not in _FONTS:
+        from PIL import ImageFont
+        f=subprocess.run(['fc-match','-f','%{file}','DejaVu Sans:bold' if bold else 'DejaVu Sans'],capture_output=True,text=True).stdout
+        _FONTS[bold]=ImageFont.truetype(f,100)
+    return _FONTS[bold].getlength(s)*fs/100
+def wrap(s,width,fs,bold=False):
+    """Split s into lines that fit width at font size fs (DejaVu Sans, measured: lib.text_width)."""
+    out=[]; cur=''
+    for w in s.split():
+        if cur and text_width(cur+' '+w,fs,bold)>width: out.append(cur); cur=w
+        else: cur=(cur+' '+w).strip()
+    return out+([cur] if cur else [])
+def allowed_lines(x,y,lines,fs,col=B,bold=False,anchor="middle",lh=1.25):
+    """Several lines of allowed text (see allowed_text), centred as a block on y."""
+    return ''.join(_t(x,y+(i-(len(lines)-1)/2)*fs*lh+fs*.35,l,fs,col,bold,anchor) for i,l in enumerate(lines))
+def allowed_para(x,y,s,width,fs,col=B,bold=False,lh=1.3,font=None,anchor="start"):
+    """Allowed text (see allowed_text) wrapped to width, from baseline y down: for the paragraphs of templates."""
+    return ''.join(_t(x,y+i*fs*lh,l,fs,col,bold,anchor,font or F) for i,l in enumerate(wrap(s,width,fs,bold)))
+def text_sticky(cx,cy,c,s,w=NOTE,fs=None,r=0,col="#1f2d3d",shadow=True):
+    """One of our sticky notes (100:84, no lines) with the words s written on it, wrapped to fit: for the examples and
+    templates whose words are their content."""
+    fs=fs or w*.13
+    words=allowed_lines(cx,cy,wrap(s,w*.84,fs),fs,col)
+    return sticky(cx,cy,c,r,0,w,shadow=shadow)+(f'<g transform="rotate({_n(r)} {_n(cx)} {_n(cy)})">{words}</g>' if r else words)
+def fit_sticky(cx,cy,c,s,w=NOTE,fs=None,r=0,col="#1f2d3d",shadow=True):
+    """text_sticky with the largest font size, up to fs (default w*.13), at which the words fit on the note."""
+    fs=fs or w*.13
+    while fs>3 and (len(wrap(s,w*.84,fs))*fs*1.25>w*.84*.84 or max(text_width(l,fs) for l in wrap(s,w*.84,fs))>w*.88): fs*=.94
+    return text_sticky(cx,cy,c,s,w,fs,r,col,shadow)
 def stage(name,body): render('st_'+name,svg(400,260,body),f'static/images/{name}.webp')
 def carrow(cx,cy,r,a0,a1,c=B,w=10):
     """A circular arrow, clockwise from angle a0 to a1 (degrees, 0 = right), with a filled head along the circle."""

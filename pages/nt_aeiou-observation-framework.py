@@ -42,3 +42,19 @@ def badge(ch,c):
             f'<g transform="translate(190 54) scale(.62) translate(-190 -54)">{letter(ch,190,54)}</g>')
 for i,(name,part_,li) in enumerate(ICONS):
     element_icon('aeiou-'+name,LIGHT[li],body=icon(part_,120,124,ICON_W,B)+badge('AEIOU'[i],COLS[i]))
+
+# The example, with its words (allowed_text): an observation of a food stand at a stadium, our notes under the five
+# letters, two in a row (2026-12-28).
+EX=[('A','Activities',Y,["Ordering food"]),('E','Environments',BL,["Evening","Outside","Crowded","Stadium lights"]),
+    ('I','Interactions',PK,["Cashier gives the receipt to a worker","Worker prepares the food","Cashier calls out the order number",
+                           "Food is handed over","Customer pays the cashier","People talk in the queue"]),
+    ('O','Objects',LG,["Money"]),('U','Users',OR,["Customers","Cashier","Kitchen worker"])]
+W,H,CW=1800,700,340
+o=allowed_text(50,72,'Observation: a food stand at a stadium',40,B,True,anchor="start")+card(40,110,1720,560,rx=18)
+for k,(letter,title,c,notes) in enumerate(EX):
+    x=50+k*CW
+    if k: o+=f'<path d="M{x} 130 V650" stroke="#dae0e4" stroke-width="3"/>'
+    o+=f'<circle cx="{x+46}" cy="168" r="27" fill="{COLS[k]}"/>'+allowed_text(x+46,180,letter,32,'#fff',True)
+    o+=allowed_text(x+86,180,title,30,B,True,anchor="start")
+    for j,s in enumerate(notes): o+=text_sticky(x+92+(j%2)*156,286+(j//2)*140,c,s,140,19)
+panel('aeiou-example-food-stand',o,W,H,white=False)

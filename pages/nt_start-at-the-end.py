@@ -57,3 +57,34 @@ for x,y,c,k in Q:
             o+=sticky(nx,ny,nc,rnd.uniform(-4,4),2,110,96)+vdots(nx,ny+26,{('q',0):1,('q',1):0,('q',2):3,('a',0):2,('a',1):1,('a',2):0}[k,j],10)
         else: o+=rnote(nx,ny,110,96,nc)
 panel('start-at-the-end-board-drawing',o)
+
+# The digital Start at the End board: steps, hints and tips, materials and the practice's picture on the left, the
+# areas for success, failure, questions and assumptions, with their prompts (allowed_text, allowed_para), in vector,
+# without the logo; the picture redrawn with map-marker pins and a dashed path (2026-12-28). Drawn at 800 wide, scaled 2.
+IT_='font-family="DejaVu Sans" font-style="italic"'; BAR="#eef1f5"
+def bar(x0,y0,x1,y1,l,fs=7.5): return f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="{BAR}"/>'+allowed_text((x0+x1)/2,(y0+y1)/2+fs*.36,l,fs,B,True)
+o=card(8,22,784,626,rx=4)+f'<rect x="8" y="32" width="784" height="32" fill="{BAR}"/>'+allowed_text(400,53,"Discovery - Start at the end",14,B,True)
+o+=bar(40,76,186,96,"Steps")
+y=114
+for k,s in enumerate(("Start At The End is a simple exercise to identify a set of assumptions which must be tested in order achieve a long term goal.",
+                      "Add sticky notes to visualise, imagine or even sketch what success looks like for the project, and use this to define the goal of the effort. We default to 6 months",
+                      "Step 3 is to imagine all the ways the project can fail and using the results, enumerate key questions and assumptions which must be examined at the start of the work")):
+    o+=f'<circle cx="46" cy="{y-2}" r="4.6" fill="{B}"/>'+allowed_text(46,y,str(k+1),6,"#fff",True)+allowed_para(56,y,s,134,6.2,B,lh=1.3); y+=len(wrap(s,134,6.2))*8.06+7
+o+=bar(36,y+4,190,y+26,"Hints & Tips")+icon('lightbulb',52,y+15,12,"#f2b705")
+y+=42
+for k,s in enumerate(("When defining what success looks like, focus on goal setting from the business perspective and identify what value or success looks like.",
+                      "Think about failure and share your fears",
+                      "At the end of the exercise you can review the Target outcomes of the initiative and write SMART GOALs that can become the starting point of an Impact Map or Open Decision Tree if needed.")):
+    o+=allowed_text(40,y,f"{k+1}.",6.2,B,False,"start")+allowed_para(48,y,s,140,6.2,B,lh=1.3); y+=len(wrap(s,140,6.2))*8.06
+o+=bar(32,392,188,416,"Materials",9)
+for k,c in enumerate(("#c3a6e8",PK,"#9ec5ff","#fff3a6","#f4f6f9",OR,"#7fdcd0",LG,Y,"#d9f2b4","#f29a9a",BL)):
+    o+=sticky(46+(k%6)*28,436+(k//6)*30,c,(k%3-1)*3,0,24)
+o+=f'<rect x="24" y="500" width="172" height="116" rx="8" fill="#e3e9f0"/>'
+o+=f'<path d="M66 540 Q130 534 120 554 Q96 574 146 580" fill="none" stroke="{B}" stroke-width="3" stroke-dasharray="7 5"/>'
+o+=icon('map-marker',62,528,24,G)+icon('map-marker',152,568,24,"#d9363e")+allowed_text(110,606,"START AT THE END",15,B,True)
+o+=bar(237,76,495,96,"Success")+bar(510,76,772,96,"Failure")+bar(237,324,497,344,"Questions")+bar(512,324,782,344,"Assumptions")
+for i,l in enumerate(("In 6 months what does","\u201cWildly Successful\u201d mean","for this initiative ?")): o+=allowed_text(232,112+i*14,l,8.5,B,False,"start",IT_)
+for i,l in enumerate(("In 6 months what does","\u201cTotal Failure\u201d mean","for this initiative ?")): o+=allowed_text(768,112+i*14,l,8.5,B,False,"end",IT_)
+o+=allowed_text(245,552,"Based on the Success and Failure stories, think about: What do we need to know to ensure our success?",9.2,B,False,"start",IT_)
+o+=allowed_text(245,572,"Surface assumptions to verify and validate.  Raise questions to uncover unknowns and uncertainties.",9.2,B,False,"start",IT_)
+panel('start-at-the-end-board-template',f'<g transform="scale(2)">{o}</g>',1600,1308,white=False)

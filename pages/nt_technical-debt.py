@@ -52,3 +52,11 @@ stg('plan',''.join(f'<rect x="120" y="{40+j*40}" width="160" height="28" rx="6" 
 stg('paydown',blocks(150,220,5,1.1)+f'<path d="M280 70 V180" {st(8,G)}/><path d="M262 160 L280 182 L298 160" {st(8,G)}/>'+blocks(310,220,1,.9,P) if False else blocks(110,220,5,1.1)+f'<path d="M230 100 H280" {st(8,G)}/><path d="M264 84 L284 100 L264 116" {st(8,G)}/>'+blocks(300,220,2,1.1))
 stg('repeat',f''+carrow(200,113,80,-41,221,G,10)+f''+ball(200,140,40))
 print('ok')
+
+# The technical debt radar, with its words (allowed_text), in vector (2026-12-28): effort from most at the top to
+# least at the bottom, pain from least on the left to most on the right, and the two corners marked.
+o=f'<path d="M490 80 V920 M80 483 H905" {st(8,B)}/>'
+o+=allowed_text(506,104,"Most Effort",24,B,True,"start")+allowed_text(80,522,"Least Pain",24,B,True,"start")+allowed_text(905,526,"Most pain",24,B,True,"end")+allowed_text(512,902,"Least effort",24,B,True,"start")
+o+=f'<rect x="60" y="68" width="160" height="92" rx="6" fill="#fff" stroke="{B}" stroke-width="5"/>'+allowed_text(140,120,"Least important",15,B,True)
+o+=f'<rect x="800" y="830" width="130" height="98" rx="6" fill="#fff" stroke="{B}" stroke-width="5"/>'+allowed_lines(865,879,["Most","important"],15,B,True)
+panel('technical-debt-radar-template',o,1000,1000)

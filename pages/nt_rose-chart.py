@@ -27,3 +27,27 @@ stage('rose-chart-goals',rose(130,140,95,LV,.5)+goal(270,120,100,3,"#9b6fc0",.6)
 stage('rose-chart-share',rose(200,100,80,LV,.5)+person(80,150,.8,SKIN[2])+person(320,150,.8,R)+f'<path d="M110 220 Q200 260 290 220" {st(5,B)} stroke-dasharray="8 6"/>')
 stage('rose-chart-grow',rose(120,130,90,[1,1,2,3,1,1],.5)+f'<path d="M190 130 H230" {st(7,G)}/><path d="M218 116 L234 130 L218 144" {st(7,G)}/>'+rose(300,130,90,[3,2,3,4,3,2],.5))
 print('ok')
+
+# The rose chart template: a wheel of six categories with four rings, two single wedges, and the legend of the four
+# levels (allowed_text), in vector (2026-12-28).
+LN="#c7d3df"; IT_='font-family="DejaVu Sans" font-style="italic"'
+def wedge(ax,ay,r,fill=None,rings=()):
+    a0,a1=math.radians(-90),math.radians(-150)
+    p=lambda rr,a:(ax+rr*math.cos(a),ay+rr*math.sin(a))
+    o=f'<path d="M{ax} {ay} L{p(r,a0)[0]:.1f} {p(r,a0)[1]:.1f} A{r} {r} 0 0 0 {p(r,a1)[0]:.1f} {p(r,a1)[1]:.1f}Z" fill="{fill or "none"}" stroke="{fill or LN}" stroke-width="2"/>'
+    return o+''.join(f'<path d="M{p(rr,a0)[0]:.1f} {p(rr,a0)[1]:.1f} A{rr} {rr} 0 0 0 {p(rr,a1)[0]:.1f} {p(rr,a1)[1]:.1f}" fill="none" stroke="{LN}" stroke-width="2"/>' for rr in rings)
+o=allowed_text(26,50,"EXERCISE:",22,B,True,"start")+allowed_text(26+text_width("EXERCISE: ",22,True),50,"Rose Chart for Aligning Knowledge Gaps to Learning Goals",22,B,False,"start",IT_)
+x=930
+for k,l in enumerate(("Limited Experience","Competent","Confidently Proficient","Can Mentor")):
+    s=10+k*7; o+=wedge(x+s*.9,46,s,"#8fc6f0")+allowed_text(x+s+8,48,l,14,"#5b7290",False,"start",IT_); x+=s+30+text_width(l,14)
+o+=f'<path d="M20 82 H1580" stroke="{LN}" stroke-width="2" stroke-dasharray="3 5"/>'
+cx,cy=540,524
+o+=''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{LN}" stroke-width="2.5"/>' for r in (92,180,266,344))
+o+=''.join(f'<path d="M{cx} {cy} L{cx+344*math.cos(math.radians(a)):.1f} {cy+344*math.sin(math.radians(a)):.1f}" stroke="{LN}" stroke-width="2.5"/>' for a in (30,90,150,210,270,330))
+for a in (0,60,120,180,240,300):
+    lx,ly=cx+372*math.cos(math.radians(a)),cy+372*math.sin(math.radians(a))
+    rot=a+90 if a in (240,300,0) else (a-90 if a in (60,120,180) else 0)
+    o+=f'<g transform="rotate({rot} {lx:.1f} {ly:.1f})">'+allowed_text(lx,ly+7,"Category",22,"#5b7290")+'</g>'
+for ay in (430,790):
+    o+=wedge(1542,ay,240,None,(60,120,180))+allowed_text(1486,ay+40,"Category",22,"#5b7290")
+panel('rose-chart-template',o,1600,955)

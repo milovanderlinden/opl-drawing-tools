@@ -46,3 +46,14 @@ for r,c in ((330,B),(240,G),(150,OR),(70,R)):
 o+=f'<circle cx="600" cy="400" r="26" fill="{R}"/>'
 panel('strategy-design-cadence-rings',o)
 print('ok')
+
+# The Strategy Design canvas, with its words (allowed_text), in vector, on our dark blue (2026-12-28): articulate
+# beliefs (aims, expeditions, objectives), cadence (every 5 years to monthly) and the ecosystem map.
+T2_,T3_,T4_,T5_="#c7d3df","#a9bbcf","#8aa0b8","#5b7290"
+o=f'<rect width="800" height="565" fill="{B}"/>'
+o+=allowed_text(18,40,"articulate beliefs",30,"#fff",True,"start")+allowed_text(574,40,"cadence",30,"#fff",True,"start")+allowed_text(18,284,"ecosystem map",30,"#fff",True,"start")
+o+=''.join(f'<rect x="{x}" y="54" width="156" height="183" rx="3" fill="#fff"/>'+allowed_text(x+6,72,l,11,B,True,"start") for x,l in ((20,"aims"),(200,"expeditions"),(380,"objectives")))
+for k,(l,c) in enumerate((("every 5 years",T5_),("annually",T4_),("quarterly",T3_),("monthly",T2_))):
+    o+=f'<rect x="574" y="{54+k*46}" width="206" height="45" fill="{c}"/>'+allowed_text(580,{0:66,1:112,2:158,3:204}[k],l,10.5,"#fff" if k==0 else B,True,"start")
+o+=f'<rect x="20" y="302" width="760" height="242" rx="3" fill="#fff"/>'
+panel('strategy-design-canvas',f'<g transform="scale(2)">{o}</g>',1600,1130)

@@ -37,3 +37,26 @@ o+=f'<rect x="{_n(col(1)-NW/2)}" y="{_n(ROWS[1]-nh/2)}" width="{NW}" height="{_n
 o+=f'<path d="M{col(1)} {_n(ROWS[1]+nh/2+12)} Q{(col(1)+col(5))/2} 790 {col(5)} {_n(ROWS[1]+nh/2+16)}" fill="none" stroke="{R}" stroke-width="6" stroke-dasharray="1 13" stroke-linecap="round"/>'
 o+=session(col(5),ROWS[1],LG,3,a=-6)
 header('agile-agenda-illustration',o)
+
+# The example, with its words (allowed_text): the agenda of day 1 on our card, hours down the side, the business and
+# technical tracks as columns, each session a coloured block with its name and host (2026-12-28).
+IT='font-family="DejaVu Sans" font-style="italic"'
+W,H=1500,1440; TOP=230; HR=140; XL=190; XM=805; XR=1430
+o=card(40,40,1420,1360,rx=22)+allowed_text(750,128,'Agenda · day 1',54,B,True)
+o+=allowed_text((XL+XM)/2,200,'Business track',30,R,True)+allowed_text((XM+XR)/2,200,'Technical track',30,R,True)
+o+=f'<path d="M70 220 H{XR}" stroke="#5b7290" stroke-width="4"/>'+f'<path d="M{XL} 160 V1370 M{XM} 160 V1370" stroke="#5b7290" stroke-width="4"/>'
+for k in range(8):
+    y=TOP+k*HR
+    if k: o+=f'<path d="M{XL+12} {y} H{XR}" stroke="#e3e9f0" stroke-width="2"/>'
+    o+=allowed_text(118,y+52,f'{9+k}:00',38,B)
+def block(track,start,hours,c,name,host=None):
+    x0=(XL if track==0 else XM)+24; x1=(XM if track==0 else XR)-24; y0=TOP+start*HR+14; h=hours*HR-28
+    o=card(x0,y0,x1-x0,h,c,rx=6)+allowed_text(x0+22,y0+46,name,31,B,anchor="start")
+    if host: o+=allowed_text(x1-20,y0+h-18,'– '+host,25,B,anchor="end",font=IT)
+    return o
+for track,start,hours,c,name,host in ((0,0,1,Y,'Breakfast and safety briefing','Everyone'),(0,1,1,PK,'Way of working','Anna'),
+        (0,2,1,PK,'Business process outline','Justin'),(0,3,1,Y,'Lunch',None),(0,4,1,PK,'Business process details','Helen'),
+        (0,6,1,PK,'Introduce the screen flow','Brid'),(0,7,1,Y,'End of the day',None),
+        (1,.45,1,PK,'Kick-off','Jeremy'),(1,2,1,BL,'Technical discovery','Bilal'),(1,4,1,BL,'Logistics for weeks 2 to 4','Anna')):
+    o+=block(track,start,hours,c,name,host)
+panel('agile-agenda-example',o,W,H,white=False)

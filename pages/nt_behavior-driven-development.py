@@ -36,3 +36,15 @@ o='<g filter="url(#sh)"><rect x="60" y="30" width="280" height="200" rx="12" fil
 for i,c in enumerate(("#f7a8b8","#ffd166","#b8e08a")): o+=f'<circle cx="{86+i*20}" cy="52" r="6" fill="{c}"/>'
 for y,l in ((96,150),(136,120),(176,170)): o+=icon('check',98,y,50,G)+f'<path d="M134 {y} H{134+l}" {st(9,"#9aa5b1")}/>'
 stage('behavior-driven-development-automate',o)
+
+# The example map, with its words (allowed_text): a story on top, three rules under it, the example scenarios under
+# each rule and two questions on the side, on our sticky notes (2026-12-28).
+RED="#f08a94"
+NW=250; F_=40
+o=text_sticky(560,150,Y,"Story",NW,F_,-1)
+o+=text_sticky(1060,150,RED,"Questions",NW,F_,3)+text_sticky(1150,220,RED,"Questions",NW,F_,-2)
+for k,n in enumerate((1,2,2)):
+    x=270+k*290
+    o+=text_sticky(x,400,BL,"Rule",NW,F_,(-1,1,-1.5)[k])
+    for j in range(n): o+=text_sticky(x,630+j*230,LG,"Example scenario",NW,F_,(1,-1)[j])
+panel('example-mapping',o,1400,1000,white=False)

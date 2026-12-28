@@ -55,3 +55,18 @@ for k,h in enumerate((12,36,72,136)):
 o+=f'<path d="M70 136 Q170 50 284 44" fill="none" stroke="{G}" stroke-width="6" stroke-linecap="round" {HEAD}/>'
 o+=disc_badge('undo-circle-solid',90,50,20,P)
 stage('canary-release-grow',o)
+
+# The rollout plan, with its words and percentages (allowed_text, asked for on 2026-12-25), all in vector (2026-12-28):
+# five steps from 1% to everyone, how long each one runs, a check (check-circle-solid) between them, and the way back.
+W,H=1300,520; XS=[110,380,650,920,1190]; Y=200
+o=allowed_text(60,72,'A rollout plan',38,B,True,anchor="start")
+for k,(pct,time,label) in enumerate((('1%','1 hour',['Staff and','test accounts']),('5%','1 day',['One region']),
+        ('25%','1 day',['More regions']),('50%','1 day',['Half of','all users']),('100%','done',['Everyone']))):
+    x=XS[k]; c=G if k==4 else "#2b8fd6"
+    o+=allowed_text(x,128,time,23,"#5b7290")+f'<g filter="url(#sh)"><circle cx="{x}" cy="{Y}" r="66" fill="{c}"/></g>'
+    o+=allowed_text(x,Y+15,pct,42 if k<4 else 38,'#fff',True)+allowed_lines(x,Y+122+(len(label)-1)*13,label,27,B)
+    if k<4:
+        o+=arrow(x+76,Y,XS[k+1]-82,Y,"#5b7290",6)+disc_badge('check-circle-solid',(x+XS[k+1])/2-6,Y,BADGE*.62,G)
+o+=curve(f'M{XS[3]} 380 C{XS[3]} 440 600 440 160 440 C110 440 90 420 88 392',P,5).replace('/>',' stroke-dasharray="16 10"/>',1)
+o+=allowed_text(520,478,'A check fails? Move everyone back to v1.0',26,P,True)
+panel('canary-release-rollout',o,W,H,white=False)

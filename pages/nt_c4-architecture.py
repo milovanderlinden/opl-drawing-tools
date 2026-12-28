@@ -72,3 +72,43 @@ stage('c4-architecture-components',o)
 o=icon('code-brackets',52,52,48,P)+uml_named(200,62,150,78,'Facade')+uml_named(100,192,140,74,'Request')+uml_named(300,192,140,74,'Response')
 o+=rel(168,103,122,153)+rel(232,103,278,153)
 stage('c4-architecture-code',o)
+
+# The container diagram of the Internet Banking System, with its words (allowed_text), all in vector (2026-12-28): the
+# customer (account), the containers in the dashed boundary of the system, the database, the two other systems and the
+# dashed relations between them, each with its label.
+LN="#5b7290"; GR="#e3e9f0"
+def ctr(x,y,w,h,title,kind,desc,c=BL):
+    """A container or system: its title, its kind in brackets and its description, wrapped and centred in the box."""
+    o=card(x,y,w,h,c,rx=12).replace('<rect ',f'<rect stroke="{B}" stroke-width="3" ',1)
+    parts=[(wrap(title,w-24,19,True),19,True,5),(wrap(kind,w-24,12),12,False,9),(wrap(desc,w-24,14),14,False,0)]
+    tot=sum(len(l)*fs*1.25+gap for l,fs,_,gap in parts); yy=y+(h-tot)/2
+    for l,fs,bold,gap in parts:
+        bh=len(l)*fs*1.25; o+=allowed_lines(x+w/2,yy+bh/2,l,fs,B,bold); yy+=bh+gap
+    return o
+def rel(d,lx,ly,label):
+    return f'<path d="{d}" fill="none" stroke="{LN}" stroke-width="2.6" stroke-dasharray="9 6" marker-end="url(#ah)"/>'+allowed_lines(lx,ly,label,14,LN)
+o='<rect width="1200" height="940" fill="#fff"/>'
+o+=icon('account',540,58,120,B)+allowed_text(540,136,'Personal Banking Customer',20,B,True)+allowed_text(540,154,'[Person]',13,B)
+o+=f'<rect x="42" y="237" width="896" height="540" rx="14" fill="none" stroke="{B}" stroke-width="3" stroke-dasharray="16 9"/>'
+o+=allowed_text(62,759,'Internet Banking System',19,B,True,anchor="start")+allowed_text(62+text_width('Internet Banking System',19,True)+12,759,'[Software System]',13,B,anchor="start")
+o+=ctr(67,279,212,152,'Web Application','[Container: Java and Spring MVC]','Delivers the static content and the single-page app.')
+o+=ctr(380,279,212,152,'Single-Page Application','[Container: JavaScript and Angular]','All banking functions in the web browser.')
+o+=ctr(693,279,212,152,'Mobile App','[Container: Xamarin]','A subset of the banking functions on a mobile device.')
+o+=ctr(498,523,220,153,'API Application','[Container: Java and Spring MVC]','Banking functions through a JSON/HTTPS API.')
+o+=ctr(972,523,203,153,'E-mail System','[Software System]','The internal Microsoft Exchange e-mail system.',GR)
+o+=ctr(972,777,203,144,'Mainframe Banking System','[Software System]','All core banking information.',GR)
+# the database, a cylinder
+o+=f'<g filter="url(#sh)"><path d="M118 532 V675 A118 18 0 0 0 355 675 V532Z" fill="{LG}" stroke="{B}" stroke-width="3"/></g>'
+o+=f'<ellipse cx="236.5" cy="532" rx="118.5" ry="18" fill="{LG}" stroke="{B}" stroke-width="3"/>'
+o+=allowed_text(236,583,'Database',22,B,True)+allowed_lines(236,609,['[Container: Oracle Database','Schema]'],13,B)+allowed_lines(236,646,['Registrations, hashed','credentials, access logs.'],15,B)
+o+=rel('M500 148 L178 274',304,205,['Visits the website','using'])
+o+=rel('M530 165 L489 274',473,212,['Views balances and','makes payments using'])
+o+=rel('M575 160 L793 274',727,212,['Views balances and','makes payments using'])
+o+=rel('M282 354 H374',329,334,['Delivers to'])
+o+=rel('M487 433 L572 518',498,484,['Makes API','calls to'])
+o+=rel('M797 433 L664 518',760,484,['Makes API','calls to'])
+o+=rel('M495 600 H362',426,568,['Reads from and','writes to'])
+o+=rel('M720 592 H966',845,570,['Sends e-mail using'])
+o+=rel('M659 678 V850 H966',810,828,['Makes API calls to'])
+o+=rel('M1073 520 V93 H596',1073,213,['Sends','e-mails to'])
+panel('c4-architecture-container-diagram',o,1200,940,white=False)

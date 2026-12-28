@@ -71,3 +71,23 @@ o+=f'<path d="M930 380 H1220" stroke="#9aa7b5" stroke-width="2"/>'+'<path d="M'+
 o+=''.join(f'<circle cx="{_n(a)}" cy="{_n(b)}" r="8" fill="{SCALE[min(4,round(v)-1)]}" stroke="#fff" stroke-width="2"/>' for (a,b),v in zip(pts,vals))
 o+=allowed_text(940,402,'sprint 1',14,"#5b6b7c",False,'start')+allowed_text(1210,402,'sprint 6',14,"#5b6b7c",False,'end')
 render('ex_cognitive-loadometer-results',svg(1300,600,o,bg=False,white=True),'static/images/cognitive-loadometer-results.webp')
+
+# The scale, with its words (allowed_text), all in vector (2026-12-28): a gauge of five segments from green 1 to red 5
+# with the needle at 3, the two ends described, and five faces (emoji-grin-wide to emoji-sad) in the colours.
+import math
+SC=["#4caf50","#9cc43c","#fbc02d","#f5923e","#e53950"]
+W,H=1200,610; CX,CY=600,372
+o=allowed_text(600,58,'Subjective Cognitive Load Scale',40,B,True)
+for k,c in enumerate(SC):
+    a0=math.radians(180-k*36-1.2); a1=math.radians(180-(k+1)*36+1.2); r0,r1=168,265
+    pt=lambda r,a:f'{CX+r*math.cos(a):.1f} {CY-r*math.sin(a):.1f}'
+    o+=f'<path d="M{pt(r0,a0)} L{pt(r1,a0)} A{r1} {r1} 0 0 1 {pt(r1,a1)} L{pt(r0,a1)} A{r0} {r0} 0 0 0 {pt(r0,a0)}Z" fill="{c}"/>'
+    am=math.radians(180-k*36-18); o+=allowed_text(CX+214*math.cos(am),CY-214*math.sin(am)+22,str(k+1),62,'#fff',True)
+o+=f'<path d="M{CX-148} {CY} A148 148 0 0 1 {CX+148} {CY}" {st(16,B)}/>'
+o+=f'<path d="M{CX-11} {CY} L{CX} {CY-140} L{CX+11} {CY}Z" fill="{B}"/><circle cx="{CX}" cy="{CY}" r="21" fill="{B}"/><circle cx="{CX}" cy="{CY}" r="8" fill="#fff"/>'
+for x,c,s in ((32,SC[0],"1 · I can focus, get things done and still have time to learn"),(880,SC[4],"5 · I feel so overloaded, tired, I cannot focus")):
+    o+=card(x,160,288,240,c,rx=14)+allowed_lines(x+144,280,wrap(s,248,26,True),26,'#fff',True)
+for k,(name,c) in enumerate(zip(('emoji-grin-wide','emoji-satisfied','emoji-quite','emoji-really','emoji-sad'),SC)):
+    o+=icon(name,408+k*96,480,84,c)
+o+=allowed_text(600,560,'How cognitively loaded do you feel? Pick one number.',20,"#5b7290")
+panel('cognitive-loadometer-scale',o,W,H,white=False)

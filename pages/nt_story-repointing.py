@@ -21,3 +21,27 @@ s5=group(200,110,SKIN[1],1.5)+speech(110,60,.8,"#fff",B)+qmark(110,60,.35,R)
 s6=f'<path d="M70 210 H330 M70 210 V40" {st(6,B)}/><path d="M70 125 H330" stroke="#c7d3df" stroke-width="4" stroke-dasharray="10 8"/><polyline points="90,60 140,180 190,90 240,150 290,115 320,128" {st(6,R)}/>'
 for n,b in (('hide',s1),('read',s2),('vote',s3),('compare',s4),('discuss',s5),('track',s6)): stage('story-repointing-'+n,b)
 print('ok')
+
+# The tracker: the Sprint Estimation Accuracy Tracker with the numbers of sprints 16, 17 and 18 (allowed_text), as a
+# table in vector (2026-12-28).
+SPR=[("Sprint 16",[(1,1.8,3,1.2),(2,2,2,0),(3,1,1,0),(4,1,1,0),(5,1.2,2,0.8),(6,1.8,2,0.2),(7,2,2,0)],(10.8,13,2.2)),
+     ("Sprint 17",[(1,1.6,1,-0.6),(2,1.4,1,-0.4),(3,2.2,3,0.8),(4,1.4,1,-0.4),(5,1.6,1,-0.6),(6,1.2,1,-0.2)],(9.4,8,-1.4)),
+     ("Sprint 18",[(2,2.3,2,-0.3),(3,2.6,2,-0.6),(4,1.8,1,-0.8),(5,1.2,1,-0.2),(6,1,1,0),(7,1.2,1,-0.2),(8,1.6,1,-0.6),(9,1.2,1,-0.2)],(12.9,10,-2.9))]
+CW_=[70,180,170,180]; SW=sum(CW_); RH=30; X0=40; Y0=40
+fmt=lambda v: f"{v:g}"
+o=card(X0-10,Y0-10,3*SW+20,12*RH+20,rx=10)+allowed_text(X0+1.5*SW,Y0+21,"Sprint Estimation Accuracy Tracker",17,B,True)
+for s,(name,rows,tot) in enumerate(SPR):
+    x=X0+s*SW
+    o+=allowed_text(x+SW/2,Y0+RH+21,name,16,B,True)
+    cx=x
+    for c,(h,w) in enumerate(zip(("Story #","Reviewed Estimation","Original Estimation","Accuracy Differential"),CW_)):
+        o+=f'<rect x="{cx}" y="{Y0+2*RH}" width="{w}" height="{RH}" fill="#eef1f5"/>'+allowed_text(cx+w/2,Y0+2*RH+20,h,13.5,B,True); cx+=w
+    for r,row in enumerate(rows+[("Total",)+tot]):
+        y=Y0+(3+r)*RH; cx=x
+        for c,(v,w) in enumerate(zip(row,CW_)):
+            o+=allowed_text(cx+w/2,y+20,v if isinstance(v,str) else fmt(v),14,B,c==0 or r==len(rows)); cx+=w
+        o+=f'<path d="M{x} {y+RH} H{x+SW}" stroke="#c7d3df" stroke-width="1.5"/>'
+    cx=x
+    for w in CW_[:-1]: cx+=w; o+=f'<path d="M{cx} {Y0+2*RH} V{Y0+12*RH}" stroke="#c7d3df" stroke-width="1.5"/>'
+    if s: o+=f'<path d="M{x} {Y0+RH} V{Y0+12*RH}" stroke="{B}" stroke-width="3"/>'
+panel('story-repointing-tracker',o,3*SW+80,12*RH+80)

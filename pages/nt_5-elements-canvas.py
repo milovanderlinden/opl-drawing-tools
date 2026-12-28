@@ -102,3 +102,10 @@ for (x,y),lines in (((1116,262),["Adoption of","DevOps practices","to break silo
                     ((345,1060),["Shorten","feedback loops,","engage end","users & develop","purpose/","passion"])):
     o+=sticky(x,y,Y,0,0,160)+''.join(allowed_text(x,y+(i-(len(lines)-1)/2)*16.5+5,l,14,B) for i,l in enumerate(lines))
 panel('5-elements-example-full',o,2504,1782)
+
+# The example ideas, with their words (allowed_text): three of our sticky notes, slightly turned (2026-12-28).
+o=''.join(text_sticky(x,330,Y,txt,440,34,r) for x,txt,r in (
+    (330,"Shorten feedback loops and engage end users & develop purpose/ passion",-2),
+    (900,"Adoption of DevOps practices to break silos + automate pipeline and security",1.5),
+    (1470,"Select an application and take a slice of value with impact on the business as the pilot",-1.5)))
+panel('5-elements-example-ideas',o,1800,660,white=False)

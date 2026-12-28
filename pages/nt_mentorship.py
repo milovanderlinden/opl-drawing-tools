@@ -46,3 +46,33 @@ fitstage('mentorship-alignment', person(110,200,1.0,MP)+person(290,200,1.0,MG)+f
 stage('mentorship-sessions', ''.join(f'<rect x="{70+i*95}" y="70" width="70" height="80" rx="10" fill="#fff" stroke="{B}" stroke-width="5"/><rect x="{70+i*95}" y="70" width="70" height="20" rx="8" fill="{B}"/>'+(check(105+i*95,125,.9,G,6) if i<2 else '') for i in range(3))+arrow(80,200,330,200,G,7))
 stage('mentorship-reflection', carrow(160,130,72,-60,210)+flag(300,135,.9,P)+heart(160,135,.6))
 print('ok')
+
+# The mentorship agreement canvas of the Remote Agility Framework (CC BY-SA 4.0), redrawn in vector with its words
+# and example notes (allowed_text, text_sticky), without the framework's logo; the dark notes in our dark blue
+# (2026-12-28). Drawn at the original's 1600 wide, scaled to 1200.
+MR,MB2,MV="#d81b60","#2a8fd0","#8e44ad"
+def mpara(x,y,s,width,fs,col=B,bold=False,lh=1.4):
+    return ''.join(allowed_text(x,y+i*fs*lh,l,fs,col,bold,"start") for i,l in enumerate(wrap(s,width,fs,bold)))
+def msec(x0,y0,x1,y1,n,title,text):
+    return (f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="#fff" stroke="{B}" stroke-width="8"/>'
+            +allowed_text(x0+32,y0+118,n,100,MR,True,"start")+allowed_text(x0+132,y0+104,title,64,B,True,"start")+mpara(x0+36,y0+172,text,x1-x0-80,28))
+def mcol(x0,y0,x1,y1,c,q):
+    return f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" fill="{c}"/>'+mpara(x0+18,y0+40,q,x1-x0-36,21,"#fff",True,1.3)
+def mn(cx,cy,dark,s,w,fs=None,r=0): return text_sticky(cx,cy,B if dark else Y,s,w,fs,r,"#fff" if dark else B)
+o=f'<rect width="1600" height="2917" fill="{Y}"/>'+allowed_text(90,140,"mentorship agreement",104,B,True,"start")
+o+=msec(88,216,1522,1010,"1","our boundaries","Create a shared view between the mentor and mentee of what is out of bounds for this mentorship. Seek to clarify and discuss any unclear items.")
+o+=mn(330,690,False,"information about person lives",300,40,-2)+mn(830,660,True,"details about other work protected by confidentiality",300,32,2)
+o+=msec(88,1090,766,1884,"2","outcomes","Set the shared goals of the mentorship. The goals should represent the needs of the mentee and the mentor.")
+o+=mn(400,1580,True,"Get an interview for the job the mentee wants",300,34,-1)
+o+=msec(844,1090,1522,1884,"3","cadence","Capture logistical details such as the overall duration, how often you will meet and how to engage asynchronously.")
+o+=mcol(886,1384,1080,1840,MV,"When will the mentorship end?")+mcol(1092,1384,1284,1840,MB2,"How often will we meet?")+mcol(1296,1384,1484,1840,MR,"What tools will we use to stay in touch?")
+o+=mn(983,1615,True,"on this date xx/xx/xx",160,26)+mn(1176,1570,True,"every two weeks",112,18,-3)+mn(1224,1680,False,"on a thursday",112,18,3)
+o+=mn(1160,1785,False,"for an hour at 3pm",112,18,-2)+mn(1390,1610,False,"Email",112,22,2)+mn(1390,1745,True,"video calls",112,22,-2)
+o+=msec(88,1972,1522,2760,"4","agreed behaviours","Describe the behaviors that are expected for this to be a productive and helpful mentorship. Consider the behaviors that will best serve the outcomes.")
+o+=mcol(128,2250,568,2690,MV,"How will we communicate when things get difficult?")+mcol(592,2250,1030,2690,MB2,"What can we count on each other for?")+mcol(1056,2250,1496,2690,MR,"What do we need to keep confidential?")
+o+=mn(260,2420,True,"take a breather before responding",160,22,-3)+mn(460,2400,False,"with respect, avoiding disparaging language",160,19,3)+mn(390,2590,False,"focus on the problem not the person",160,20,-1)
+o+=mn(740,2440,True,"providing space for each other to speak",160,20,-2)+mn(910,2580,False,"listening attentively",160,24,2)
+o+=mn(1190,2420,False,"anything discussed in the mentorship session",160,19,-2)+mn(1340,2570,True,"unless we feel unsafe because of something said in session",160,18,3)
+o+=allowed_text(88,2830,"This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License",24,B,True,"start")
+o+=allowed_text(88,2872,"Produced by © Remote Agility Framework Pty Ltd.",22,B,True,"start")
+panel('mentorship-kick-off-open-pattern-mentorship-agreement',f'<g transform="scale(.75)">{o}</g>',1200,2188)

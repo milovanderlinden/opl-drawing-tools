@@ -1,6 +1,6 @@
-# Burnup Chart: the header, a release burnup on a blank canvas: the work done (green) rises towards the scope
-# (blue), which steps up twice; a dashed forecast meets the scope at the flag; sticky notes and the pencil
-# (edit-pencil) next to it, one note with a plus (plus-circle-solid) for the work added; and the
+# Burnup Chart: the header, a release burnup on our board: the work done (green) rises towards the scope (blue),
+# which steps up twice; a dashed forecast meets the scope at the green flag (triangle-flag); two of our sticky notes and
+# the pencil (edit-pencil) next to it, and a plus badge (plus-circle-solid) where work is added; and the
 # stages Draw the scope, Track the work done, Move the scope and Forecast. The example keeps its text (allowed_text),
 # all in vector (2026-12-28), as the earlier image had it.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -20,13 +20,14 @@ def forecast(x0,y0,x1,y1,w=8):
     a,b=xy(x0,y0,x1,y1,k0,v0),xy(x0,y0,x1,y1,k1,SCOPE[-1][1])
     return chart_line([a,b],G,w*.7,dash=f"{w*1.6:.0f} {w*1.4:.0f}"),b
 
-# Header: the canvas of Agile Agenda, the chart, two sticky notes and the pencil.
-X0,Y0,X1,Y1=380,270,1080,750
-o=card(280,170,1040,660,rx=20)+chart_area(X0,Y0,X1,Y1,w=8,ticks=True)
+# Header: on our board, the chart with the plus badge where work is added, two of our sticky notes and the pencil.
+X0,Y0,X1,Y1=340,270,1020,730
+o=card(240,200,1120,600,rx=20)+chart_area(X0,Y0,X1,Y1,w=8,ticks=True)
 f,end=forecast(X0,Y0,X1,Y1,9)
-o+=scope(X0,Y0,X1,Y1)+f+done(X0,Y0,X1,Y1,w=9)+flag_pole(end[0],end[1],120,B,G)
-o+=sticky(1210,300,LG,-3,3,NOTE,NOTE)+sticky(1214,392,Y,3,0,NOTE,NOTE)+part('plus-circle-solid',1214-22,392-22,44,44,P)
-o+=pencil(1160,770,120)
+o+=scope(X0,Y0,X1,Y1)+f+done(X0,Y0,X1,Y1,w=9)+flag_pole(end[0],end[1],120,G,G)
+o+=disc_badge('plus-circle-solid',X0+(X1-X0)*.3,xy(X0,Y0,X1,Y1,3,.8)[1]-48,BADGE,P)   # the work added, where the scope steps up
+o+=sticky(1190,330,LG,-3,3,NOTE)+sticky(1190,450,Y,3,2,NOTE)
+o+=pencil(1205,650,120)
 header('burnup-chart-illustration',o)
 
 # The stages, on a small canvas.
@@ -36,9 +37,9 @@ FLAT=[(0,.66),(10,.66)]
 stage('burnup-chart-scope',base()+scope(SX0,SY0,SX1,SY1,FLAT,5))
 p=xy(SX0,SY0,SX1,SY1,4,DONE[4])
 stage('burnup-chart-done',base()+scope(SX0,SY0,SX1,SY1,FLAT,5)+done(SX0,SY0,SX1,SY1,5,5)+pencil(p[0]+18,p[1]+26,115,.32))
-stage('burnup-chart-change',base()+scope(SX0,SY0,SX1,SY1,SCOPE[:4]+[(10,.8)],5)+done(SX0,SY0,SX1,SY1,6,5)+f'<g filter="url(#sh)"><circle cx="{SX0+(SX1-SX0)*.3:.0f}" cy="49" r="19" fill="#fff"/></g>'+part('plus-circle-solid',SX0+(SX1-SX0)*.3-19,30,38,38,P))
+stage('burnup-chart-change',base()+scope(SX0,SY0,SX1,SY1,SCOPE[:4]+[(10,.8)],5)+done(SX0,SY0,SX1,SY1,6,5)+disc_badge('plus-circle-solid',SX0+(SX1-SX0)*.3,49,BADGE_ST,P))
 f,end=forecast(SX0,SY0,SX1,SY1,5)
-stage('burnup-chart-forecast',base()+scope(SX0,SY0,SX1,SY1,w=5)+f+done(SX0,SY0,SX1,SY1,w=5)+flag_pole(end[0],end[1],60,B,G))
+stage('burnup-chart-forecast',base()+scope(SX0,SY0,SX1,SY1,w=5)+f+done(SX0,SY0,SX1,SY1,w=5)+flag_pole(end[0],end[1],60,G,G))
 
 # The release burnup example, all in vector: a title bar, the chart with stories (0 to 60) against sprints (0 to 10),
 # the scope moved up twice with its callouts, the work done per sprint, the forecast to the flag, and the legend.
@@ -66,5 +67,5 @@ o+=f'<rect x="790" y="500" width="290" height="149" rx="9" fill="#fff" stroke="#
 for k,(c,label,dash) in enumerate(((B,'Scope',None),(G,'Done',None),(G,'Forecast','14 10'))):
     y=538+k*42
     o+=f'<path d="M813 {y} H893" {st(6,c)}'+(f' stroke-dasharray="{dash}"' if dash else '')+'/>'+allowed_text(910,y+10,label,28,B,anchor="start")
-o+=flag_pole(1051.5,218.5,120,B,G)
+o+=flag_pole(1051.5,218.5,120,G,G)
 panel('burnup-chart-example',o,1200,820,white=False)

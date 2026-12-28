@@ -56,3 +56,26 @@ for row,(yy,cs) in enumerate(((330,(PK,OR,Y)),(450,(R,BL,G)))):
     o+=f'<path d="M810 {yy} H1430" {st(6,SOFT)}/>'
     o+=''.join(ctr(920+k*200,on(yy-3,190),190,c,False) for k,c in enumerate(cs))
 render('ex_containers-analogy',svg(1500,560,o,bg=False,white=True),'static/images/containers-analogy.webp')
+
+# The comparison, with its words (allowed_text), all in vector (2026-12-28): three virtual machines, each with an app,
+# its libraries and a guest operating system, on a hypervisor and hardware; five containers, each with an app and its
+# libraries only, on a container engine, the host operating system and hardware.
+FR="#eef2f6"; ED="#9aabbd"; L1="#5d7a99"; L2="#3f5f80"
+def bar(x,y,w,c,label,h=62): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{c}"/>'+allowed_text(x+w/2,y+h/2+7,label,20,'#fff',True)
+def app(x,y,w,h,c,label,fs):
+    pw,ph=(114 if fs>16 else 84),(44 if fs>16 else 42)
+    return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="{c}"/></g><rect x="{x+(w-pw)/2}" y="{y+(h-ph)/2}" width="{pw}" height="{ph}" rx="7" fill="#fff" fill-opacity=".9"/>'+allowed_text(x+w/2,y+h/2+fs*.36,label,fs,B,True)
+o=allowed_text(360,50,'Virtual machines',28,B,True)+allowed_text(1140,50,'Containers',28,B,True)
+for k,(c,n) in enumerate(((R,'A'),(BL,'B'),(G,'C'))):
+    x=40+k*216
+    o+=f'<rect x="{x}" y="100" width="208" height="372" rx="10" fill="{FR}" stroke="{ED}" stroke-width="2"/>'
+    o+=app(x+14,114,180,110,c,f'App {n}',18)+f'<rect x="{x+14}" y="234" width="180" height="60" rx="4" fill="#fff"/>'+allowed_text(x+104,270,'Libraries',17,B,True)
+    o+=f'<rect x="{x+14}" y="304" width="180" height="154" rx="5" fill="{Y}"/>'+allowed_lines(x+104,381,['Guest OS','with its own','kernel'],17,B,True,lh=1.2)
+o+=bar(40,480,640,L1,'Hypervisor')+bar(40,550,640,L2,'Hardware')
+for k,(c,n) in enumerate(((R,'A'),(BL,'B'),(G,'C'),(PK,'D'),(OR,'E'))):
+    x=820+k*130
+    o+=f'<rect x="{x}" y="180" width="122" height="222" rx="10" fill="{FR}" stroke="{ED}" stroke-width="2"/>'
+    o+=app(x+10,192,102,110,c,f'App {n}',15)+f'<rect x="{x+10}" y="312" width="102" height="78" rx="4" fill="#fff"/>'+allowed_text(x+61,356,'Libraries',14,B,True)
+o+=bar(820,410,640,L1,'Container engine')+bar(820,480,640,B,'Host OS and Linux kernel')+bar(820,550,640,L2,'Hardware')
+o+=allowed_text(360,690,'Each VM boots a full operating system',19,"#5b7290")+allowed_text(1140,690,"Containers share the host's kernel",19,"#5b7290")
+panel('containers-vm-comparison',o,1500,720,white=False)

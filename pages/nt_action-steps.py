@@ -66,3 +66,14 @@ for x0,c,n,votes in ((22,Y,6,2),(214,BL,5,5)):
         o+=sticky(x0+34+(j%3)*48+rnd.uniform(-5,5),58+(j//3)*58+rnd.uniform(-5,5),c,rnd.uniform(-10,10),rnd.choice((2,3,4)),44,44)
     o+=''.join(f'<circle cx="{x0+82+(v-(votes-1)/2)*26:.0f}" cy="206" r="11" fill="{R}"/>' for v in range(votes))
 stage('action-steps-review',o)
+
+# The example card, with its words (allowed_text): our card slightly turned, the orange bar, and the four rows (2026-12-28).
+ROWS=[("Who","Priya"),("What","Present the current-state summary to the ops team"),
+      ("When","Wednesday 4 March, 9:00, in the ops huddle"),("With","Ian, who reviews the slides with me on Monday")]
+o='<g transform="rotate(-2 600 420)">'+card(170,90,860,640,rx=16)
+o+=f'<path d="M170 106 Q170 90 186 90 H1014 Q1030 90 1030 106 V200 H170Z" fill="{R}"/>'+allowed_text(220,163,'My action step',44,'#fff',True,anchor="start")
+for k,(a,b) in enumerate(ROWS):
+    y=200+k*130
+    if k: o+=f'<path d="M220 {y} H980" stroke="#dae0e4" stroke-width="2"/>'
+    o+=allowed_text(220,y+76,a,34,R,True,anchor="start")+allowed_lines(370,y+66,wrap(b,600,32),32,B,anchor="start")
+panel('action-steps-example-card',o+'</g>',1200,800,white=False)

@@ -22,3 +22,21 @@ for i,(c,votes,med) in enumerate(ROWS):
         for k in range(n): o+=f'<circle cx="{pos(v):.1f}" cy="{y-24-k*23}" r="9" fill="{B}"/>'
     m=pos(med); o+=f'<path d="M{m:.1f} {y+14} L{m+10:.1f} {y+31} H{m-10:.1f}Z" fill="{R}"/>'
 header('agile-health-check-illustration',o)
+
+# The example, with its words (allowed_text): one statement on our card, the two ends of the scale described, the
+# votes as dots above a scale from 1 to 10, the median and the outlier marked (2026-12-28).
+W,H=1700,760
+o=card(40,40,1620,680,rx=22)+allowed_text(850,118,'“Working software is the primary measure of progress.”',40,B,True)
+for x,c,head,body in ((80,PK,'1 · Terrible','We report percentages done, but nothing works until the very end.'),
+                      (1200,LG,'10 · Great','Every sprint ends with working software that users can try.')):
+    o+=card(x,165,420,195,c,rx=6)+allowed_text(x+26,214,head,30,B,True,anchor="start")+allowed_lines(x+26,280,wrap(body,370,26),26,B,anchor="start")
+X0,XS,YB=160,153,560
+pos=lambda v:X0+(v-1)*XS
+o+=f'<defs><linearGradient id="scale" x1="0" x2="1"><stop offset="0" stop-color="#f4b69c"/><stop offset=".5" stop-color="#ffe39a"/><stop offset="1" stop-color="#c9e3a4"/></linearGradient></defs>'
+o+=f'<rect x="{X0-10}" y="{YB-18}" width="{pos(10)-X0+20}" height="36" rx="18" fill="url(#scale)"/>'
+o+=''.join(f'<path d="M{pos(v)} {YB-18} V{YB+18}" stroke="#fff" stroke-width="3"/>'+allowed_text(pos(v),YB+62,str(v),28,B) for v in range(1,11))
+for v,n in ((3,1),(4,2),(5,3),(6,2),(9,1)):
+    o+=''.join(f'<circle cx="{pos(v)}" cy="{YB-54-k*36}" r="15" fill="{B}"/>' for k in range(n))
+o+=f'<circle cx="{pos(9)}" cy="{YB-54}" r="34" fill="none" stroke="{P}" stroke-width="5" stroke-dasharray="11 7"/>'+allowed_text(pos(9),YB-118,'Outlier: talk about it',27,P,True)
+m=pos(5); o+=f'<path d="M{m} {YB+82} L{m+18} {YB+112} H{m-18}Z" fill="{R}"/>'+allowed_text(m,YB+160,'Median: 5',30,R,True)
+panel('agile-health-check-example',o,W,H,white=False)

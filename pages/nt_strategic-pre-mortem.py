@@ -36,3 +36,29 @@ o+=f'<path d="M880 355 H960" {st(9,B)}/><path d="M940 335 L962 355 L940 375" {st
 o+=f'<path d="M990 560 V200 M990 560 H1140" {st(6,B)}/>'+''.join(f'<circle cx="{x}" cy="{y}" r="13" fill="{c}"/>' for x,y,c in ((1030,500,Y),(1080,420,OR),(1120,260,R),(1040,330,OR),(1100,520,Y)))
 panel('strategic-pre-mortem-categories',o)
 print('ok')
+
+# The Strategic Pre-Mortem canvas (CC BY 4.0), in two sheets: strategic context and strategic pre-mortem, redrawn in
+# vector with its words (allowed_text), in our blue greys instead of the author's greys (2026-12-28).
+import math
+T1,T2,T3,T4,T5="#e3e9f0","#c7d3df","#a9bbcf","#8aa0b8","#5b7290"
+MONO_='font-family="DejaVu Sans Mono"'; LIC="Attribution 4.0 International (CC BY 4.0)"
+def sec_(x0,y0,x1,y1,l,fs=7): return f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" rx="3" fill="#fff"/>'+allowed_text(x0+5,y0+fs+3,l,fs,B,True,"start")
+def hexa(cx,cy,r,c,l):
+    pts=' '.join(f'{cx+r*math.cos(math.radians(a)):.1f},{cy+r*math.sin(math.radians(a)):.1f}' for a in range(-90,270,60))
+    lines=wrap(l,r*1.3,7.2,True)
+    return f'<polygon points="{pts}" fill="{c}"/>'+allowed_lines(cx,cy,lines,7.2,"#fff" if c in (T5,T4) else B,True)
+o=f'<g filter="url(#sh)"><rect x="2" y="4" width="262" height="364" rx="6" fill="{B}"/><rect x="282" y="4" width="514" height="364" rx="6" fill="{B}"/></g>'
+o+=allowed_text(256,24,"strategic context",13,"#fff",False,"end",MONO_)+allowed_text(784,32,"strategic pre-mortem",19,"#fff",False,"end",MONO_)
+o+=sec_(10,36,256,112,"our original goal")+sec_(10,120,256,232,"our current plan")+sec_(10,240,256,354,"history lessons")
+o+=''.join(f'<rect x="{x}" y="256" width="74" height="94" fill="#fff" stroke="{T4}" stroke-width="2"/>'+allowed_text(x+4,265,l,5.5,B,True,"start") for x,l in ((14,"past initiatives"),(95,"challenges"),(175,"lessons")))
+o+=allowed_text(133,363,LIC,4.6,"#fff",True)+allowed_text(539,363,LIC,4.6,"#fff",True)
+o+=sec_(292,48,478,352,"failure forecasting",9)+sec_(486,48,786,352,"mitigation planning",9)
+for (cx,cy,c,l) in ((340,123,T4,"people"),(403,123,T4,"comms"),(368,176,T5,"power and politics"),(436,178,T3,"capability"),(333,232,T3,"capacity / focus"),
+                    (403,232,T4,"process and controls"),(368,292,T4,"funding and resources"),(436,292,T2,"other")):
+    o+=hexa(cx,cy,36,c,l)
+o+=f'<path d="M504 272 V112" {st(2.4,B)} {HEAD}/><path d="M504 272 H664" {st(2.4,B)} {HEAD}/>'
+o+=allowed_text(520,98,"consequence",6.5,B,True)+allowed_text(654,289,"likelihood",6.5,B,True)
+o+=f'<rect x="690" y="80" width="76" height="256" fill="{T2}"/>'+allowed_text(728,92,"actions",6.5,B,True)
+for x,c,l in ((524,T1,"impossible to change"),(564,T3,"difficult to change"),(606,T5,"effort to change"),(648,"#fff","simple to change")):
+    o+=text_sticky(x,316,c,l,36,4.6,0,"#fff" if c==T5 else B)
+panel('strategic-pre-mortem-canvas',f'<g transform="scale(2)">{o}</g>',1600,748,white=False)

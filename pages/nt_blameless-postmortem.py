@@ -41,3 +41,27 @@ for y,l in ((104,116),(146,96),(188,106)):
 o+=card(270,70,110,140,rx=10)
 for y,l in ((96,78),(118,60),(140,78),(162,50),(184,78)): o+=f'<path d="M286 {y} H{286+l}" {st(9,"#b3c2d1")}/>'
 stage('blameless-postmortem-act',o)
+
+# Gather: everyone's account of what happened, three cards fanned out, each with a title and lines (2026-12-28).
+o=''
+for k,(x,y,a) in enumerate(((60,58,-8),(100,72,-4),(136,86,-2))):
+    g=card(x,y,200,140,rx=12)+f'<rect x="{x+22}" y="{y+22}" width="{150 if k==2 else 120}" height="14" rx="7" fill="#9aabbd"/>'
+    for j,l in enumerate((100,80,110,70)):
+        g+=f'<rect x="{x+22}" y="{y+52+j*22}" width="34" height="11" rx="5.5" fill="#f0a27a"/><rect x="{x+66}" y="{y+52+j*22}" width="{l}" height="11" rx="5.5" fill="#c7d3df"/>'
+    o+=f'<g transform="rotate({a} {x+100} {y+70})">{g}</g>'
+stage('blameless-postmortem-gather',o)
+
+# The five whys, with their words (allowed_text): the incident, five arrows each asking why, and the action (2026-12-28).
+W,H=1700,930
+o=allowed_text(60,82,'Five whys: why was the web shop down?',42,B,True,anchor="start")
+o+=card(60,122,1580,82,PK,rx=10)+allowed_text(96,177,'Incident: the web shop was down for 40 minutes',34,B,True,anchor="start")
+for k,s in enumerate(("The database ran out of disk space.","Old log files were never cleaned up.",
+                      "The clean-up job had been switched off during a migration.","Nobody noticed, because the job had no monitoring.",
+                      "Our checklist for migrations does not include background jobs.")):
+    x=60+k*56; y=232+k*112; h=88
+    e=x+max(1010,int(214+len(s)*16+40))
+    o+=f'<g filter="url(#sh)"><path d="M{x+150} {y} H{e} L{e+40} {y+h/2} L{e} {y+h} H{x+150} L{x+190} {y+h/2}Z" fill="{BL}"/>'
+    o+=f'<path d="M{x} {y} H{x+120} L{x+160} {y+h/2} L{x+120} {y+h} H{x}Z" fill="{B}"/></g>'
+    o+=allowed_text(x+64,y+h/2+11,'Why?',30,'#fff',True)+allowed_text(x+214,y+h/2+10,s,28,B,anchor="start")
+o+=card(60,808,1580,82,LG,rx=10)+allowed_text(96,862,'Action: add background jobs and their monitoring to the migration checklist',33,B,True,anchor="start")
+panel('blameless-postmortem-five-whys',o,W,H,white=False)

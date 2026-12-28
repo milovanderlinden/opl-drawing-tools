@@ -41,3 +41,17 @@ stage('non-functional-requirements-map-capture', group(130,100,SKIN[0],1.0)+''.j
 stage('non-functional-requirements-map-playback', wheel(150,130,95,.38,[(1,.45,Y),(4,.45,PK)])+person(320,95,.9,SKIN[2])+speech(330,45,.6))
 stage('non-functional-requirements-map-sort', note(80,95,70,70,Y,-4)+''.join(f'<path d="M160 130 L{240} {70+k*60}" {st(5,"#c7d3df")}/><rect x="250" y="{52+k*60}" width="90" height="36" rx="8" fill="{("#e6eef6",G,B)[k]}"/>' for k in range(3)))
 print('ok')
+
+# The map itself: the wheel of ten coloured wedges, clockwise from the top, with the name of each on a white label
+# (allowed_text), in vector (2026-12-28).
+NAMES=["Scalability","Performance","Maintainability","Observability","Security","Reliability","Supportability","Testability","Reusability","Auditability"]
+cx,cy,Rw=550,525,480
+o=''
+for k,(n,c) in enumerate(zip(NAMES,COLS)):
+    a0,a1=math.radians(-90-18+36*k),math.radians(-90+18+36*k)
+    o+=f'<path d="M{cx} {cy} L{cx+Rw*math.cos(a0):.1f} {cy+Rw*math.sin(a0):.1f} L{cx+Rw*math.cos(a1):.1f} {cy+Rw*math.sin(a1):.1f}Z" fill="{c}" stroke="#fff" stroke-width="16" stroke-linejoin="round"/>'
+for k,n in enumerate(NAMES):
+    a=math.radians(-90+36*k); lx,ly=cx+Rw*.76*math.cos(a),cy+Rw*.76*math.sin(a)
+    w=text_width(n,22)+32
+    o+=card(lx-w/2,ly-24,w,48,rx=8)+allowed_text(lx,ly+8,n,22,B)
+panel('non-functional-requirements-map',o,1100,1050)

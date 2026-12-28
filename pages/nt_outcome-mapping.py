@@ -36,3 +36,17 @@ stage('outcome-mapping-benefits', star(200,130,70,OR))
 stage('outcome-mapping-obstacles', rock(200,140,2.6))
 stage('outcome-mapping-next-steps', steps(200,130,2.6))
 print('ok')
+
+# The example outcome map: four columns of our sticky notes with their words (text_sticky), outcome, benefits,
+# obstacles and next steps, with arrows between the headings, in vector (2026-12-28).
+COLS_=[("Outcome",LG,["Deliver 2x faster","Maintain quality"]),
+       ("Benefits","#d9f2b4",["Faster Feedback","Faster Response","Faster Pivots","Customer Sat","Better data"]),
+       ("Obstacles","#7fdcd0",["Context switching","Technical Debt","Maintenance / Ops Obligations","Lack of visibility"]),
+       ("Next Steps",BL,["Value Stream Mapping","IC survey","Stakeholder interviews","Cross-Team Pairing"])]
+o=''
+for k,(h,c,notes) in enumerate(COLS_):
+    x=230+k*380
+    o+=allowed_text(x,120,h,34,B,True)
+    if k<3: o+=arrow(x+120,108,x+260,108,"#8aa0b8",ARROW_PN)
+    o+=''.join(text_sticky(x,230+i*150,c,n,160,24,(-2,1,-1,2,0)[i]) for i,n in enumerate(notes))
+panel('outcome-mapping-example',o,1600,1000)

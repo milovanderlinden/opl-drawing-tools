@@ -22,3 +22,31 @@ sc=.62
 for n in ('boundary','purpose','in','out','sub','loop'):
     stage('system-diagram-'+n,f'<g transform="translate(0,0)">'+system(125,88,150,88,sc,hl=n)+'</g>')
 print('ok')
+
+# The two example system diagrams, with their words (allowed_text), in vector (2026-12-28): the purpose above the
+# system boundary with its parts, inputs on the left, outputs on the right, and the feedback loop underneath.
+def sbox(x0,y0,x1,y1,lines,fs=13):
+    return f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" rx="4" fill="#fff" stroke="{B}" stroke-width="2"/>'+allowed_lines((x0+x1)/2,(y0+y1)/2,lines,fs,B,lh=1.45)
+# The train ticket machine.
+o=allowed_text(400,52,"Purpose: to sell train tickets to travellers",15,B)
+o+=f'<rect x="200" y="75" width="398" height="298" rx="6" fill="#eef1f5" stroke="{B}" stroke-width="2.5"/>'+allowed_text(400,94,"System Boundary",13,B)
+o+=sbox(249,124,349,174,["Video display"])+sbox(449,124,548,224,["Coin","processor","(slot and","storage)"])+sbox(249,274,349,324,["Ticket printer"])+sbox(449,274,548,324,["Keyboard"])
+for k,l in enumerate(("Coins","Paper notes","Electricity","Rolls of ticket paper","Train schedule data")):
+    o+=allowed_text(99,114+k*50,l,13,B)+arrow(25,124+k*50,170,124+k*50,B,2)
+for k,l in enumerate(("Tickets","Receipts","Info on train schedules")):
+    o+=allowed_text(698,114+k*50,l,13,B)+arrow(624,124+k*50,769,124+k*50,B,2)
+o+=curve("M574 386 C574 480 226 480 226 392",B,2)+allowed_text(400,406,"Feedback loop: ticket paper and ink",13,B)+allowed_text(400,430,"monitoring",13,B)
+panel('system-diagram-ticket-machine-example',f'<g transform="scale(2)">{o}</g>',1600,970)
+# The interactive virtual world.
+o=allowed_text(420,26,"Purpose: deliver an immersive experience of an interactive world",16,B)
+o+=f'<rect x="244" y="60" width="360" height="275" rx="6" fill="#eef1f5" stroke="{B}" stroke-width="2.5"/>'
+o+=sbox(261,78,345,317,["Computer"],10)+f'<rect x="380" y="78" width="87" height="239" rx="4" fill="#fff" stroke="{B}" stroke-width="2"/>'
+o+=allowed_lines(423,140,["Graphics","Engine"],10,B,lh=1.4)+allowed_lines(423,262,["Scenario","Logic"],10,B,lh=1.4)
+o+=sbox(500,78,586,317,["Audio/Visual","Output","Device","(Headset)"],9.5)
+o+=arrow(345,197,497,197,B,1.6)
+for k,(l,y) in enumerate(zip(("Keyboard","Mouse","Joypad","Kinect-style devices","Camera feed","Human voice","Custom treadmill","Networked peer data"),(75,109,143,178,212,246,280,316))):
+    o+=allowed_text(158,y+4,l,11.5,B,False,"end")+arrow(166,y,258,y,B,1.6)
+for l,y in (("3D/stereoscopic graphics",95),("Audio cues",160),("Network data",231),("Tactile feedback",297)):
+    o+=arrow(586,y,672,y,B,1.6)+allowed_text(688,y+4,l,11.5,B,False,"start")
+o+=curve("M598 366 Q420 330 250 360",B,1.8)+allowed_text(420,412,"Feedback loop: user-interaction",16,B)
+panel('system-diagram-vr-example',f'<g transform="scale(2)">{o}</g>',1720,880)

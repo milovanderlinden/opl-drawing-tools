@@ -47,3 +47,36 @@ stage('code-review-discuss',comment(110,35,190,75)+comment(130,125,190,75,"#eaf5
 stage('code-review-merge',f'<path d="M40 190 H360" {st(14,LINE)}/><path d="M110 190 C150 190 150 110 190 110 H260 C300 110 300 190 330 190" {st(12,G)}/>'
       +commit_(60,190,18)+commit_(110,190,18)+commit_(330,190,20,G)+commit_(200,110,16,G)+commit_(250,110,16,G)
       +disc_badge('check-circle-solid',330,70,32,G))
+
+# The two examples, with their words (allowed_text), all in vector (2026-12-28).
+# A review comment: the code with the nested ifs highlighted, the reviewer's suggestion and the author's answer.
+CODE_=["function register(form) {","  if (form.name) {","    if (form.password.length > 5) {","      if (isValidEmail(form.email)) {",
+       "        createUser(form);","      } else return 'Invalid email';","    } else return 'Password too short';","  } else return 'Empty name';","}"]
+MONO='font-family="DejaVu Sans Mono"'
+o=card(30,30,560,370,"#f4f6f9",rx=10)
+for k,l in enumerate(CODE_):
+    y=70+k*36
+    if 1<=k<=3: o+=f'<rect x="34" y="{y-24}" width="552" height="36" fill="#fff3cc"/>'
+    o+=allowed_text(56,y,str(k+1),15,"#9aabbd",font=MONO,anchor="end")+allowed_text(76+(len(l)-len(l.lstrip()))*10.2,y,l.strip(),17,B,font=MONO,anchor="start")
+o+=f'<path d="M590 110 H636" {st(2.5,"#5b7290")}/>'
+def bubble(x,y,w,h,who,txt,edge):
+    return (card(x,y,w,h,rx=12).replace('<rect ',f'<rect stroke="{edge}" stroke-width="2.5" ',1)+f'<circle cx="{x+26}" cy="{y+28}" r="10" fill="#5b7290"/>'
+            +allowed_text(x+44,y+34,who,17,B,True,anchor="start")+allowed_lines(x+22,y+52+len(wrap(txt,w-44,16))*10,wrap(txt,w-44,16),16,B,anchor="start",lh=1.35))
+o+=bubble(640,40,500,160,'Reviewer',"Suggestion: could we return early here? With three nested ifs, each error message ends up far from the check it belongs to, which makes it easy to miss a case.","#5b7290")
+o+=bubble(690,240,450,150,'Author',"Good point, changed it. That also makes it easier to add the username check we still need.","#5b7290")
+o+=disc_badge('check-circle-solid',1122,376,BADGE*.7,G)
+panel('code-review-comment',f'<g transform="scale(1.2)">{o}</g>',1400,490,white=False)
+# Efficiency: the techniques from higher to lower, along a scale from green to grey.
+TECH=[("Mob programming","reviewed as you write",False),("Pair programming","reviewed as you write",False),("Pull requests","reviewed after writing",True),
+      ("Code review sessions","",False),("Over the shoulder","",False),("Code buddy","",False),("Via review tools","",False)]
+o='<defs><linearGradient id="eff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76b82a"/><stop offset="1" stop-color="#c7d3df"/></linearGradient></defs>'
+o+=allowed_text(84,52,'Higher',20,G,True)+allowed_text(84,612,'Lower',20,"#5b7290",True)
+o+=f'<rect x="72" y="70" width="24" height="510" rx="12" fill="url(#eff)"/>'
+for k,(name,note,hi) in enumerate(TECH):
+    y=104+k*72
+    fill=("#e3f2d1" if k<2 else "#ffe2d1" if hi else "#eef1f5")
+    o+=f'<circle cx="84" cy="{y}" r="10" fill="#fff" stroke="{B}" stroke-width="4"/>'+card(130,y-26,320,52,fill,rx=8)
+    if hi: o+=f'<rect x="130" y="{y-26}" width="320" height="52" rx="8" fill="none" stroke="{R}" stroke-width="3"/>'
+    o+=allowed_text(152,y+7,name,20,B,hi,anchor="start")
+    if note: o+=allowed_text(470,y+6,note,16,P if hi else "#5b7290",hi,anchor="start")
+panel('code-review-efficiency',o,900,640,white=False)

@@ -39,3 +39,33 @@ for k in range(6): o+=face(130+k*188,ys[k]+150,40,kinds[k])
 for k in range(6): o+=picture(130+k*188-55,590,110,80,[LG,BL,PK,Y,LG,BL][k])
 panel('storytelling-framework-journey',o)
 print('ok')
+
+# The two templates of the page, with their words (allowed_text), in vector (2026-12-28).
+# Build: six boxes, each with its question: idea / message, objectives, target, data, obstacles and stories.
+MONO_='font-family="DejaVu Sans Mono"'
+BOX6=[("IDEA / MESSAGE",["What message should stick with people?"]),
+      ("OBJECTIVES",["What is the expected outcome?","What do you want the audience to do?","Any call to action, change, learning?"]),
+      ("TARGET",["Who is the audience?","Are you communicating in person, virtual, etc?"]),
+      ("DATA",["What is the data that supports","your message?"]),
+      ("OBSTACLES",["What are the challenges / obstacles","along the way?"]),
+      ("STORIES",["Do you have a professional or personal story","or experience to share that illustrates your","message?"])]
+o=card(20,20,1560,698,"#c7d3df",rx=10)
+for k,(h,q) in enumerate(BOX6):
+    x=32+(k%3)*516; y=32+(k//3)*343
+    o+=f'<rect x="{x}" y="{y}" width="504" height="331" rx="6" fill="{"#e3e9f0" if k%3==1 else "#eef1f5"}"/>'+allowed_text(x+252,y+62,h,28,B,True)
+    o+=''.join(allowed_text(x+252,y+96+i*22,l,14.5,"#5b7290",False,"middle",MONO_) for i,l in enumerate(q))
+panel('storytelling-framework-build-template',o,1600,738,white=False)
+# Telling: six columns, opening to closing, in three rows: sections, reactions (dots on a dotted line) and images.
+HEADS=["Opening","Key Message","Change or Impact","Story","Data","Closing"]
+XS_=[8,135,267,400,532,665,793]; ROWS_=[(8,262,"Sections"),(268,395,"Reactions"),(401,524,"Images")]
+o=f'<rect width="800" height="529" rx="6" fill="#c7d3df"/>'
+for y0,y1,l in ROWS_:
+    for c in range(6):
+        o+=f'<rect x="{XS_[c]+1}" y="{y0}" width="{XS_[c+1]-XS_[c]-2}" height="{y1-y0}" fill="{"#e3e9f0" if c==0 else "#eef1f5"}"/>'
+    m=(y0+y1)/2
+    o+=f'<g transform="rotate(-90 18 {m})">'+allowed_text(18,m+3,l,9,"#8aa0b8",False,"middle",MONO_)+'</g>'
+    o+=f'<g transform="rotate(90 783 {m})">'+allowed_text(783,m+3,l,9,"#8aa0b8",False,"middle",MONO_)+'</g>'
+o+=''.join(allowed_text((XS_[c]+XS_[c+1])/2,27,h,10,B,True,"middle",MONO_) for c,h in enumerate(HEADS))
+cxs=[64,197,335,461,594,727]
+o+=f'<path d="M{cxs[0]} 337 H{cxs[-1]}" stroke="#8aa0b8" stroke-width="1.5" stroke-dasharray="2 3"/>'+''.join(f'<circle cx="{x}" cy="337" r="13" fill="#8aa0b8"/>' for x in cxs)
+panel('storytelling-framework-telling-template',f'<g transform="scale(2)">{o}</g>',1600,1058,white=False)

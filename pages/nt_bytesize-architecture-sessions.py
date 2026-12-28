@@ -68,3 +68,18 @@ for x,y,c,r,l in ((76,76,Y,-3,3),(160,72,PK,2,2),(244,78,LG,-2,4),(328,74,BL,3,3
     o+=sticky(x,y,c,r,l,NOTE,NOTE)
 o+=timer(360,218,2,32)                   # a few minutes
 stage('bytesize-architecture-sessions-summary',o)
+
+# The example, with its words (allowed_text): a 60-minute session as coloured blocks in proportion to their minutes,
+# the minutes under each block and a scale from 0 to 60 (2026-12-28).
+W,H=1200,330; X0,X1=60,1134; M=(X1-X0)/60
+o=allowed_text(60,68,'A 60-minute session',40,B,True,anchor="start")
+t0=0
+for name,mins,c,big in (('Intro',5,'#d5dde6',False),('Goal',5,Y,False),('Alone Together',10,OR,False),('Consensus',30,BL,True),
+                        ('Summary',5,LG,False),('Spare',5,'#d5dde6',False)):
+    x=X0+t0*M+3; w=mins*M-6; cx=x+w/2
+    o+=f'<rect x="{x:.1f}" y="110" width="{w:.1f}" height="90" rx="10" fill="{c}"/>'
+    o+=allowed_text(cx,165 if big else 162,name,30 if big else (16 if name=='Summary' else 20),B,True)+allowed_text(cx,243,f'{mins} min',26,B)
+    t0+=mins
+for m in (0,15,30,45,60):
+    x=X0+m*M; o+=f'<path d="M{x:.1f} 268 V284" {st(3,"#8aa0b8")}/>'+allowed_text(x,316,str(m),22,"#5b7290")
+panel('bytesize-architecture-sessions-timeline',o,W,H,white=False)
