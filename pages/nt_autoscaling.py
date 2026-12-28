@@ -23,18 +23,34 @@ o+=f'<path d="M{xs[0]-W/2} {BASE+14} H{xs[-1]+W/2}" stroke="#b3c2d1" stroke-widt
 o+=icon('arrow-up',1210,300,96,G)+icon('arrow-down',1290,300,96,B)    # scale up and down, side by side
 header('autoscaling-illustration',o)
 
-# The two examples keep their text: the earlier images are the base (svg/raster/autoscaling-*-base.webp), and each
-# server tile is laid over again in its colour with the server icon on it, in white.
-def tiles(base,w,h,T,iw):
-    o=f'<image href="raster/{base}" x="0" y="0" width="{w}" height="{h}"/>'
-    for c,x0,y0,x1,y1 in T:
-        o+=f'<rect x="{x0-2}" y="{y0-2}" width="{x1-x0+4}" height="{y1-y0+4}" rx="14" fill="{c}"/>'
-        o+=icon('server',(x0+x1)/2,(y0+y1)/2,iw,'#fff').replace('/>',f' fill="{c}"/>',1)
-    return o
-o=tiles('autoscaling-group-size-base.webp',1600,630,[(B,110,150,330,280),(B,370,150,590,280),(B,630,150,850,280)],112)
+# The two examples keep their text (allowed_text), all in vector (2026-12-28), as the earlier images had them: server
+# tiles in their colour with the server icon on them in white, dashed empty places, brackets and labels.
+SOFT="#8aa0b8"
+def tile(c,x0,y0,x1,y1,iw):
+    return f'<rect x="{x0-2}" y="{y0-2}" width="{x1-x0+4}" height="{y1-y0+4}" rx="14" fill="{c}"/>'+icon('server',(x0+x1)/2,(y0+y1)/2,iw,'#fff').replace('/>',f' fill="{c}"/>',1)
+def empty(x0,y0,x1,y1):
+    return f'<rect x="{x0}" y="{y0}" width="{x1-x0}" height="{y1-y0}" rx="14" fill="none" stroke="{SOFT}" stroke-width="3" stroke-dasharray="10 8"/>'
+def bracket(x0,x1,y,c,label,down=True,ly=None):
+    """A bracket from x0 to x1: ends turned up (down=True: the ends go up from y, with a tick down in the middle),
+    and its label centred under it."""
+    o=f'<path d="M{x0} {y-22} V{y} H{x1} V{y-22}" {st(4,c)}/>'
+    if down: o+=f'<path d="M{(x0+x1)/2} {y} V{y+16}" {st(4,c)}/>'
+    return o+allowed_text((x0+x1)/2,ly,label,28,c,True)
+o=card(61,59,1478,250,rx=16)+allowed_text(99,111,'An autoscaling group',30,B,True,anchor="start")
+for x in (110,370,630): o+=tile(B,x,150,x+220,280,112)
+for x in (890,1150): o+=empty(x,148,x+222,278)
+o+=bracket(109,590,348,B,'Minimum: always running',ly=404)+bracket(890,1371,348,SOFT,'Scale out as needed',ly=404)
+o+=bracket(109,850,467,G,'Desired: what the load needs now',down=False,ly=503)
+o+=bracket(109,1371,547,R,'Maximum: the upper limit',down=False,ly=584)
 panel('autoscaling-group-size',o,1600,630,white=False)
 T=[(B,120,170,220,280),(B,360,170,460,280),("#c2400c",240,170,340,280),(B,640,170,740,280),(B,880,170,980,280),
    (B,1160,170,1260,280),(G,1280,170,1380,280),(B,1400,170,1500,280)]
-o=tiles('autoscaling-self-healing-base.webp',1600,420,T,82)
-o+=f'<g filter="url(#sh)"><circle cx="290" cy="162" r="27" fill="#fff"/></g>'+part('xmark-circle-solid',266,138,48,48,"#c2400c")   # the health check fails
+o=allowed_text(61,78,'Self-healing with health checks',34,B,True,anchor="start")
+for x0,x1 in ((91,489),(611,1009),(1131,1529)): o+=card(x0,120,x1-x0,260,rx=12)
+for c,x0,y0,x1,y1 in T: o+=tile(c,x0,y0,x1,y1,82)
+o+=empty(760,170,860,280)
+o+=arrow(512,252,586,252,R,ARROW_PN)+arrow(1032,252,1106,252,R,ARROW_PN)
+for x,label in ((290,'1 · The health check fails'),(810,'2 · The instance is removed'),(1330,'3 · A new one replaces it')):
+    o+=allowed_text(x,350,label,24,B,True)
+o+=disc_badge('xmark-circle-solid',290,162,BADGE,"#c2400c")   # the health check fails
 panel('autoscaling-self-healing',o,1600,420,white=False)
