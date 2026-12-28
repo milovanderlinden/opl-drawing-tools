@@ -1,6 +1,6 @@
 # Daily Standup: the header, the team in front of its board, with the 15-minute timer; the panels, two ways to run it
 # and a remote stand-up; and the four stages.
-# Icons from Material Design Icons (the parts of these names): user, warning-circle-solid, undo (also mirrored, for today), triangle-flag and parking; the timer-15 part; our sticky
+# Icons from Material Design Icons (the icons of these names): user, warning-circle-solid, undo (also mirrored, for today), triangle-flag and parking; the timer-15 part; our sticky
 # notes; orange arrows at the standard widths (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys

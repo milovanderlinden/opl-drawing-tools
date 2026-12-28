@@ -1,6 +1,6 @@
 # GitOps: the header, a Git repository, an arrow to the agent (a cog in the sync arrows) and lines to three clusters;
 # the loops, flow and drift panels; and the stages Declarative, Versioned and immutable, Pulled automatically and
-# Continuously reconciled. Icons from Material Design Icons (the parts of these names): source-branch (on the
+# Continuously reconciled. Icons from Material Design Icons (the icons of these names): source-branch (on the
 # repository tile, not the Git logo), hexagon (a cluster), sync, settings-filled (the cog), code-tags, graph-up,
 # check, bell, package-variant-closed and user. Orange arrows with the arrow head marker.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

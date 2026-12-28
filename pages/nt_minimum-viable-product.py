@@ -1,7 +1,7 @@
 # Minimum Viable Product: the header, a skateboard, a scooter, a bicycle, a motorcycle and a car in a row, each usable, with a face
 # above each that smiles wider at every step; the panel where minimum and viable overlap; and the stages Objectives,
 # Problems, Choose, Plan and Feedback.
-# Icons from Material Design Icons (the parts of these names): skateboarding, cycling, motorcycle, car, emoji, emoji-satisfied, square, square-dashed, view-grid, xmark-circle-solid,
+# Icons from Material Design Icons (the icons of these names): skateboarding, cycling, motorcycle, car, emoji, emoji-satisfied, square, square-dashed, view-grid, xmark-circle-solid,
 # check-circle-solid, triangle-flag, user, question-mark and chat-bubble-empty. Faces:
 # emoji-smile-small, emoji-grin and emoji-grin-wide and kick-scooter.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

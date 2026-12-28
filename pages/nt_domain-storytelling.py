@@ -1,6 +1,6 @@
 # Domain Storytelling: the header, a domain expert tells a story and a moderator draws it on a board; the panel, a domain
 # story of seven sentences in pictograms; and the five stages.
-# Icons from Material Design Icons (the parts of these names): user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
+# Icons from Material Design Icons (the icons of these names): user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
 # check-circle-solid. The pictograms are all drawn at the same scale, so their lines are the same width.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys

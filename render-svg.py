@@ -6,14 +6,15 @@ This only converts SVG files that already exist, with the same settings as lib.p
 
     render-svg.py --changed                    # every SVG in svg/ changed since the last commit
     render-svg.py hd_team-net-value-illustration st_team-net-value-survey.svg
-    render-svg.py --part user                  # every drawing that links to svg/parts/user.svg
+    render-svg.py --part user                  # every drawing that links to svg/icons/user.svg
+    render-svg.py --part idea-pile             # every drawing that uses svg/parts/idea-pile.svg
     render-svg.py --watch                      # render each drawing again when you save it
-    render-svg.py --watch hd_x st_y            # only watch these drawings (and the parts they use)
+    render-svg.py --watch hd_x st_y            # only watch these drawings (and the icons and parts they use)
 
-A changed part in svg/parts/ counts as a change to every drawing that links to it.
+A changed icon in svg/icons/ or part in svg/parts/ counts as a change to every drawing that uses it.
 
 --watch also writes each render as a PNG to opl-drawing/preview/ in the system's temp folder:
-keep that PNG open in your editor next to the SVG, and it shows the drawing with its parts,
+keep that PNG open in your editor next to the SVG, and it shows the drawing with its icons and parts,
 as the website gets it. Stop watching with Ctrl+C.
 
 The SVG name without its prefix (hd_, pn_, st_, ex_ or ic_) is the image name:
@@ -22,6 +23,7 @@ folder when it has static/images, or else ../openpracticelibrary next to this re
 """
 
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -51,16 +53,24 @@ def changed_svgs():
     return [line[3:].strip() for line in out.splitlines() if line.endswith(".svg") and "D" not in line[:2]]
 
 
-def users_of(part):
-    """The drawings in svg/ that link to svg/parts/<part>.svg."""
-    link = f'href="parts/{part}.svg#'
-    return sorted(f for f in os.listdir(SVG) if f.endswith(".svg") and link in open(os.path.join(SVG, f)).read())
+def users_of(name, seen=None):
+    """The drawings in svg/ that link to svg/icons/<name>.svg or svg/parts/<name>.svg, also through a part that links
+    to it (the stickies in svg/parts/idea-pile.svg)."""
+    seen = seen if seen is not None else {name}
+    link = re.compile(rf'href="(icons|parts)/{re.escape(name)}\.svg#')
+    out = [f for f in os.listdir(SVG) if f.endswith(".svg") and link.search(open(os.path.join(SVG, f)).read())]
+    parts = os.path.join(SVG, "parts")
+    for f in os.listdir(parts):
+        if f.endswith(".svg") and f[:-4] not in seen and link.search(open(os.path.join(parts, f)).read()):
+            seen.add(f[:-4])
+            out += users_of(f[:-4], seen)
+    return sorted(set(out))
 
 
 def with_part_users(names):
     out = []
     for name in names:
-        if name.startswith("svg/parts/"):
+        if name.startswith(("svg/icons/", "svg/parts/")):
             out += users_of(os.path.basename(name)[:-4])
         else:
             out.append(name)
@@ -82,20 +92,20 @@ def watch(only):
     images = site_images()
     preview = os.path.join(tempfile.gettempdir(), "opl-drawing", "preview")
     os.makedirs(preview, exist_ok=True)
-    parts = os.path.join(SVG, "parts")
+    shared = (os.path.join(SVG, "icons"), os.path.join(SVG, "parts"))
     only = {n[:-4] if n.endswith(".svg") else n for n in (os.path.basename(a) for a in only)}
 
     def files():
         out = {}
-        for folder in (SVG, parts):
+        for folder in (SVG, *shared):
             for f in os.listdir(folder):
-                if f.endswith(".svg") and (folder == parts or not only or f[:-4] in only):
+                if f.endswith(".svg") and (folder in shared or not only or f[:-4] in only):
                     p = os.path.join(folder, f)
                     out[p] = os.stat(p).st_mtime_ns
         return out
 
     seen = files()
-    print(f"watching {'the drawings in svg/' if not only else ', '.join(sorted(only))} and svg/parts/")
+    print(f"watching {'the drawings in svg/' if not only else ', '.join(sorted(only))} and svg/icons/ and svg/parts/")
     print(f"previews: {preview}/<name>.png   (Ctrl+C to stop)")
     while True:
         time.sleep(.5)
@@ -105,7 +115,7 @@ def watch(only):
         todo = []
         for p in changed:
             name = os.path.basename(p)[:-4]
-            if os.path.dirname(p) == parts:
+            if os.path.dirname(p) in shared:
                 todo += [u[:-4] for u in users_of(name) if not only or u[:-4] in only]
             elif name.startswith(PREFIXES):
                 todo.append(name)

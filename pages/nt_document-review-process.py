@@ -1,6 +1,6 @@
 # Document Review Process: the header, a document with two changed lines under a magnifying glass, a green tick, and
 # three reviewers, two with speech bubbles; the swimlanes and the changes panels; and the stages Explain the document,
-# Feedback in parallel, Review the changes and Concrete actions. Icons from Material Design Icons (the parts of these
+# Feedback in parallel, Review the changes and Concrete actions. Icons from Material Design Icons (the icons of these
 # names): user, chat-bubble-empty, search, check-circle-solid, calendar, presentation and timer. The documents, the
 # list card and the decision diamond are drawn here. Orange arrows with the arrow head marker.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

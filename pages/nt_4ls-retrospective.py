@@ -1,6 +1,6 @@
 # 4Ls Retrospective: the header, a board in four quarters (liked, learned, lacked, longed for), each with its icon and
 # sticky notes in its colour; and the four element icons. The quarter names are on the page, not in the drawing.
-# Icons from Material Design Icons (the parts of these names): heart, light-bulb, battery-low (lacked) and star.
+# Icons from Material Design Icons (the icons of these names): heart, light-bulb, battery-low (lacked) and star.
 # The header and the element icons use the same mark for each quarter.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,random

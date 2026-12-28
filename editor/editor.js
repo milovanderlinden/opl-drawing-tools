@@ -6,7 +6,7 @@ const stage = $('#stage'), ov = $('#overlay');
 const r2 = v => Math.round(v * 100) / 100;
 const r3 = v => Math.round(v * 1000) / 1000;
 
-let cfg, names = [], parts = [];
+let cfg, names = [], icons = [], parts = [], partInfo = null, stamp = Date.now();
 let name = null, isNew = false, root = null, sel = [], hist = [], fut = [], dirty = false;
 let ink = '#154273', lastPt = null;
 
@@ -14,16 +14,20 @@ let ink = '#154273', lastPt = null;
 function status(msg, err = false) { const s = $('#status'); s.textContent = msg; s.className = err ? 'err' : ''; }
 function setDirty(d) {
   dirty = d;
-  $('#title').textContent = name ? `${KIND_SHORT[name.slice(0, 2)] || ''}: ${name}${dirty ? ' •' : ''}` : 'OPL drawing editor';
-  $('#title').title = name ? `svg/${name}.svg → static/images/${name.slice(3)}.webp` : '';
+  $('#title').textContent = name ? `${KIND_SHORT[kind()] || ''}: ${name}${dirty ? ' •' : ''}` : 'OPL drawing editor';
+  $('#title').title = !name ? '' : partInfo ? `svg/${name}.svg, used by ${usedBy(partInfo.users)}` : `svg/${name}.svg → static/images/${name.slice(3)}.webp`;
 }
+const usedBy = us => us.length ? `${us.length} drawing${us.length > 1 ? 's' : ''}: ${us.join(', ')}` : 'no drawing yet';
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 // ---------- loading ----------
-// Links in a drawing are relative to svg/ (parts/…, raster/…): in the editor they point at /svg/.
-const toEditor = s => s.replace(/href="(?!#|\/|[a-z]+:)/g, 'href="/svg/');
-const toFile = s => s.replace(/href="\/svg\//g, 'href="');
-const kind = () => (name || '').slice(0, 2);
+// Links in a drawing are relative to svg/ (icons/…, parts/…, raster/…): in the editor they point at /svg/. A link to a
+// part carries ?v=…, changed when a part is saved, so that the browser fetches the part again.
+const toEditor = s => s.replace(/href="(?!#|\/|[a-z]+:)/g, 'href="/svg/').replace(/(href="\/svg\/parts\/[\w.-]+\.svg)#/g, `$1?v=${stamp}#`);
+const toFile = s => s.replace(/(href="\/svg\/[\w.\/-]+\.svg)\?v=\d+#/g, '$1#').replace(/href="\/svg\//g, 'href="');
+const kind = () => (name || '').startsWith('parts/') ? 'part' : (name || '').slice(0, 2);
+const isPart = u => u && u.tagName === 'use' && /\/parts\//.test(u.getAttribute('href') || '');
+const partFile = u => ((u.getAttribute('href') || '').match(/\/parts\/([\w-]+)\.svg/) || [, ''])[1];
 const size = () => cfg.sizes[kind()] || cfg.sizes.pn;
 
 async function getJSON(u) { const r = await fetch(u); return r.json(); }
@@ -32,7 +36,8 @@ async function init() {
   cfg = await getJSON('/api/config');
   buildPalette();
   await refreshList();
-  parts = await getJSON('/api/parts');
+  icons = await getJSON('/api/icons');
+  buildIcons();
   buildParts();
   const h = decodeURIComponent(location.hash.slice(1));
   if (h) openDrawing(h);
@@ -40,6 +45,7 @@ async function init() {
 
 async function refreshList() {
   names = await getJSON('/api/drawings');
+  parts = await getJSON('/api/parts');
   fillList();
 }
 
@@ -51,26 +57,29 @@ const KINDS = {
   ex: 'Examples: a worked example',
   ic: 'Icons: an element icon, 240 × 240',
 };
-const KIND_SHORT = { hd: 'Header', pn: 'Panel', st: 'Stage', ex: 'Example', ic: 'Icon' };
+const KIND_SHORT = { hd: 'Header', pn: 'Panel', st: 'Stage', ex: 'Example', ic: 'Icon', part: 'Part' };
 
 let openKinds = new Set();   // the groups the user opened
 function fillList() {
   const f = $('#find').value.trim().toLowerCase();
   const l = $('#list');
   l.innerHTML = '';
-  for (const [k, label] of Object.entries(KINDS)) {
-    const ns = names.filter(n => n.startsWith(k + '_') && (!f || n.includes(f)));
+  const groups = { ...KINDS, 'parts/': 'Parts: our own compositions that drawings share' };
+  for (const [k, label] of Object.entries(groups)) {
+    const pt = k === 'parts/';
+    const ns = pt ? parts.map(p => 'parts/' + p.name).filter(n => !f || n.includes(f)) : names.filter(n => n.startsWith(k + '_') && (!f || n.includes(f)));
     if (!ns.length) continue;
     const d = document.createElement('details');
     d.dataset.k = k;
-    d.open = openKinds.has(k) || (f && ns.length <= 40) || (name && name.startsWith(k + '_') && !f && openKinds.size === 0);
-    d.innerHTML = `<summary><b>${k}_</b> ${label} <span class="n">${ns.length}</span></summary>`;
+    d.open = openKinds.has(k) || (f && ns.length <= 40) || (name && name.startsWith(pt ? k : k + '_') && !f && openKinds.size === 0);
+    d.innerHTML = `<summary><b>${pt ? k : k + '_'}</b> ${label} <span class="n">${ns.length}</span></summary>`;
     d.addEventListener('toggle', () => { if (d.open) openKinds.add(k); else openKinds.delete(k); });
     const ul = document.createElement('div');
     ul.className = 'names';
     for (const n of ns) {
       const b = document.createElement('button');
-      b.textContent = n; b.title = `svg/${n}.svg → static/images/${n.slice(3)}.webp`;
+      b.textContent = n;
+      b.title = pt ? `svg/${n}.svg, used by ${usedBy(parts.find(p => 'parts/' + p.name === n).users)}` : `svg/${n}.svg → static/images/${n.slice(3)}.webp`;
       b.classList.toggle('on', n === name);
       b.addEventListener('click', () => openDrawing(n));
       ul.appendChild(b);
@@ -94,12 +103,50 @@ $('#find').addEventListener('search', fillList);
 
 async function openDrawing(n) {
   if (dirty && !confirm('Discard the changes to ' + name + '?')) return;
+  if (n.startsWith('parts/')) return openPart(n.slice(6));
   const r = await fetch('/svg/' + encodeURIComponent(n) + '.svg');
   if (!r.ok) return status('No drawing svg/' + n + '.svg', true);
-  name = n; isNew = false; location.hash = n;
+  name = n; isNew = false; partInfo = null; location.hash = n;
   load(await r.text());
   fillList();
   status('Opened svg/' + n + '.svg');
+}
+
+// ---------- parts ----------
+// A part file holds one <symbol>. To edit it, its shapes are taken out of the symbol and shown as a drawing in the
+// symbol's viewBox; saving puts them back. Its icons are drawn in the house blue, where they take currentColor.
+async function openPart(p) {
+  const r = await fetch('/api/part?name=' + encodeURIComponent(p));
+  if (!r.ok) return status('No part svg/parts/' + p + '.svg', true);
+  const j = await r.json();
+  const doc = new DOMParser().parseFromString(j.svg, 'image/svg+xml');
+  const syms = doc.querySelectorAll('symbol'), other = [...doc.documentElement.children].filter(e => !['defs', 'symbol'].includes(e.tagName));
+  if (syms.length !== 1 || other.length) return status(`svg/parts/${p}.svg holds ${syms.length} symbols and ${other.length} other shapes: edit it by hand.`, true);
+  const sym = syms[0];
+  partInfo = { attrs: [...sym.attributes].map(a => [a.name, a.value]), users: j.users, color: doc.documentElement.getAttribute('color'), vb: doc.documentElement.getAttribute('viewBox') };
+  doc.documentElement.setAttribute('viewBox', sym.getAttribute('viewBox') || doc.documentElement.getAttribute('viewBox'));
+  if (!partInfo.color) doc.documentElement.setAttribute('color', '#154273');
+  while (sym.firstChild) sym.parentNode.insertBefore(sym.firstChild, sym);
+  sym.remove();
+  name = 'parts/' + p; isNew = false; location.hash = name;
+  load(new XMLSerializer().serializeToString(doc));
+  fillList();
+  status(`Opened the part svg/parts/${p}.svg, used by ${usedBy(j.users)}. Saving renders them again.`);
+}
+function partText() {   // the open part as its file: its shapes back in the symbol
+  const c = root.cloneNode(true), sym = document.createElementNS(NS, 'symbol');
+  for (const [a, v] of partInfo.attrs) sym.setAttribute(a, v);
+  for (const n of [...c.childNodes]) if (n.nodeType === 1 && n.tagName !== 'defs') sym.appendChild(n);
+  const after = [...c.children].filter(n => n.tagName === 'defs').at(-1);
+  if (after) after.after(sym); else c.appendChild(sym);
+  if (partInfo.vb) c.setAttribute('viewBox', partInfo.vb);
+  if (!partInfo.color) c.removeAttribute('color');
+  return new XMLSerializer().serializeToString(c).replace(/<\/symbol><\/svg>$/, '</symbol>\n</svg>\n');
+}
+function openSelPart() {
+  const u = sel.length === 1 && target(sel[0]);
+  if (!isPart(u)) return status('Select a part first.', true);
+  openDrawing('parts/' + partFile(u));
 }
 
 function load(text) {
@@ -115,17 +162,22 @@ function load(text) {
   if (g) setTimeout(() => status(`Grouped ${g} icon${g > 1 ? 's' : ''} with ${g > 1 ? 'their' : 'its'} white disc.`), 0);
   setDirty(false);
   $('#zones').hidden = kind() !== 'hd';
+  $('#partnote').hidden = kind() !== 'part';
+  if (partInfo) $('#partnote').textContent = `Part: ${name.slice(6)}. Used by ${usedBy(partInfo.users)}. Saving changes it in all of them.`;
   draw();
 }
 
-// An icon on a white disc (lib.icon_disc, disc_badge) is a shadowed white circle followed by the icon: put each such
-// pair in one group, so that they move, scale and colour together.
+// An icon on a disc is a circle followed by the icon, centred on it: the shadowed white disc of lib.icon_disc and
+// disc_badge, or the light circle of an element icon (ic_). Put each such pair in one group, so that they move, scale
+// and colour together, and the icon's size can be set with the disc following it (discProps).
 function groupDiscs() {
   let n = 0;
   const white = c => ['#fff', '#ffffff', 'white'].includes((c || '').toLowerCase());
-  for (const d of [...root.querySelectorAll('g[filter="url(#sh)"]')]) {
-    const c = d.children.length === 1 && d.children[0];
-    if (!c || c.tagName !== 'circle' || !white(c.getAttribute('fill')) || d.getAttribute('transform')) continue;
+  const discs = [...root.querySelectorAll('g[filter="url(#sh)"]')].filter(d => d.children.length === 1 && d.children[0].tagName === 'circle' && white(d.children[0].getAttribute('fill')))
+    .concat([...root.querySelectorAll('circle')].filter(c => !c.closest('g[filter]')));
+  for (const d of discs) {
+    const c = d.tagName === 'circle' ? d : d.children[0];
+    if (d.getAttribute('transform') || (d !== c && c.getAttribute('transform'))) continue;
     const icon = d.nextElementSibling;
     if (!icon || icon.tagName !== 'use' || icon.getAttribute('transform')) continue;
     const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r');
@@ -138,6 +190,75 @@ function groupDiscs() {
   }
   return n;
 }
+// The disc and icon of a selected icon on a disc: a group of a circle (in a shadow group or not) and a use.
+function discParts(g) {
+  if (!g || g.tagName !== 'g' || g.children.length !== 2 || g.getAttribute('data-gauge')) return null;
+  const [d, u] = g.children, c = d.tagName === 'circle' ? d : d.tagName === 'g' && d.children.length === 1 && d.children[0].tagName === 'circle' ? d.children[0] : null;
+  if (!c || u.tagName !== 'use' || c.getAttribute('transform') || u.getAttribute('transform') || (d !== c && d.getAttribute('transform'))) return null;
+  return { c, u };
+}
+const discOf = () => sel.length === 1 ? discParts(sel[0]) || discParts(target(sel[0])) : null;   // also in a turned group
+// The one icon, sticky or part of the selection (a use, also in a turned or shadowed group), for the Size field.
+function iconOf() {
+  if (sel.length !== 1) return null;
+  const t = target(sel[0]);
+  return t && t.tagName === 'use' && +t.getAttribute('width') > 0 && +t.getAttribute('height') > 0 ? t : null;
+}
+function discProps() {
+  const D = discOf(), u = D ? D.u : iconOf();
+  $('#discbox').hidden = !u;
+  if (!u) return;
+  if (document.activeElement !== $('#discedit')) $('#discedit').value = r2(+u.getAttribute('width'));
+  $('#discrow').hidden = !D;
+  const plain = !D && sel.length === 1 && describe(sel[0], false) === 'Icon';
+  $('#disctoggle').hidden = !(D || plain);
+  $('#ondiscsel').checked = !!D;
+  if (D) $('#discr').textContent = r2(+D.c.getAttribute('r'));
+}
+// On a disc or off it: the white disc with a shadow of lib.icon_disc (radius DISC_R for an icon DISC_W wide) put behind
+// the icon, both in one group, or the disc taken away with the group, leaving the icon where it was.
+const DISC_RATIO = 52 / 76;
+$('#ondiscsel').addEventListener('change', e => {
+  const on = e.target.checked;
+  change(() => {
+    const D = discOf();
+    if (!on) {
+      if (!D) return false;
+      const g = D.u.parentNode;
+      g.parentNode.insertBefore(D.u, g); g.remove();
+      sel = [D.u.parentNode === root ? D.u : topOf(D.u)];
+      return;
+    }
+    const u = iconOf();
+    if (D || !u || describe(sel[0], false) !== 'Icon') return false;
+    const w = +u.getAttribute('width'), h = +u.getAttribute('height');
+    const cx = +u.getAttribute('x') + w / 2, cy = +u.getAttribute('y') + h / 2;
+    const g = document.createElementNS(NS, 'g'), sh = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'circle');
+    sh.setAttribute('filter', 'url(#sh)');
+    c.setAttribute('cx', r2(cx)); c.setAttribute('cy', r2(cy)); c.setAttribute('r', r2(Math.max(w, h) * DISC_RATIO)); c.setAttribute('fill', '#fff');
+    sh.appendChild(c);
+    u.parentNode.insertBefore(g, u); g.append(sh, u);
+    if (sel[0] === u) sel = [g];
+    ensureDefs();
+  });
+  status(on ? 'The icon is on a disc.' : 'The disc is taken away.');
+});
+$('#discedit').addEventListener('change', () => {
+  const D = discOf(), u = D ? D.u : iconOf(), i = $('#discedit'), w = +i.value;
+  if (!u) return;
+  if (!isNum(i.value.trim(), i)) { status(`Size: ${numHint(i)}, please.`, true); i.value = r2(+u.getAttribute('width')); return; }
+  change(() => {
+    const w0 = +u.getAttribute('width'), h0 = +u.getAttribute('height'), f = w / w0;
+    if (f === 1) return false;
+    // around the disc's centre, or the icon's own; the numbers change, not a transform, so a shadow keeps its size
+    const cx = D ? +D.c.getAttribute('cx') : +u.getAttribute('x') + w0 / 2, cy = D ? +D.c.getAttribute('cy') : +u.getAttribute('y') + h0 / 2;
+    const ix = +u.getAttribute('x') + w0 / 2 - cx, iy = +u.getAttribute('y') + h0 / 2 - cy;   // the icon's offset from that centre
+    u.setAttribute('width', r2(w)); u.setAttribute('height', r2(h0 * f));
+    u.setAttribute('x', r2(cx + ix * f - w / 2)); u.setAttribute('y', r2(cy + iy * f - h0 * f / 2));
+    if (D) D.c.setAttribute('r', r2(+D.c.getAttribute('r') * f));
+  });
+  status(D ? `Icon ${r2(w)} wide, on a disc of radius ${r2(+D.c.getAttribute('r'))}.` : `${describe(sel[0], false)} ${r2(w)} wide.`);
+});
 
 function ensureDefs() {   // the shadow and arrow head of lib.svg, for shapes added to an older drawing
   let d = root.querySelector('defs');
@@ -290,7 +411,15 @@ function draw() {
     o += `<rect x="0" y="136" width="1600" height="728" fill="none" stroke="#76b82a" stroke-width="${2 * u}" stroke-dasharray="${8 * u} ${6 * u}" opacity=".9"/>`;
   if (kind() === 'hd' && $('#safe').checked)   // the safe square: in every crop
     o += `<rect x="420" y="170" width="760" height="660" fill="none" stroke="#ec6624" stroke-width="${2 * u}" stroke-dasharray="${8 * u} ${6 * u}" opacity=".7"/>`;
-  for (const el of sel) { const b = box(el); if (b) o += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="none" stroke="#154273" stroke-width="${u}" stroke-dasharray="${4 * u} ${3 * u}"/>`; }
+  for (const el of sel) {
+    const b = box(el);
+    if (!b) continue;
+    if (isPart(target(el)))   // a part: a lilac frame with a tab, as it is one shape here, changed only in the part itself
+      o += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="#7c5cc4" fill-opacity=".06" stroke="#7c5cc4" stroke-width="${2 * u}" stroke-dasharray="${10 * u} ${5 * u}"/>`
+         + `<rect x="${b.x}" y="${b.y - 18 * u}" width="${46 * u}" height="${16 * u}" rx="${3 * u}" fill="#7c5cc4"/>`
+         + `<path d="M${b.x + 8 * u} ${b.y - 10 * u}h${30 * u}M${b.x + 8 * u} ${b.y - 6 * u}h${20 * u}" stroke="#fff" stroke-width="${2 * u}"/>`;
+    else o += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="none" stroke="#154273" stroke-width="${u}" stroke-dasharray="${4 * u} ${3 * u}"/>`;
+  }
   const b = selBox();
   if (b) {
     const h = 9 * u, cx = b.x + b.w / 2;
@@ -320,21 +449,38 @@ $('#mid').addEventListener('change', () => { localStorage.setItem('mid', $('#mid
 $('#wide').addEventListener('change', draw);
 new ResizeObserver(() => draw()).observe(stage);
 
-const LINE = /^\s*M\s*([-\d.e]+)[ ,]+([-\d.e]+)\s*L\s*([-\d.e]+)[ ,]+([-\d.e]+)\s*$/;
-const N_ = '([-\\d.e]+)', SEP = '[ ,]+';
-const CUBIC = new RegExp(`^\\s*M\\s*${N_}${SEP}${N_}\\s*C\\s*${N_}${SEP}${N_}${SEP}${N_}${SEP}${N_}${SEP}${N_}${SEP}${N_}\\s*$`);
-// A straight line (M … L …, lib.arrow) or one Bézier curve (M … C …, lib.curve): its points in its own coordinates
-// (pts) and in the drawing's (P). A line has its two ends; a curve its start, two control points and end.
+// A path of one segment: a straight line (M … L, H or V: lib.arrow, ruled lines) or one Bézier curve (M … C: lib.curve;
+// M … Q, a quadratic one, read as the same curve in C form). Absolute or relative. Its points in its own coordinates (pts)
+// and in the drawing's (P): a line has its two ends, a curve its start, two control points and end. Editing it writes
+// it back as M … L or M … C.
+function segPts(d) {
+  const tok = (d || '').match(/[MmLlHhVvCcQq]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g);
+  if (!tok || !/^[Mm]$/.test(tok[0])) return null;
+  const num = i => (i < tok.length && !/[A-Za-z]/.test(tok[i])) ? +tok[i] : NaN;
+  const x0 = num(1), y0 = num(2), c = tok[3], rel = c && c === c.toLowerCase();
+  if (!isFinite(x0) || !isFinite(y0) || !c) return null;
+  const a = { x: x0, y: y0 }, P = (x, y) => rel ? { x: x0 + x, y: y0 + y } : { x, y };
+  const args = tok.slice(4), n = args.length, v = args.map(Number);
+  if (args.some(t => /[A-Za-z]/.test(t)) || v.some(x => !isFinite(x))) return null;   // more than one segment
+  switch (c.toUpperCase()) {
+    case 'L': return n === 2 ? { type: 'L', pts: [a, P(v[0], v[1])] } : null;
+    case 'H': return n === 1 ? { type: 'L', pts: [a, { x: rel ? x0 + v[0] : v[0], y: y0 }] } : null;
+    case 'V': return n === 1 ? { type: 'L', pts: [a, { x: x0, y: rel ? y0 + v[0] : v[0] }] } : null;
+    case 'C': return n === 6 ? { type: 'C', pts: [a, P(v[0], v[1]), P(v[2], v[3]), P(v[4], v[5])] } : null;
+    case 'Q': {
+      if (n !== 4) return null;
+      const q = P(v[0], v[1]), e = P(v[2], v[3]), k = 2 / 3;
+      return { type: 'C', pts: [a, { x: a.x + k * (q.x - a.x), y: a.y + k * (q.y - a.y) }, { x: e.x + k * (q.x - e.x), y: e.y + k * (q.y - e.y) }, e] };
+    }
+  }
+  return null;
+}
 function seg(el) {
   if (!el || el.tagName !== 'path') return null;
-  const d = el.getAttribute('d') || '';
-  let m = LINE.exec(d), type = 'L';
-  if (!m) { m = CUBIC.exec(d); type = 'C'; }
-  if (!m) return null;
-  const v = m.slice(1).map(Number), pts = [];
-  for (let i = 0; i < v.length; i += 2) pts.push({ x: v[i], y: v[i + 1] });
+  const S = segPts(el.getAttribute('d'));
+  if (!S) return null;
   const M = toRoot(el);
-  return { type, pts, P: pts.map(p => new DOMPoint(p.x, p.y).matrixTransform(M)) };
+  return { type: S.type, pts: S.pts, P: S.pts.map(p => new DOMPoint(p.x, p.y).matrixTransform(M)) };
 }
 function setSeg(el, type, pts) {
   const f = p => `${r2(p.x)} ${r2(p.y)}`;
@@ -360,7 +506,7 @@ function straighten() {
 // ---------- arrow heads ----------
 // Our head is the marker #ah of lib.AH. On a line's start it is turned round: orient="auto-start-reverse", which
 // draws a marker-end as orient="auto" does.
-const lineLike = t => t && (t.tagName === 'line' || t.tagName === 'polyline' || (t.tagName === 'path' && t.getAttribute('fill') === 'none'));
+const lineLike = t => t && (t.tagName === 'line' || t.tagName === 'polyline' || (t.tagName === 'path' && (t.getAttribute('fill') === 'none' || (segPts(t.getAttribute('d')) || {}).type === 'L')));
 const headLines = () => sel.map(target).filter(lineLike);
 function headProps() {
   const ls = headLines();
@@ -416,8 +562,12 @@ function describe(el, detail = true) {
     const n = linesOf(st[0]);
     return with_('Sticky', n ? `${n} lines` : 'blank', colourName(st[0].getAttribute('color')), stretched().includes(st[0]) && 'not 100:84');
   }
-  const disc = el.tagName === 'g' && el.querySelector('g[filter="url(#sh)"] > circle') && uses.length === 1;
-  if (disc) return with_('Icon on a disc', partName(uses[0]), colourName(uses[0].getAttribute('color')));
+  const disc = discParts(el) || discParts(t);
+  if (disc) return with_('Icon on a disc', partName(disc.u), colourName(disc.u.getAttribute('color')), `icon ${r2(+disc.u.getAttribute('width'))}, disc r ${r2(+disc.c.getAttribute('r'))}`);
+  if (isPart(t)) {
+    const p = parts.find(q => q.name === partFile(t));
+    return with_('Part', partFile(t), p && `shared by ${p.users.length} drawing${p.users.length !== 1 ? 's' : ''}`, detail && 'open it to change it');
+  }
   if (t.tagName === 'use') {
     const p = partName(t), m = p.match(/^timer-(\d+)$/);
     if (m) return with_('Timer', m[1] + ' minutes');
@@ -549,21 +699,70 @@ function handle(k, e) {
 
 // ---------- properties ----------
 // The numbers of a shape, to type in. A group that holds one shape (a card, a board) shows that shape's.
-const FIELDS = {
-  rect: [['x', 'x'], ['y', 'y'], ['width', 'w'], ['height', 'h'], ['rx', 'corner']],
-  circle: [['cx', 'x'], ['cy', 'y'], ['r', 'radius']],
-  ellipse: [['cx', 'x'], ['cy', 'y'], ['rx', 'rx'], ['ry', 'ry']],
-  use: [['x', 'x'], ['y', 'y'], ['width', 'w'], ['height', 'h']],
-  line: [['x1', 'x1'], ['y1', 'y1'], ['x2', 'x2'], ['y2', 'y2']],
-  image: [['x', 'x'], ['y', 'y'], ['width', 'w'], ['height', 'h']],
-};
 function target(el) {
   let t = el;
-  while (t && t.tagName === 'g' && t.children.length === 1 && !t.getAttribute('transform')) t = t.children[0];
+  // a group around one shape, also a turned one (lib.pencil, a sticky): that shape. Its numbers are in the group's turn.
+  while (t && t.tagName === 'g' && t.children.length === 1 && !t.hasAttribute('data-gauge')) t = t.children[0];
   return t || el;
 }
 const isBoard = el => { const t = target(el); return kind() === 'hd' && t.tagName === 'rect' && +t.getAttribute('width') >= 600 && +t.getAttribute('height') >= 400; };
-let propsFor = null;
+// ---------- properties ----------
+// The fields of the selected shape, by what it is (describe): only those that mean something for it. Positions are the
+// centre of the shape in the drawing's numbers, also inside a turned group; turning goes about that centre.
+const centreOf = el => { const b = box(el); return b ? { x: b.x + b.w / 2, y: b.y + b.h / 2 } : { x: 0, y: 0 }; };
+function moveBy(el, dx, dy) {
+  const t = target(el);
+  if (['rect', 'use', 'image'].includes(t.tagName) && toRoot(t).isIdentity) { t.setAttribute('x', r2(+t.getAttribute('x') + dx)); t.setAttribute('y', r2(+t.getAttribute('y') + dy)); }
+  else if (['circle', 'ellipse'].includes(t.tagName) && toRoot(t).isIdentity) { t.setAttribute('cx', r2(+t.getAttribute('cx') + dx)); t.setAttribute('cy', r2(+t.getAttribute('cy') + dy)); }
+  else { const v = vecLocal(el, dx, dy); setT(el, `translate(${r2(v.x)} ${r2(v.y)})`, el.getAttribute('transform')); tidy(el); }
+}
+const angleOf = el => { const m = toRoot(target(el)); return r2(Math.atan2(m.b, m.a) * 180 / Math.PI); };
+// A field: its label, its value (get), what a new value does (set), and what it takes: neg (below zero), min, max, int,
+// text (not a number), wide (a whole row).
+const F = (label, get, set, o = {}) => ({ label, get, set, ...o });
+const attrF = (t, a, label, o = {}) => F(label, () => t.getAttribute(a) ?? '', v => t.setAttribute(a, r2(+v)), o);
+const posF = el => [
+  F('x', () => r2(centreOf(el).x), v => moveBy(el, +v - centreOf(el).x, 0), { neg: 1 }),
+  F('y', () => r2(centreOf(el).y), v => moveBy(el, 0, +v - centreOf(el).y), { neg: 1 })];
+const turnF = el => F('turn °', () => angleOf(el), v => { const c = centreOf(el); setT(el, rotate(el, c, +v - angleOf(el)), el.getAttribute('transform')); tidy(el); }, { neg: 1, min: -360, max: 360 });
+const opacityF = t => F('opacity', () => t.getAttribute('opacity') ?? '', v => t.setAttribute('opacity', r2(+v)), { max: 1, empty: () => t.removeAttribute('opacity'), placeholder: '1' });
+const widthF = t => F('line width', () => t.getAttribute('stroke-width') ?? '', v => t.setAttribute('stroke-width', r2(+v)), { min: .5 });
+function endF(t, i, label) {   // the start (0) or end of a line or curve, in the drawing's numbers
+  const S = () => seg(t), at = () => { const s = S(); return s.P[i === 0 ? 0 : s.P.length - 1]; };
+  const set = (axis, v) => {
+    const s = S(), k = i === 0 ? 0 : s.pts.length - 1, p = at(), q = { x: axis === 'x' ? +v : p.x, y: axis === 'y' ? +v : p.y };
+    const l = new DOMPoint(q.x, q.y).matrixTransform(toRoot(t).inverse()), pts = s.pts.slice();
+    if (s.type === 'C') { const c = k === 0 ? 1 : 2; pts[c] = { x: pts[c].x + l.x - pts[k].x, y: pts[c].y + l.y - pts[k].y }; }   // its control point goes along
+    pts[k] = { x: l.x, y: l.y };
+    setSeg(t, s.type, pts);
+  };
+  return [F(label + ' x', () => r2(at().x), v => set('x', v), { neg: 1 }), F(label + ' y', () => r2(at().y), v => set('y', v), { neg: 1 })];
+}
+function fieldsFor(el) {
+  const t = target(el), k = describe(el, false);
+  switch (k) {
+    case 'Sticky': case 'Icon': case 'Icon on a disc': case 'Part': case 'Timer': case 'Group of stickies': case 'Group':
+      return [...posF(el), turnF(el)];
+    case 'Picture': {
+      const keep = (a, v) => { const w0 = +t.getAttribute('width'), h0 = +t.getAttribute('height'), f = +v / (a === 'width' ? w0 : h0), c = centreOf(el);
+        t.setAttribute('width', r2(w0 * f)); t.setAttribute('height', r2(h0 * f)); moveBy(el, c.x - centreOf(el).x, c.y - centreOf(el).y); };
+      return [...posF(el), F('w', () => t.getAttribute('width'), v => keep('width', v), { min: 1 }), F('h', () => t.getAttribute('height'), v => keep('height', v), { min: 1 }), turnF(el)];
+    }
+    case 'Gauge': return posF(el);
+    case 'Board': return [attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 })];
+    case 'Card': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner')];
+    case 'Rectangle': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner'), opacityF(t)];
+    case 'Circle': return [...posF(el), attrF(t, 'r', 'radius', { min: .5 }), opacityF(t)];
+    case 'Ellipse': return [...posF(el), attrF(t, 'rx', 'rx', { min: .5 }), attrF(t, 'ry', 'ry', { min: .5 }), opacityF(t)];
+    case 'Text': return posF(el);
+  }
+  if (seg(t)) return [...endF(t, 0, 'start'), ...endF(t, 1, 'end'), widthF(t), opacityF(t)];
+  if (t.tagName === 'line') return [attrF(t, 'x1', 'start x', { neg: 1 }), attrF(t, 'y1', 'start y', { neg: 1 }), attrF(t, 'x2', 'end x', { neg: 1 }), attrF(t, 'y2', 'end y', { neg: 1 }), widthF(t), opacityF(t)];
+  if (t.tagName === 'path') return [...posF(el), ...(t.getAttribute('stroke') && t.getAttribute('stroke') !== 'none' ? [widthF(t)] : []), opacityF(t),
+    F('path', () => t.getAttribute('d') || '', v => t.setAttribute('d', v), { text: 1, wide: 1 })];
+  return posF(el);
+}
+let propsFor = null, propsFields = [];
 function props() {
   const sec = $('#propsec'), box = $('#props');
   sec.hidden = !sel.length;
@@ -571,35 +770,64 @@ function props() {
   stickyProps();
   gaugeProps();
   headProps();
+  discProps();
   const S = sel.length === 1 && seg(target(sel[0]));
   $('#segbox').hidden = !S;
   if (S) { $('#curveit').hidden = S.type !== 'L'; $('#straighten').hidden = S.type !== 'C'; }
+  $('#openpart').hidden = !(sel.length === 1 && isPart(target(sel[0])));
   $('#makeboard').hidden = !sel.some(el => target(el).tagName === 'rect' && !boardLike(target(el)));
   if (sel.length !== 1) { box.innerHTML = sel.length ? `<span class="what">${sel.length} shapes</span>` : ''; propsFor = null; return; }
-  const t = target(sel[0]);
-  if (propsFor !== t) {
-    propsFor = t;
-    const fs = FIELDS[t.tagName] || [];
-    let h = `<span class="what"></span>`;
-    for (const [a, l] of fs) h += `<label for="pp-${a}">${l}</label><input id="pp-${a}" data-a="${a}" inputmode="decimal">`;
-    if (t.tagName === 'path') h += `<label for="pp-d">path</label><input id="pp-d" data-a="d" class="wide">`;
-    h += `<label for="pp-transform">transform</label><input id="pp-transform" data-a="transform" class="wide" placeholder="none">`;
-    h += `<label for="pp-opacity">opacity</label><input id="pp-opacity" data-a="opacity" inputmode="decimal" placeholder="1">`;
+  const el = sel[0], k = describe(el, false);   // build the fields again for another shape, or when it became another kind
+  if (propsFor !== el || box.dataset.kind !== k) {
+    propsFor = el; box.dataset.kind = k;
+    propsFields = fieldsFor(el);
+    let h = '<span class="what"></span>';
+    propsFields.forEach((f, n) => {
+      const o = [f.text ? '' : 'inputmode="decimal"', f.wide ? 'class="wide"' : '', f.neg ? 'data-neg="1"' : '',
+        f.min !== undefined ? `data-min="${f.min}"` : '', f.max !== undefined ? `data-max="${f.max}"` : '', f.placeholder ? `placeholder="${f.placeholder}"` : ''].join(' ');
+      h += `<label for="pp-${n}">${f.label}</label><input id="pp-${n}" data-f="${n}" ${o} autocomplete="off">`;
+    });
     box.innerHTML = h;
-    box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => setProp(t, i)));
+    box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => setField(propsFields[+i.dataset.f], i)));
   }
-  box.querySelector('.what').textContent = describe(sel[0]) + (t !== sel[0] ? ' · the numbers of its ' + t.tagName : '');
-  box.querySelectorAll('input').forEach(i => { if (document.activeElement !== i) i.value = t.getAttribute(i.dataset.a) || ''; });
+  box.querySelector('.what').textContent = describe(el);
+  box.querySelectorAll('input').forEach(i => { if (document.activeElement !== i) i.value = propsFields[+i.dataset.f].get(); });
 }
-function setProp(t, i) {
-  const a = i.dataset.a, v = i.value.trim();
-  const numeric = !['d', 'transform'].includes(a);
-  if (numeric && v !== '' && !isFinite(+v)) { status(`${a}: a number, please.`, true); i.value = t.getAttribute(a) || ''; return; }
-  change(() => {
-    if (v === '') { if (['transform', 'opacity', 'rx'].includes(a)) t.removeAttribute(a); else return false; }
-    else t.setAttribute(a, numeric ? String(r2(+v)) : v);
-  });
+function setField(f, i) {
+  const v = i.value.trim();
+  if (v === '' && f.empty) return change(() => { f.empty(); });
+  if (v === '' || (!f.text && !isNum(v, i))) { status(`${f.label}: ${f.text ? 'a value' : numHint(i)}, please.`, true); i.value = f.get(); return; }
+  change(() => { if (String(f.get()) === v) return false; f.set(v); });
 }
+
+// ---------- number fields ----------
+// Fields for numbers take only digits, a point and (where a number can be below zero) a minus sign while typing; on
+// change the value must be a number in the field's range (data-min, data-max; data-int: whole numbers).
+const POSITIVE = ['width', 'height', 'r', 'rx', 'ry', 'opacity', 'stroke-width'];
+const numField = i => i.matches('input.num, #props input[inputmode="decimal"]');
+const canBeNegative = i => i.dataset.neg === '1' || (i.dataset.a && !POSITIVE.includes(i.dataset.a));
+function isNum(v, i) {
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(v)) return false;
+  const n = +v;
+  if (i.dataset.int && !Number.isInteger(n)) return false;
+  if (i.dataset.min !== undefined && n < +i.dataset.min) return false;
+  if (i.dataset.max !== undefined && n > +i.dataset.max) return false;
+  if (!canBeNegative(i) && n < 0) return false;
+  return true;
+}
+function numHint(i) {
+  const lo = i.dataset.min ?? (canBeNegative(i) ? null : 0), hi = i.dataset.max ?? null;
+  return (i.dataset.int ? 'a whole number' : 'a number') + (lo !== null && hi !== null ? ` from ${lo} to ${hi}` : lo !== null ? ` of ${lo} or more` : '');
+}
+document.addEventListener('input', e => {
+  const i = e.target;
+  if (!(i instanceof HTMLInputElement) || !numField(i)) return;
+  let v = i.value.replace(i.dataset.int ? /[^\d-]/g : /[^\d.-]/g, '');
+  v = (canBeNegative(i) && v.startsWith('-') ? '-' : '') + v.replace(/-/g, '');
+  const dot = v.indexOf('.');
+  if (dot >= 0) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, '');
+  if (v !== i.value) { const p = i.selectionStart - (i.value.length - v.length); i.value = v; i.setSelectionRange(p, p); }
+});
 
 function centre(axis) {
   change(() => {
@@ -616,7 +844,7 @@ function centre(axis) {
     }
   });
 }
-// Stickies: svg/parts/sticky-note-blank, -two, sticky-note (three lines) and -four; our shape is 100:84.
+// Stickies: svg/icons/sticky-note-blank, -two, sticky-note (three lines) and -four; our shape is 100:84.
 const VARIANT = { 0: 'sticky-note-blank', 2: 'sticky-note-two', 3: 'sticky-note', 4: 'sticky-note-four' };
 const STICKY = /sticky-note(-blank|-two|-four)?\.svg#sticky-note(-blank|-two|-four)?/;
 const stickyOf = u => u.tagName === 'use' && STICKY.test(u.getAttribute('href') || '');
@@ -656,7 +884,9 @@ function gaugeProps() {
 }
 $('#gaugeedit').addEventListener('change', async () => {
   const g = gaugeOf(); if (!g) return;
-  const v = Math.max(0, Math.min(100, +$('#gaugeedit').value || 0));
+  const i = $('#gaugeedit');
+  if (!isNum(i.value.trim(), i)) { status(`Gauge: ${numHint(i)}, please.`, true); i.value = g.getAttribute('data-gauge'); return; }
+  const v = +i.value;
   const fill = g.querySelectorAll('path')[1], c = (fill && fill.getAttribute('stroke')) || '#76b82a';   // its colour, also after recolouring
   const q = { kind: 'gauge', x: g.getAttribute('data-x'), y: g.getAttribute('data-y'), r: g.getAttribute('data-r'), pct: v, c };
   const j = await getJSON('/api/snippet?' + new URLSearchParams(q));
@@ -771,6 +1001,7 @@ const commands = {
   makeBoard,
   standardSticky,
   curveIt,
+  openSelPart,
   straighten,
   boardSquare: () => board(740, 600),
   boardRect: () => board(1120, 600),
@@ -854,33 +1085,52 @@ const ADD = {
   gauge: () => ({ kind: 'gauge', r: r2(size().note * .9), pct: $('#gaugepct').value, c: ink === '#154273' ? '#76b82a' : ink }),
   timer: () => ({ kind: 'timer', w: size().icon * 1.2, m: $('#minutes').value }),
 };
-document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => add(ADD[b.dataset.add]())));
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+  const i = $('#gaugepct');
+  if (b.dataset.add === 'gauge' && !isNum(i.value.trim(), i)) return status(`Gauge: ${numHint(i)}, please.`, true);
+  add(ADD[b.dataset.add]());
+}));
 
-function buildParts() {
-  const box = $('#parts');
-  for (const [f, id] of parts) {
+function buildIcons() {
+  const box = $('#icons');
+  for (const [f, id] of icons) {
     const b = document.createElement('button');
     b.title = id; b.dataset.id = id;
-    b.innerHTML = `<svg viewBox="0 0 24 24"><use href="/svg/parts/${f}.svg#${id}" width="24" height="24" color="#154273"/></svg>`;
-    b.addEventListener('click', () => add({ kind: $('#ondisc').checked ? 'disc-icon' : 'part', file: f, id, w: size().icon }));
+    b.innerHTML = `<svg viewBox="0 0 24 24"><use href="/svg/icons/${f}.svg#${id}" width="24" height="24" color="#154273"/></svg>`;
+    b.addEventListener('click', () => add({ kind: $('#ondisc').checked ? 'disc-icon' : 'icon', file: f, id, w: size().icon }));
+    box.appendChild(b);
+  }
+}
+function buildParts() {   // our compositions, to add to a drawing: a third of its width
+  const box = $('#addparts');
+  box.innerHTML = '';
+  for (const p of parts) {
+    const b = document.createElement('button');
+    b.title = `${p.name}, used by ${usedBy(p.users)}`;
+    b.innerHTML = `<svg viewBox="${p.viewBox}"><use href="/svg/parts/${p.name}.svg?v=${stamp}#${p.id}"/></svg><span>${p.name}</span>`;
+    b.addEventListener('click', () => {
+      if (kind() === 'part') return status('A part goes in a drawing, not in another part.', true);
+      add({ kind: 'part', file: p.name, w: r2(root.viewBox.baseVal.width / 3) });
+    });
     box.appendChild(b);
   }
 }
 $('#pfind').addEventListener('input', e => {
   const f = e.target.value.trim().toLowerCase();
-  document.querySelectorAll('#parts button').forEach(b => { b.hidden = f && !b.dataset.id.includes(f); });
+  document.querySelectorAll('#icons button').forEach(b => { b.hidden = f && !b.dataset.id.includes(f); });
 });
 
 // ---------- saving ----------
 async function save() {
   if (!root) return;
-  const s = toFile(new XMLSerializer().serializeToString(root));
+  const s = toFile(partInfo ? partText() : new XMLSerializer().serializeToString(root));
   status('Saving…');
   const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor': '1' }, body: JSON.stringify({ name, svg: s, new: isNew }) });
   const j = await r.json();
   if (!j.ok) return status(j.error, true);
   if (isNew) { isNew = false; await refreshList(); }
   setDirty(false);
+  if (partInfo) { stamp = Date.now(); await refreshList(); buildParts(); return status(j.message); }
   status(j.message + ` See http://127.0.0.1:1111/images/${name.slice(3)}.webp`);
 }
 

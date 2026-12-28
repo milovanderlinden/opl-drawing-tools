@@ -1,6 +1,6 @@
 # Applying cricket strategies to software development (blog): the header, a cricket bat and ball, an arrow and a
 # laptop with code; the stages The team, The game plan and Getting better. Icons from Material Design Icons (the
-# parts of these names): cricket, laptop, code-tags, group, chat-bubble-empty, triangle-flag, check-circle-solid
+# icons of these names): cricket, laptop, code-tags, group, chat-bubble-empty, triangle-flag, check-circle-solid
 # and refresh. Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 D="#2b3a4a"; WOOD="#e7b765"; BALL="#c8323c"

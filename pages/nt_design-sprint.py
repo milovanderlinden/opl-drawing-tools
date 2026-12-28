@@ -1,6 +1,6 @@
 # Design Sprint: the header, five days, ideas on sticky notes, a prototype and a user who approves; the panels, the
 # five phases and a remote sprint; and a stage for each day.
-# Icons from Material Design Icons (the parts of these names): smartphone-device, user, community, chat-bubble, chat-bubble-check, map, view-grid, hammer,
+# Icons from Material Design Icons (the icons of these names): smartphone-device, user, community, chat-bubble, chat-bubble-check, map, view-grid, hammer,
 # presentation, check-circle-solid, microphone, video-camera and phone-xmark; the standard pencil; our sticky notes;
 # orange arrows at the standard widths (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

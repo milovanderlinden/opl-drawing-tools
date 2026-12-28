@@ -1,4 +1,4 @@
-# The AEIOU empathy map for printing, black and white, A4 landscape: the head in profile in the middle (svg/parts/
+# The AEIOU empathy map for printing, black and white, A4 landscape: the head in profile in the middle (svg/icons/
 # head-profile.svg, the MDI head), the five AEIOU areas around it with the icons of the AEIOU
 # Observation Framework (running, city, multi-bubble, cube and group), and boxes for pains (flash) and
 # the goal (triangle-flag). Its words are the form's: allowed_text.

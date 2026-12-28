@@ -87,7 +87,7 @@ NOTES=[(230,150,LG,['Loyal customers','in the region']),(230,355,LG,['Friendly',
 o=''.join(f'<path d="M600 350 L{x} {y}" {st(6,SOFT)}/>' for x,y,c,l in NOTES)
 o+=''.join(wnote(*n) for n in NOTES)
 w=200; h=w*1.4; cx,cy=600,350
-o+=pcard(cx,cy,w,'customer',rot=0).replace(f'<use href="parts/emoticon-happy.svg#emoticon-happy"','<use href="parts/emoticon-happy.svg#emoticon-happy" transform="translate(0 -30)"',1)
+o+=pcard(cx,cy,w,'customer',rot=0).replace(f'<use href="icons/emoticon-happy.svg#emoticon-happy"','<use href="icons/emoticon-happy.svg#emoticon-happy" transform="translate(0 -30)"',1)
 o+=words(cx,cy+78,['Customer','Satisfaction'],26,True)
 for k,(c,l) in enumerate(((LG,'Positives today'),(PK,'Challenges today'),(BL,'Hopes for the future'))):
     x=170+k*330

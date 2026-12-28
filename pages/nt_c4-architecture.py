@@ -1,7 +1,7 @@
 # C4 Architecture: the header, four nested frames for the four levels (context, containers, components, code) with
 # a magnifying glass zooming in, without words; and the stages Context, Containers, Components and Code, with the
 # names of their boxes. The example diagrams on the page are not drawn here.
-# Icons from Material Design Icons (the parts of these names): user, computer, server, smartphone-device, data-transfer-both, database-solid, user-circle, list,
+# Icons from Material Design Icons (the icons of these names): user, computer, server, smartphone-device, data-transfer-both, database-solid, user-circle, list,
 # shield-check, bank, code-brackets and search.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
@@ -56,7 +56,7 @@ def uml_named(cx,cy,w,h,label,fs=18):
 # 1 · Context: a person uses the system, which uses another system.
 o=icon('user',62,130,110,B)+named(200,130,124,112,B,'computer','System','#fff',20)+named(338,130,96,96,GREY,'server','Other','#fff',17)
 o+=rel(108,130,135,130,5)+rel(264,130,287,130,5)
-stage('c4-architecture-context',o.replace('href="parts/server.svg#server" ','href="parts/server.svg#server" fill="#9aa7b5" ',1))
+stage('c4-architecture-context',o.replace('href="icons/server.svg#server" ','href="icons/server.svg#server" fill="#9aa7b5" ',1))
 # 2 · Containers: a web app and a mobile app call the API, which uses the database.
 o=frame(30,24,340,212,"none",.9)+named(110,80,110,80,BL,'computer','Web app')+named(110,182,110,80,BL,'smartphone-device','Mobile')
 o+=named(290,80,110,80,BL,'data-transfer-both','API')+icon('database-solid',290,186,84,G)

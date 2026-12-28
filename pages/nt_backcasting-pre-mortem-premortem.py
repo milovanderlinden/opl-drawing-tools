@@ -13,7 +13,7 @@ def note(cx,cy,c):
 def grave(x,y,w):
     """The MDI grave-stone, w wide and centred at x y, in two colours: the stone grey-blue, its mound green.
     Its two parts are the icon's own paths, split where the mound's subpath starts."""
-    d=open(PARTS+'grave-stone.svg').read().split(' d="')[1].split('"')[0]
+    d=open(ICONS+'grave-stone.svg').read().split(' d="')[1].split('"')[0]
     k=d.index('M3,22'); sc=w/24
     tr=f'transform="translate({_n(x-w/2)} {_n(y-w/2)}) scale({_n(sc)})"'
     return f'<path d="{d[:k]}" fill="{STONE}" {tr}/><path d="{d[k:]}" fill="{G}" {tr}/>'

@@ -4,9 +4,12 @@
     python3 editor/serve.py            # then open http://127.0.0.1:1112
     python3 editor/serve.py 8123       # on another port
 
-Open a drawing, move, turn, scale, colour, group or delete its shapes, add stickies, arrows and parts
+Open a drawing, move, turn, scale, colour, group or delete its shapes, add stickies, arrows, icons and parts
 (drawn by lib.py, so they look as in the page scripts), and save: the editor writes svg/<name>.svg and
 renders it to the website's image with render-svg.py, as an edit by hand would.
+
+A part (svg/parts/) is one of our own compositions that several drawings link to, such as idea-pile. In a
+drawing it is one shape: open the part itself to change it, and saving it renders every drawing that uses it.
 
 The editor keeps the house rules: colours only from the palette, scaling without stretching, and no text
 tool; saving is refused when a drawing has more text than it had before.
@@ -26,7 +29,8 @@ from urllib.parse import parse_qs, unquote, urlparse
 EDITOR = os.path.dirname(os.path.abspath(__file__))
 HERE = os.path.dirname(EDITOR)
 SVG = os.path.join(HERE, "svg")
-PARTS = os.path.join(SVG, "parts")
+ICONS = os.path.join(SVG, "icons")   # icons and shapes, one symbol each (a few hold variants)
+PARTS = os.path.join(SVG, "parts")   # our own compositions, made of icons
 sys.path.insert(0, HERE)
 import lib  # noqa: E402
 
@@ -65,14 +69,50 @@ def drawings():
     return sorted(f[:-4] for f in os.listdir(SVG) if f.endswith(".svg") and NAME.match(f[:-4]))
 
 
-def parts():
-    """Every symbol in svg/parts/, as [file, id]: most files hold one symbol, a few hold variants."""
+def icons():
+    """Every symbol in svg/icons/, as [file, id]: most files hold one symbol, a few hold variants."""
     out = []
-    for f in sorted(os.listdir(PARTS)):
+    for f in sorted(os.listdir(ICONS)):
         if f.endswith(".svg"):
-            for sid in re.findall(r'<symbol id="([\w-]+)"', open(os.path.join(PARTS, f)).read()):
+            for sid in re.findall(r'<symbol id="([\w-]+)"', open(os.path.join(ICONS, f)).read()):
                 out.append([f[:-4], sid])
     return out
+
+
+def users():
+    """For each part in svg/parts/, the drawings that use it, also through another part."""
+    links = {}
+    for folder in (SVG, PARTS):
+        for f in os.listdir(folder):
+            if f.endswith(".svg"):
+                key = f[:-4] if folder == SVG else "parts/" + f[:-4]
+                links[key] = set(re.findall(r'href="parts/([\w-]+)\.svg#', open(os.path.join(folder, f)).read()))
+    def of(part, seen):
+        out = set()
+        for k, ls in links.items():
+            if part in ls and k not in seen:
+                seen.add(k)
+                out |= of(k[6:], seen) if k.startswith("parts/") else {k}
+        return out
+    return {f[:-4]: sorted(of(f[:-4], set())) for f in sorted(os.listdir(PARTS)) if f.endswith(".svg")}
+
+
+def part_list():
+    """The parts, with their size (from the symbol's viewBox) and the drawings that use them."""
+    out = []
+    for name, used in users().items():
+        m = re.search(r'<symbol id="([\w-]+)"[^>]*viewBox="([^"]+)"', open(os.path.join(PARTS, name + ".svg")).read())
+        if m:
+            out.append({"name": name, "id": m.group(1), "viewBox": m.group(2), "users": used})
+    return out
+
+
+def for_browser(name):
+    """A part as the browser gets it when a drawing links to it. Its links are written as in a drawing (icons/…),
+    which rsvg-convert reads from the drawing's folder; a browser reads them from the part's own folder, svg/parts/."""
+    s = open(os.path.join(PARTS, name)).read()
+    stamp = lambda m: f'href="../{m.group(1)}/{m.group(2)}.svg?v={int(os.stat(os.path.join(SVG, m.group(1), m.group(2) + ".svg")).st_mtime)}#'
+    return re.sub(r'href="(icons|parts)/([\w-]+)\.svg#', stamp, s)
 
 
 def num(q, key, default):
@@ -96,23 +136,31 @@ def snippet(q):
         return lib.sticky(x, y, c, round(rnd.uniform(-4, 4), 1), lines, w, w * .84)   # our shape, 100:84
     if kind == "arrow":
         return lib.arrow(round(x - w), round(y), round(x + w), round(y), c, num(q, "lw", lib.ARROW_PN))
-    if kind == "part":
-        f, sid = q.get("file", [""])[0], q.get("id", [""])[0]
-        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(PARTS, f + ".svg"))):
+    if kind == "part":   # one of our compositions, w wide, as tall as its viewBox makes it
+        f = q.get("file", [""])[0]
+        p = next((p for p in part_list() if p["name"] == f), None) if re.match(r"^[\w-]+$", f) else None
+        if not p:
             return None
-        return f'<use href="parts/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/>'
+        vb = [float(v) for v in p["viewBox"].split()]
+        h = w * vb[3] / vb[2]
+        return f'<use href="parts/{f}.svg#{p["id"]}" x="{lib._n(x - w / 2)}" y="{lib._n(y - h / 2)}" width="{lib._n(w)}" height="{lib._n(h)}"/>'
+    if kind == "icon":
+        f, sid = q.get("file", [""])[0], q.get("id", [""])[0]
+        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(ICONS, f + ".svg"))):
+            return None
+        return f'<use href="icons/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/>'
     if kind == "disc":
         f = q.get("file", ["check-circle-solid"])[0]
-        if not re.match(r"^[\w-]+$", f) or not os.path.exists(os.path.join(PARTS, f + ".svg")):
+        if not re.match(r"^[\w-]+$", f) or not os.path.exists(os.path.join(ICONS, f + ".svg")):
             return None
         return lib.disc_badge(f, x, y, w / 2, c)
     if kind == "disc-icon":   # a white disc with a shadow and an icon on it
         f, sid = q.get("file", [""])[0], q.get("id", [""])[0]
-        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(PARTS, f + ".svg"))):
+        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(ICONS, f + ".svg"))):
             return None
         r = w * lib.DISC_R / lib.DISC_W
         return (f'<g><g filter="url(#sh)"><circle cx="{lib._n(x)}" cy="{lib._n(y)}" r="{lib._n(r)}" fill="#fff"/></g>'
-                f'<use href="parts/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/></g>')
+                f'<use href="icons/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/></g>')
     if kind == "gauge":   # lib.gauge, in a group that keeps its numbers, so that the editor can draw it again
         pct = max(0.0, min(100.0, num(q, "pct", 50)))
         r = num(q, "r", 90)
@@ -133,8 +181,38 @@ def texts(s):
     return len(re.findall(r"<text\b", s))
 
 
+def symbols(s):
+    return sorted(re.findall(r'<symbol id="([\w-]+)"', s))
+
+
+def save_part(name, body):
+    """Write svg/parts/<name>.svg and render every drawing that uses it."""
+    path = os.path.join(PARTS, name + ".svg")
+    if not re.match(r"^[\w-]+$", name) or not os.path.exists(path):
+        return {"ok": False, "error": f"No part svg/parts/{name}.svg: new parts are made in lib.py or by hand."}
+    try:
+        ET.fromstring(body)
+    except ET.ParseError as e:
+        return {"ok": False, "error": f"Not valid SVG: {e}"}
+    before = open(path).read()
+    if symbols(body) != symbols(before):
+        return {"ok": False, "error": "The part must keep its symbol and id: drawings link to it."}
+    if texts(body) > texts(before):
+        return {"ok": False, "error": "The part has more text than before. Drawings take no words."}
+    open(path, "w").write(body)
+    used = users().get(name, [])
+    r = subprocess.run([sys.executable, os.path.join(HERE, "render-svg.py"), "--part", name],
+                       cwd=HERE, capture_output=True, text=True)
+    if r.returncode:
+        return {"ok": False, "error": "Saved the part, but rendering failed: " + (r.stderr or r.stdout).strip()[-400:]}
+    return {"ok": True, "message": f"Saved svg/parts/{name}.svg and rendered the {len(used)} drawing{'s' * (len(used) != 1)} that use it: "
+            + ", ".join(used) + "."}
+
+
 def save(name, body, new=False):
     """Write svg/<name>.svg and render it; the result as a dict for the editor."""
+    if name.startswith("parts/"):
+        return save_part(name[6:], body)
     if not NAME.match(name):
         return {"ok": False, "error": "Not a drawing name: it starts with hd_, pn_, st_, ex_ or ic_."}
     try:
@@ -179,16 +257,26 @@ class Handler(BaseHTTPRequestHandler):
         p, q = unquote(u.path), parse_qs(u.query)
         if p in STATIC:
             return self.file(EDITOR, *STATIC[p])
-        if p.startswith("/svg/parts/") and FILE.match(p[11:]):
-            return self.file(PARTS, p[11:], "image/svg+xml")
+        if p.startswith("/svg/icons/") and FILE.match(p[11:]):
+            return self.file(ICONS, p[11:], "image/svg+xml")
+        if p.startswith("/svg/parts/") and FILE.match(p[11:]) and os.path.isfile(os.path.join(PARTS, p[11:])):
+            return self.send(200, for_browser(p[11:]), "image/svg+xml")
+        if p == "/api/part":   # a part as it is on disk, to edit it
+            n = q.get("name", [""])[0]
+            path = os.path.join(PARTS, n + ".svg")
+            if not re.match(r"^[\w-]+$", n) or not os.path.isfile(path):
+                return self.send(404, {"error": "not found"})
+            return self.send(200, {"svg": open(path).read(), "users": users().get(n, [])})
         if p.startswith("/svg/raster/") and RASTER.match(p[12:]):   # pictures that a few drawings link to
             return self.file(os.path.join(SVG, "raster"), p[12:], "image/" + p.rsplit(".", 1)[1].replace("jpg", "jpeg"))
         if p.startswith("/svg/") and FILE.match(p[5:]):
             return self.file(SVG, p[5:], "image/svg+xml")
         if p == "/api/drawings":
             return self.send(200, drawings())
+        if p == "/api/icons":
+            return self.send(200, icons())
         if p == "/api/parts":
-            return self.send(200, parts())
+            return self.send(200, part_list())
         if p == "/api/config":
             return self.send(200, {"palette": PALETTE, "sizes": SIZES, "defs": lib.SH + lib.AH})
         if p == "/api/blank":

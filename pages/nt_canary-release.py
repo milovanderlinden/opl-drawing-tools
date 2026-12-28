@@ -2,7 +2,7 @@
 # a thick line) and a little to the new one (blue, a thin line), with a canary on the new one; and the four stages.
 # The same sizes and style as Blue Green Deployments: the router, environments, links and badges are in lib.py.
 # The share of the traffic is the width of the line, and the percentages and version numbers are written on it
-# (asked for on this page). Icons from Material Design Icons (the parts of these names): group, data-transfer-both,
+# (asked for on this page). Icons from Material Design Icons (the icons of these names): group, data-transfer-both,
 # server, download-circle-solid, undo-circle-solid and bird, the canary in yellow, the same as on Dark Launches.
 # The rollout plan example keeps its image.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

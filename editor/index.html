@@ -8,6 +8,7 @@
 <body>
 <header>
   <strong id="title">OPL drawing editor</strong>
+  <span id="partnote" hidden></span>
   <span class="tools">
     <button data-do="undo" title="Undo (Ctrl+Z)">Undo</button>
     <button data-do="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
@@ -51,13 +52,15 @@
         <label><input type="checkbox" id="headstart"> start</label>
         <label><input type="checkbox" id="headend"> end</label>
       </div>
-      <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" type="number" min="0" max="100" step="5"> %</div>
+      <div id="discbox" class="row" hidden title="The width of the icon, sticky or part, its height in proportion, around its centre; on a disc, the disc follows it and its shadow keeps its size"><label for="discedit">Size</label><input id="discedit" class="num" inputmode="decimal" data-min="4" autocomplete="off"> wide<span id="discrow"> · disc radius <span id="discr"></span></span><label id="disctoggle" title="Put the icon on our white disc with a shadow (lib.icon_disc), or take it off"><input type="checkbox" id="ondiscsel"> on a disc</label></div>
+      <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" autocomplete="off"> %</div>
       <div id="stickybox" hidden>
         <div class="grid4" title="The writing on the selected stickies">
           <button data-lines="0">Blank</button><button data-lines="2">2 lines</button><button data-lines="3">3 lines</button><button data-lines="4">4 lines</button>
         </div>
         <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre">Make 100:84</button>
       </div>
+      <button data-do="openSelPart" id="openpart" class="part" hidden title="A part is one shape in a drawing. Open it to change it: saving it changes every drawing that uses it">Open the part to change it</button>
       <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20 (lib.card)">Make board</button>
       <div class="grid2" id="boardbtns" hidden>
         <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower">Square board</button>
@@ -68,7 +71,7 @@
       <h2>Open</h2>
       <input id="find" type="search" placeholder="Filter drawings, e.g. st_event-modeling" autocomplete="off">
       <div id="list"></div>
-      <p class="hint">The file name says where an image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage, <b>ex_</b> example, <b>ic_</b> icon. The image keeps the name without it: svg/st_x.svg becomes static/images/x.webp.</p>
+      <p class="hint">The file name says where an image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage, <b>ex_</b> example, <b>ic_</b> icon. The image keeps the name without it: svg/st_x.svg becomes static/images/x.webp. <b>parts/</b> are our own compositions that drawings share: saving one renders every drawing that uses it.</p>
     </section>
     <section>
       <h2>New</h2>
@@ -93,14 +96,16 @@
         <button data-add="board" title="A header's board, behind everything">Board</button>
         <select id="board" title="The board's shape"><option value="rect">Rectangle</option><option value="square">Square</option></select>
         <button data-add="gauge" title="Our gauge (lib.gauge), filled to the percentage">Gauge</button>
-        <label class="pct" title="How far the gauge is filled"><input id="gaugepct" type="number" min="0" max="100" step="5" value="50"> %</label>
+        <label class="pct" title="How far the gauge is filled"><input id="gaugepct" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" value="50" autocomplete="off"> %</label>
         <button data-add="timer">Timer</button>
         <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
       </div>
+      <h3>Parts</h3>
+      <div id="addparts" title="Our own compositions (svg/parts/): one shape in a drawing; open the part to change it"></div>
       <h3>Icons</h3>
       <label class="hint"><input type="checkbox" id="ondisc"> on a white disc with a shadow</label>
       <input id="pfind" type="search" placeholder="Filter icons, e.g. account" autocomplete="off">
-      <div id="parts"></div>
+      <div id="icons"></div>
     </section>
   </aside>
   <div id="stage">
@@ -111,7 +116,7 @@
 <footer><span id="status">Ready.</span><span id="info"></span></footer>
 <details id="keys">
   <summary>Keys</summary>
-  <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a part inside a shape · drag on the background: select an area</p>
+  <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a shape inside a group · drag on the background: select an area · a part (lilac frame) is one shape: open it to change it</p>
   <p>Arrows: move 1 (Shift: 10; with the grid on: one grid step, Shift: 1) · G: grid on or off · C: centre lines on or off · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · line and curve points: drag them; orange dots are ends, white ones Bézier control points (Shift: 15° steps)</p>
   <p>Ctrl+Z / Ctrl+Shift+Z: undo, redo · Ctrl+D: duplicate · Del: delete · Ctrl+G, Ctrl+Shift+G: group, ungroup · Page Up/Down: raise, lower · H: mirror · R: re-roll stickies · Ctrl+A: all · Esc: none · Ctrl+S: save</p>
 </details>

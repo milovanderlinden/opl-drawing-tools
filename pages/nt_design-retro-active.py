@@ -1,6 +1,6 @@
 # Design Retro: Active: the header, the design journey on a card, with the designer and the Product Owner facing the
 # design guild; the panels, an example board and the four steps before the retro; and the four stages.
-# Icons from Material Design Icons (the parts of these names): user, thumbs-up, thumbs-down, chat-bubble, chat-bubble-question, journal, presentation, graph-up,
+# Icons from Material Design Icons (the icons of these names): user, thumbs-up, thumbs-down, chat-bubble, chat-bubble-question, journal, presentation, graph-up,
 # search, plus-circle-solid; the standard pencil; our sticky notes; orange arrows at the standard widths
 # (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

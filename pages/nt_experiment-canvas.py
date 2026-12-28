@@ -1,7 +1,7 @@
 # Experiment Canvas: the header, a small canvas; the canvas redrawn without words, with sticky notes; the four parts
 # of the hypothesis (if, by, will, because); deciding together (success, partial success, failure); and a stage for each
 # of the eight sections.
-# Icons from Material Design Icons (the parts of these names): group, flask, warning-circle-solid, clipboard-check, check-circle-solid, xmark-circle-solid,
+# Icons from Material Design Icons (the icons of these names): group, flask, warning-circle-solid, clipboard-check, check-circle-solid, xmark-circle-solid,
 # test-tube, calendar, triangle-flag, settings-filled, graph-up, heart-solid, refresh and plus-circle-solid.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

@@ -1,6 +1,6 @@
 # Fire Drills: the header, servers on fire, a flashing alarm light and a team with laptops ready to respond; the loop
 # (find, alert, talk, fixed) around a flame; the three roles; and the stages Replica, Scenarios, Schedule, Game days
-# and Learn. Icons from Material Design Icons (the parts of these names): server, fire-flame, alarm-light (the alarm in the header), group, user, laptop, search, warning-circle-solid,
+# and Learn. Icons from Material Design Icons (the icons of these names): server, fire-flame, alarm-light (the alarm in the header), group, user, laptop, search, warning-circle-solid,
 # chat-bubble, check-circle-solid, dice-five, calendar and clipboard-check.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math

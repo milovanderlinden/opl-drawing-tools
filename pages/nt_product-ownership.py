@@ -1,5 +1,5 @@
 # Product ownership (blog): the header, the product owner between the team and the users; the backlog panel, ordered by
-# value; the stages Discover, Choose, Deliver and Learn. Icons from Material Design Icons (the parts of these names):
+# value; the stages Discover, Choose, Deliver and Learn. Icons from Material Design Icons (the icons of these names):
 # package-variant-closed (the product), group, user, code-tags, heart-solid, search, question-mark, check-circle-solid.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))

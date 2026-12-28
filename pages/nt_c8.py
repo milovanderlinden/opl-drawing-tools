@@ -2,7 +2,7 @@
 # eighth and the eight-minute timer; the eight sketches with a dot per minute; how to fold the sheet; the vote; and
 # the stages Prepare, Fold, Sketch and Share and vote. The sketches are icons: smartphone-device, list,
 # view-grid, graph-up, map-pin, profile-circle, network and star; the people are the user, the pencil is
-# lib.pencil (edit-pencil) and the timer svg/parts/timer-8.svg.
+# lib.pencil (edit-pencil) and the timer svg/icons/timer-8.svg.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))

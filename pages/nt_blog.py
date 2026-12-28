@@ -65,7 +65,7 @@ import random
 rnd=random.Random(11)   # our sticky notes (lib.sticky), each placed, turned and written on at random
 for k,c in enumerate((Y,PK,BL,LG)):
     H+=sticky(round(1078+(k%2)*110+rnd.uniform(-8,8),1),round(328+(k//2)*120+rnd.uniform(-8,8),1),c,round(rnd.uniform(-8,8),1),rnd.choice((2,3,4)),96,96)
-H+=timer(1130,590,15,74)   # a 15-minute timebox (svg/parts/timer-15.svg)
+H+=timer(1130,590,15,74)   # a 15-minute timebox (svg/icons/timer-15.svg)
 header('blog-remote-facilitation-illustration',safe(H,1.25,800,470))
 
 # 6. home working space: a desk with a laptop, a plant (sprout in a pot) and a desk lamp (desk-lamp-on), a window

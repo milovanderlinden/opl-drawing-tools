@@ -1,5 +1,5 @@
 # BHAGs (Big Hairy Audacious Goals): the header, a small team at the foot of a huge mountain, a dotted path up to a
-# flag on the peak, and the moon; and the four element icons. Icons from Material Design Icons (the parts of these names): user, triangle-flag, half-moon, cloud,
+# flag on the peak, and the moon; and the four element icons. Icons from Material Design Icons (the icons of these names): user, triangle-flag, half-moon, cloud,
 # user-star, boxing-glove and refresh-circle. The mountains are drawn here as a contour; the path narrows to the top.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys

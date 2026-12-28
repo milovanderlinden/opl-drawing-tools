@@ -1,6 +1,6 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 # Dissent Cards: the header, a fan of cards (the cards-playing icon), with a person asking a question and a person in red who
-# dissents; the deal and the curious panels; and the four stages. Icons from Material Design Icons (the parts of these
+# dissents; the deal and the curious panels; and the four stages. Icons from Material Design Icons (the icons of these
 # names): user, cards-playing, chat-bubble-question (a question), comment-alert (the dissent, in red), light-bulb, and the playing
 # cards cards-playing-diamond (dark), cards-playing-heart (the red card) and cards-playing (the fan in the header, and the deck); orange arrows.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

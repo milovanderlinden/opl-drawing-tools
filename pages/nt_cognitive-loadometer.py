@@ -3,7 +3,7 @@
 # colour of its step; and the
 # stages Copy, Customise, Share and Analyse, and the results example. The scale example on the page is not drawn here.
 # Words kept, as asked (2026-12-25): the team's name and the numbers under the chart.
-# Icons from Material Design Icons (the parts of these names): emoji-satisfied, emoji, emoji-quite, emoji-really and
+# Icons from Material Design Icons (the icons of these names): emoji-satisfied, emoji, emoji-quite, emoji-really and
 # emoji-sad for the five steps, copy, send-diagonal and user; the pencil is lib.pencil.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys,math

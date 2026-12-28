@@ -1,3 +1,5 @@
+/* hidden always hides, also where a class sets display (.row, .grid2 and the other grids) */
+[hidden] { display: none !important; }
 :root { --b: #154273; --r: #ec6624; --line: #c7d3df; --soft: #8aa0b8; --bg: #f5f7f9; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -33,9 +35,9 @@ input[type=search], #newname, #list { width: 100%; padding: 4px 6px; border: 1px
 #palette button { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
 #palette button.on { box-shadow: 0 0 0 2px var(--r); }
 #palette .gap { width: 100%; height: 0; }
-#parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; margin-top: 6px; max-height: 340px; overflow-y: auto; }
-#parts button { padding: 4px; aspect-ratio: 1; }
-#parts svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+#icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 4px; margin-top: 6px; max-height: 340px; overflow-y: auto; }
+#icons button { padding: 4px; aspect-ratio: 1; }
+#icons svg { width: 100%; height: 100%; display: block; pointer-events: none; }
 #stage { position: relative; margin: 16px; min-height: 0; background: repeating-conic-gradient(#e9eef3 0 25%, #f5f7f9 0 50%) 0 0 / 20px 20px; border: 1px solid var(--line); touch-action: none; }
 #stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 #overlay { pointer-events: none; }
@@ -72,3 +74,12 @@ footer { display: flex; justify-content: space-between; gap: 12px; padding: 6px 
 #gaugebox { align-items: center; font-size: 12.5px; }
 .key.md { display: inline-block; width: 12px; height: 12px; vertical-align: middle; border: 0; background: linear-gradient(#2b8fd6,#2b8fd6) center/2px 100% no-repeat, linear-gradient(#2b8fd6,#2b8fd6) center/100% 2px no-repeat; }
 #headbox label { margin-left: 8px; }
+#addparts { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 4px; margin-top: 6px; }
+#addparts button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-color: #7c5cc4; }
+#addparts svg { width: 64px; height: 64px; pointer-events: none; }
+#addparts span { font-size: 11px; color: #7c5cc4; }
+button.part { border-color: #7c5cc4; color: #7c5cc4; width: 100%; margin-top: 6px; }
+#partnote { background: #efeafa; color: #4b3590; border: 1px solid #7c5cc4; border-radius: 6px; padding: 2px 8px; font-size: 12px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+input.num { width: 4.5em; }
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }

@@ -1,7 +1,7 @@
 # Candy or Swag: the header, a Candy card with a sweet and a Swag card with a shirt (candy and shirt), with a
 # pile of sweets and a stack of shirts below them, in many colours; the printable cards and the rules (these two keep their words,
 # which are part of the game); and the stages Control, Collaboration and Transparency: four people at a table, each
-# with a card in front of them. Icons from Material Design Icons (the parts of these names): candy, shirt, user, chat-bubble-xmark, chat-bubble, eye-solid and timer-1.
+# with a card in front of them. Icons from Material Design Icons (the icons of these names): candy, shirt, user, chat-bubble-xmark, chat-bubble, eye-solid and timer-1.
 # It also makes the download static/downloads/candy-or-swag-cards.pdf: two A4 landscape pages, the cards and a
 # facilitator sheet (svg/pdf_candy-or-swag-cards-1.svg and -2.svg).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

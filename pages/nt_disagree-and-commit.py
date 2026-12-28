@@ -1,7 +1,7 @@
 # Disagree and Commit: the header, two people who disagree (a bubble with a cross, a bubble with a tick) above one
 # orange arrow to a flag; the panels compliance versus commitment and short loops with review points; and the stages
 # Give everyone a choice, Agree a review point, Keep it short and Review and adapt.
-# Icons from Material Design Icons (the parts of these names): user, chat-bubble-xmark, chat-bubble-check,
+# Icons from Material Design Icons (the icons of these names): user, chat-bubble-xmark, chat-bubble-check,
 # chat-bubble-question, bullhorn, triangle-flag, hand-solid-5 (raised hands, without people), check-circle-solid, search, refresh and
 # graph-up. The orange arrow and green flag of the header, also in the commitment panel; the grey arrow that goes nowhere.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.

@@ -1,5 +1,5 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
-# The four areas of the obeya, Material Design Icons (the parts of these names): bullseye-arrow (strategy),
+# The four areas of the obeya, Material Design Icons (the icons of these names): bullseye-arrow (strategy),
 # chart-bar (data), heart-solid (culture); the work is a kanban of our sticky notes.
 def target(x,y,s=1): return icon('bullseye-arrow',x,y,92*s,R)
 def bars(x,y,s=1): return icon('chart-bar',x,y,92*s,G)

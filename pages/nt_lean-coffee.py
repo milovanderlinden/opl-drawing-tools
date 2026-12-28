@@ -10,7 +10,7 @@ def note(x,y,c,w=70,h=52):
     """Our sticky note (lib.sticky) w by h with its top left at x y, shifted, turned and written on at random."""
     j=w*.04
     return sticky(round(x+w/2+rnd.uniform(-j,j),1),round(y+h/2+rnd.uniform(-j,j),1),c,round(rnd.uniform(-5,5),1),rnd.choice((2,3)),w,h)
-def cup(x,y,w=220,c=B): return icon('coffee',x,y,w,c)   # a cup on a saucer (svg/parts/coffee.svg)
+def cup(x,y,w=220,c=B): return icon('coffee',x,y,w,c)   # a cup on a saucer (svg/icons/coffee.svg)
 def board(x,y,w,h,cards):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff"/></g>'
     cw=w/3
@@ -20,7 +20,7 @@ def board(x,y,w,h,cards):
 # header
 o=board(640,230,520,420,((0,0,Y),(0,1,PK),(0,2,BL),(0,3,LG),(1,0,OR),(2,0,G),(2,1,Y)))
 o+=cup(500,560)
-o+=timer(900,730,30,60)   # a 30-minute timebox, the time the page gives (svg/parts/timer-30.svg)
+o+=timer(900,730,30,60)   # a 30-minute timebox, the time the page gives (svg/icons/timer-30.svg)
 header('lean-coffee-illustration',safe(o,1.2,830,480))
 # stages
 stage('lean-coffee-write', person(110,100,1.0,SKIN[1])+note(200,60,Y,70,52)+note(280,100,PK,70,52)+note(220,140,BL,70,52))
