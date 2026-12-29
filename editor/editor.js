@@ -20,15 +20,38 @@ function setDirty(d) {
   $('#title').textContent = name ? `${KIND_SHORT[kind()] || ''}: ${pretty(name)}` : 'OPL drawing editor';
   $('#title').title = !name ? '' : partInfo ? `svg/${name}.svg, used by ${usedBy(partInfo.users)}` : `svg/${name}.svg → static/images/${name.slice(3)}.webp`;
   $('#dirtybadge').hidden = !dirty;
+  syncChrome();
 }
 const usedBy = us => us.length ? `${us.length} drawing${us.length > 1 ? 's' : ''}: ${us.join(', ')}` : 'no drawing yet';
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
+// ---------- theme ----------
+// The editor chrome is light or dark. The drawing keeps its own colours.
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const dark = theme === 'dark', b = $('#themebtn');
+  b.title = dark ? 'Light theme' : 'Dark theme';
+  b.setAttribute('aria-label', b.title);
+  b.querySelector('use').setAttribute('href', dark ? '/vendor/mdi-svg/svg/weather-sunny.svg#mdi-weather-sunny' : '/vendor/mdi-svg/svg/weather-night.svg#mdi-weather-night');
+}
+applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+$('#themebtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+  applyTheme(next);
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+  let saved = '';
+  try { saved = localStorage.getItem('theme') || ''; } catch (err) { saved = ''; }
+  if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+});
+
 // ---------- loading ----------
-// Links in a drawing are relative to svg/ (icons/…, parts/…, raster/…): in the editor they point at /svg/. A link to a
-// part carries ?v=…, changed when a part is saved, so that the browser fetches the part again.
-const toEditor = s => s.replace(/href="(?!#|\/|[a-z]+:)/g, 'href="/svg/').replace(/(href="\/svg\/parts\/[\w.-]+\.svg)#/g, `$1?v=${stamp}#`);
-const toFile = s => s.replace(/(href="\/svg\/[\w.\/-]+\.svg)\?v=\d+#/g, '$1#').replace(/href="\/svg\//g, 'href="');
+// Links in a drawing are relative to svg/ (icons/…, parts/…, raster/…, ../vendor/mdi-svg/…): in the editor they
+// point at /svg/ or /vendor/. A link to a part carries ?v=…, changed when a part is saved, so that the browser
+// fetches the part again.
+const toEditor = s => s.replace(/href="\.\.\/vendor\//g, 'href="/vendor/').replace(/href="(?!#|\/|[a-z]+:)/g, 'href="/svg/').replace(/(href="\/svg\/parts\/[\w.-]+\.svg)#/g, `$1?v=${stamp}#`);
+const toFile = s => s.replace(/(href="\/svg\/[\w.\/-]+\.svg)\?v=\d+#/g, '$1#').replace(/href="\/svg\//g, 'href="').replace(/href="\/vendor\//g, 'href="../vendor/');
 const kind = () => (name || '').startsWith('parts/') ? 'part' : (name || '').slice(0, 2);
 const isPart = u => u && u.tagName === 'use' && /\/parts\//.test(u.getAttribute('href') || '');
 const partFile = u => ((u.getAttribute('href') || '').match(/\/parts\/([\w-]+)\.svg/) || [, ''])[1];
@@ -63,10 +86,10 @@ const KINDS = {
 };
 const KIND_SHORT = { hd: 'Header', pn: 'Panel', st: 'Stage', ex: 'Example', ic: 'Icon', part: 'Part' };
 const pretty = n => (n || '').replace(/^parts\//, '').replace(/^(hd|pn|st|ex|ic)_/, '').replace(/-/g, ' ');
-const thumbSrc = n => n.startsWith('parts/') ? `/svg/parts/${n.slice(6)}.svg` : `/svg/${n}.svg`;
+const thumbSrc = n => n.startsWith('parts/') ? `/preview/parts/${n.slice(6)}.svg` : `/preview/${n}.svg`;
 const matches = (n, f) => !f || n.toLowerCase().includes(f) || pretty(n).toLowerCase().includes(f);
 
-let openKinds = new Set(['hd', 'pn', 'st', 'ex', 'ic', 'parts/']);   // the groups the user opened
+let openKinds = new Set();   // the groups the user opened; All with no search starts collapsed
 const thumbWatch = new IntersectionObserver(entries => {
   for (const e of entries) if (e.isIntersecting) {
     const img = e.target; img.src = img.dataset.src; thumbWatch.unobserve(img);
@@ -90,14 +113,10 @@ function drawingBtn(n, pt) {
   b.addEventListener('click', () => openDrawing(n));
   return b;
 }
-function fillRecent() {
-  const box = $('#recentbox'), rec = $('#recent');
+function recentNames() {
   let recent = [];
   try { recent = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) { recent = []; }
-  recent = recent.filter(n => n.startsWith('parts/') ? parts.some(p => 'parts/' + p.name === n) : names.includes(n)).slice(0, 8);
-  box.hidden = !recent.length || !!$('#find').value.trim();
-  rec.innerHTML = '';
-  for (const n of recent) rec.appendChild(drawingBtn(n, n.startsWith('parts/')));
+  return recent.filter(n => n.startsWith('parts/') ? parts.some(p => 'parts/' + p.name === n) : names.includes(n));
 }
 function remember(n) {
   let recent = [];
@@ -108,8 +127,19 @@ function fillList() {
   const f = $('#find').value.trim().toLowerCase();
   const l = $('#list');
   l.innerHTML = '';
-  fillRecent();
+  l.classList.toggle('recent', listKind === 'recent');
   document.querySelectorAll('#kinds button').forEach(b => b.classList.toggle('on', b.dataset.kind === listKind));
+  if (listKind === 'recent') {
+    const ns = recentNames().filter(n => matches(n, f));
+    const ul = document.createElement('div');
+    ul.className = 'names';
+    for (const n of ns) ul.appendChild(drawingBtn(n, n.startsWith('parts/')));
+    if (ns.length) l.appendChild(ul);
+    else l.textContent = f ? 'No drawing matches.' : 'No drawing opened yet.';
+    const on = l.querySelector('.drawing.on');
+    if (on) on.scrollIntoView({ block: 'nearest' });
+    return;
+  }
   const groups = { ...KINDS, 'parts/': 'Parts: our own compositions that drawings share' };
   const flat = !!(f || listKind);
   for (const [k, label] of Object.entries(groups)) {
@@ -137,10 +167,11 @@ function fillList() {
     on.scrollIntoView({ block: 'nearest' });
   }
 }
-$('#find').addEventListener('input', fillList);
+function collapseAll() { if (listKind === '' && !$('#find').value.trim()) openKinds.clear(); }
+$('#find').addEventListener('input', () => { collapseAll(); fillList(); });
 $('#find').addEventListener('keydown', e => { const b = $('#list .drawing'); if (e.key === 'Enter' && b) openDrawing(b.dataset.name); });
-$('#find').addEventListener('search', fillList);
-document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { listKind = b.dataset.kind; fillList(); }));
+$('#find').addEventListener('search', () => { collapseAll(); fillList(); });
+document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { listKind = b.dataset.kind; collapseAll(); fillList(); }));
 
 async function openDrawing(n) {
   if (dirty && !confirm('Discard the changes to ' + name + '?')) return;
@@ -157,24 +188,27 @@ async function openDrawing(n) {
 // ---------- parts ----------
 // A part file holds one <symbol>. To edit it, its shapes are taken out of the symbol and shown as a drawing in the
 // symbol's viewBox; saving puts them back. Its icons are drawn in the house blue, where they take currentColor.
-async function openPart(p) {
-  const r = await fetch('/api/part?name=' + encodeURIComponent(p));
-  if (!r.ok) return status('No part svg/parts/' + p + '.svg', true);
-  const j = await r.json();
-  const doc = new DOMParser().parseFromString(j.svg, 'image/svg+xml');
+function showPart(p, svg, users, fresh) {   // unwrap the one symbol, so the part edits as a drawing
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
   const syms = doc.querySelectorAll('symbol'), other = [...doc.documentElement.children].filter(e => !['defs', 'symbol'].includes(e.tagName));
   if (syms.length !== 1 || other.length) return status(`svg/parts/${p}.svg holds ${syms.length} symbols and ${other.length} other shapes: edit it by hand.`, true);
   const sym = syms[0];
-  partInfo = { attrs: [...sym.attributes].map(a => [a.name, a.value]), users: j.users, color: doc.documentElement.getAttribute('color'), vb: doc.documentElement.getAttribute('viewBox') };
+  partInfo = { attrs: [...sym.attributes].map(a => [a.name, a.value]), users, color: doc.documentElement.getAttribute('color'), vb: doc.documentElement.getAttribute('viewBox') };
   doc.documentElement.setAttribute('viewBox', sym.getAttribute('viewBox') || doc.documentElement.getAttribute('viewBox'));
   if (!partInfo.color) doc.documentElement.setAttribute('color', '#154273');
   while (sym.firstChild) sym.parentNode.insertBefore(sym.firstChild, sym);
   sym.remove();
-  name = 'parts/' + p; isNew = false; location.hash = name;
+  name = 'parts/' + p; isNew = !!fresh; location.hash = name;
   load(new XMLSerializer().serializeToString(doc));
   remember(name);
   fillList();
-  status(`Opened the part svg/parts/${p}.svg, used by ${usedBy(j.users)}. Saving renders them again.`);
+  status(fresh ? `New part parts/${p}: save it to create svg/parts/${p}.svg` : `Opened the part svg/parts/${p}.svg, used by ${usedBy(users)}. Saving renders them again.`);
+}
+async function openPart(p) {
+  const r = await fetch('/api/part?name=' + encodeURIComponent(p));
+  if (!r.ok) return status('No part svg/parts/' + p + '.svg', true);
+  const j = await r.json();
+  showPart(p, j.svg, j.users, false);
 }
 function partText() {   // the open part as its file: its shapes back in the symbol
   const c = root.cloneNode(true), sym = document.createElementNS(NS, 'symbol');
@@ -263,6 +297,7 @@ function discProps() {
 }
 // On a disc or off it: the white disc with a shadow of lib.icon_disc (radius DISC_R for an icon DISC_W wide) put behind
 // the icon, both in one group, or the disc taken away with the group, leaving the icon where it was.
+// The icon's own transform moves onto that group, so a moved, turned or scaled icon keeps the disc on its centre.
 const DISC_RATIO = 52 / 76;
 $('#ondiscsel').addEventListener('change', e => {
   const on = e.target.checked;
@@ -271,7 +306,10 @@ $('#ondiscsel').addEventListener('change', e => {
     if (!on) {
       if (!D) return false;
       const g = D.u.parentNode;
+      const tr = [g.getAttribute('transform'), D.u.getAttribute('transform')].filter(Boolean).join(' ');
+      if (tr) D.u.setAttribute('transform', tr);
       g.parentNode.insertBefore(D.u, g); g.remove();
+      tidy(D.u);
       sel = [D.u.parentNode === root ? D.u : topOf(D.u)];
       return;
     }
@@ -284,6 +322,8 @@ $('#ondiscsel').addEventListener('change', e => {
     c.setAttribute('cx', r2(cx)); c.setAttribute('cy', r2(cy)); c.setAttribute('r', r2(Math.max(w, h) * DISC_RATIO)); c.setAttribute('fill', '#fff');
     sh.appendChild(c);
     u.parentNode.insertBefore(g, u); g.append(sh, u);
+    const tr = u.getAttribute('transform');
+    if (tr) { g.setAttribute('transform', tr); u.removeAttribute('transform'); }
     if (sel[0] === u) sel = [g];
     ensureDefs();
   });
@@ -313,22 +353,48 @@ function ensureDefs() {   // the shadow and arrow head of lib.svg, for shapes ad
   for (const n of tmp.documentElement.children) if (!root.querySelector('#' + n.id)) d.appendChild(document.importNode(n, true));
 }
 
-$('#newkind').addEventListener('change', () => { $('#newboardrow').hidden = $('#newkind').value !== 'hd'; });
-$('#newboardrow').hidden = $('#newkind').value !== 'hd';
-function openNew() { $('#newdlg').showModal(); $('#newname').focus(); }
+const NEW_HINT = {
+  hd: 'a header named <b>my-practice-flow</b> becomes <b>hd_my-practice-flow</b>',
+  pn: 'a panel named <b>my-practice-flow</b> becomes <b>pn_my-practice-flow</b>',
+  st: 'a stage named <b>my-practice-flow</b> becomes <b>st_my-practice-flow</b>',
+  ex: 'an example named <b>my-practice-flow</b> becomes <b>ex_my-practice-flow</b>',
+  ic: 'an icon named <b>my-practice-flow</b> becomes <b>ic_my-practice-flow</b>',
+};
+function syncNewKind() {
+  const k = $('#newkind').value, part = k === 'part';
+  $('#newboardrow').hidden = k !== 'hd';
+  $('#newnamelabel').textContent = part ? 'Part name' : 'Image name';
+  $('#newname').title = part ? 'The file and the symbol: drawings link to that name' : 'Without the prefix: the editor adds it';
+  $('#newname').placeholder = part ? 'e.g. idea-pile' : 'e.g. my-practice-flow';
+  $('#newhint').innerHTML = part
+    ? 'The name is the file and the symbol, so <b>idea-pile</b> becomes <b>svg/parts/idea-pile.svg</b>, and a drawing links to <b>#idea-pile</b>.'
+    : 'The editor adds the prefix, so ' + (NEW_HINT[k] || NEW_HINT.pn) + '.';
+}
+$('#newkind').addEventListener('change', syncNewKind);
+syncNewKind();
+function openNew() {
+  const k = listKind === 'parts/' ? 'part' : listKind;
+  if (k in NEW_HINT || k === 'part') $('#newkind').value = k;
+  syncNewKind();
+  $('#newdlg').showModal();
+  $('#newname').focus();
+}
 $('#newbtn').addEventListener('click', openNew);
 $('#welcomenew').addEventListener('click', openNew);
 $('#welcomefind').addEventListener('click', () => { $('#find').focus(); $('#find').select(); });
 $('#newcancel').addEventListener('click', () => $('#newdlg').close());
 $('#newgo').addEventListener('click', async () => {
-  const k = $('#newkind').value, base = $('#newname').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
-  if (!base) return status('Give the new drawing an image name.', true);
-  const n = k + '_' + base;
-  if (names.includes(n)) return status(n + ' exists already: open it from the list.', true);
+  const k = $('#newkind').value, part = k === 'part';
+  const base = $('#newname').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
+  if (!base) return status(part ? 'Give the new part a name.' : 'Give the new drawing an image name.', true);
+  const n = part ? 'parts/' + base : k + '_' + base;
+  if (part ? parts.some(p => p.name === base) : names.includes(n)) return status(n + ' exists already: open it from the list.', true);
   if (dirty && !confirm('Discard the changes to ' + name + '?')) return;
-  const j = await getJSON('/api/blank?kind=' + k + (k === 'hd' ? '&board=' + $('#newboard').value : ''));
-  name = n; isNew = true; location.hash = n;
+  const j = await getJSON('/api/blank?kind=' + encodeURIComponent(k) + (k === 'hd' ? '&board=' + encodeURIComponent($('#newboard').value) : '') + (part ? '&name=' + encodeURIComponent(base) : ''));
+  if (!j.svg) return status(j.error || 'Could not start that drawing.', true);
   $('#newdlg').close();
+  if (part) return showPart(base, j.svg, [], true);
+  name = n; isNew = true; partInfo = null; location.hash = n;
   load(j.svg); setDirty(true);
   remember(n);
   status('New drawing ' + n + ': save it to create svg/' + n + '.svg');
@@ -606,7 +672,8 @@ const COLOUR_NAMES = { '#154273': 'dark blue', '#ec6624': 'orange', '#76b82a': '
   '#8fd3f4': 'light blue', '#f7a8b8': 'pink', '#b8e08a': 'light green', '#ffb489': 'light orange', '#ffffff': 'white',
   '#8aa0b8': 'soft grey', '#c7d3df': 'light grey', '#5d7a99': 'skin', '#8aa2bb': 'skin', '#3f5f80': 'skin', '#7d93ab': 'skin' };
 const colourName = c => c ? (COLOUR_NAMES[norm(c)] || norm(c)) : '';
-const partName = u => ((u.getAttribute('href') || '').match(/#([\w-]+)/) || [, ''])[1];
+const partName = u => ((u.getAttribute('href') || '').match(/#([\w-]+)/) || [, ''])[1].replace(/^mdi-/, '');
+const iconPaint = u => u.getAttribute('color') || u.getAttribute('fill');
 function describe(el, detail = true) {
   const t = target(el), uses = [el, ...el.querySelectorAll('use')].filter(n => n.tagName === 'use');
   const with_ = (k, ...d) => detail ? [k, ...d.filter(Boolean)].join(', ') : k;
@@ -618,7 +685,7 @@ function describe(el, detail = true) {
     return with_('Sticky', n ? `${n} lines` : 'blank', colourName(st[0].getAttribute('color')), stretched().includes(st[0]) && 'not 100:84');
   }
   const disc = discParts(el) || discParts(t);
-  if (disc) return with_('Icon on a disc', partName(disc.u), colourName(disc.u.getAttribute('color')), `icon ${r2(+disc.u.getAttribute('width'))}, disc r ${r2(+disc.c.getAttribute('r'))}`);
+  if (disc) return with_('Icon on a disc', partName(disc.u), colourName(iconPaint(disc.u)), `icon ${r2(+disc.u.getAttribute('width'))}, disc r ${r2(+disc.c.getAttribute('r'))}`);
   if (isPart(t)) {
     const p = parts.find(q => q.name === partFile(t));
     return with_('Part', partFile(t), p && `shared by ${p.users.length} drawing${p.users.length !== 1 ? 's' : ''}`, detail && 'open it to change it');
@@ -626,7 +693,7 @@ function describe(el, detail = true) {
   if (t.tagName === 'use') {
     const p = partName(t), m = p.match(/^timer-(\d+)$/);
     if (m) return with_('Timer', m[1] + ' minutes');
-    return with_('Icon', p, colourName(t.getAttribute('color')));
+    return with_('Icon', p, colourName(iconPaint(t)));
   }
   if (t.tagName === 'rect') {
     if (boardLike(t) && isBoard(el)) {
@@ -795,7 +862,21 @@ function endF(t, i, label) {   // the start (0) or end of a line or curve, in th
   };
   return [F(label + ' x', () => r2(at().x), v => set('x', v), { neg: 1 }), F(label + ' y', () => r2(at().y), v => set('y', v), { neg: 1 })];
 }
+const wordsF = (t, label = 'words') => F(label, () => t.textContent, v => { t.textContent = v; }, { text: 1, wide: 1, empty: () => { t.textContent = ''; } });
+const sizeF = (t, label = 'size') => F(label, () => t.getAttribute('font-size') ?? '', v => t.setAttribute('font-size', r2(+v)), { min: 1 });
+// Text that belongs to the selected shape, such as the lines on a sticky: click selects the shape, and these fields change the words.
+function textFields(el) {
+  if (target(el).tagName === 'text') return [];
+  const ts = [...el.querySelectorAll('text')];
+  return ts.flatMap((t, i) => {
+    const n = ts.length > 1 ? ` ${i + 1}` : '';
+    return [wordsF(t, 'words' + n), sizeF(t, 'size' + n)];
+  });
+}
 function fieldsFor(el) {
+  return [...textFields(el), ...shapeFields(el)];
+}
+function shapeFields(el) {
   const t = target(el), k = describe(el, false);
   switch (k) {
     case 'Sticky': case 'Icon': case 'Icon on a disc': case 'Part': case 'Timer': case 'Group of stickies': case 'Group':
@@ -811,7 +892,7 @@ function fieldsFor(el) {
     case 'Rectangle': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner'), opacityF(t)];
     case 'Circle': return [...posF(el), attrF(t, 'r', 'radius', { min: .5 }), opacityF(t)];
     case 'Ellipse': return [...posF(el), attrF(t, 'rx', 'rx', { min: .5 }), attrF(t, 'ry', 'ry', { min: .5 }), opacityF(t)];
-    case 'Text': return posF(el);
+    case 'Text': return [wordsF(t), sizeF(t), ...posF(el)];
   }
   if (seg(t)) return [...endF(t, 0, 'start'), ...endF(t, 1, 'end'), widthF(t), opacityF(t)];
   if (t.tagName === 'line') return [attrF(t, 'x1', 'start x', { neg: 1 }), attrF(t, 'y1', 'start y', { neg: 1 }), attrF(t, 'x2', 'end x', { neg: 1 }), attrF(t, 'y2', 'end y', { neg: 1 }), widthF(t), opacityF(t)];
@@ -1149,6 +1230,7 @@ const ADD = {
   board: () => ({ kind: 'board', board: $('#board').value }),
   gauge: () => ({ kind: 'gauge', r: r2(size().note * .9), pct: $('#gaugepct').value, c: ink === '#154273' ? '#76b82a' : ink }),
   timer: () => ({ kind: 'timer', w: size().icon * 1.2, m: $('#minutes').value }),
+  text: () => ({ kind: 'text', text: 'Text', fs: r2(size().note * .28) }),
 };
 document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
   const i = $('#gaugepct');
@@ -1156,13 +1238,21 @@ document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click',
   add(ADD[b.dataset.add]());
 }));
 
+const iconWatch = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    const svg = e.target;
+    svg.innerHTML = `<use href="${svg.dataset.href}" width="24" height="24" fill="currentColor"/>`;
+    iconWatch.unobserve(svg);
+  }
+}, { root: $('#inspector'), rootMargin: '80px' });
 function buildIcons() {
   const box = $('#icons');
-  for (const [f, id] of icons) {
+  for (const [f, id, href] of icons) {
     const b = document.createElement('button');
     b.title = id; b.dataset.id = id;
-    b.innerHTML = `<svg viewBox="0 0 24 24"><use href="/svg/icons/${f}.svg#${id}" width="24" height="24" color="#154273"/></svg><span></span>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24" data-href="${href}"></svg><span></span>`;
     b.querySelector('span').textContent = id;
+    iconWatch.observe(b.querySelector('svg'));
     b.addEventListener('click', () => add({ kind: $('#ondisc').checked ? 'disc-icon' : 'icon', file: f, id, w: size().icon }));
     box.appendChild(b);
   }
@@ -1252,13 +1342,12 @@ function pasteClip() {
     redrawUses(els);
   });
   sessionStorage.setItem('opl-clip', JSON.stringify(clip));
-  const before = (saved.match(/<text\b/g) || []).length, now = (snapshot().match(/<text\b/g) || []).length;
-  status(now > before ? 'Pasted. This drawing now has more text than it had: saving will be refused.' : 'Pasted. Drag the shapes into place.', now > before);
+  status('Pasted. Drag the shapes into place.');
 }
 
 // ---------- saving ----------
 async function save() {
-  if (!root) return;
+  if (!root || !dirty) return;
   const s = toFile(partInfo ? partText() : new XMLSerializer().serializeToString(root));
   status('Saving…');
   const r = await fetch('/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Editor': '1' }, body: JSON.stringify({ name, svg: s, new: isNew }) });
@@ -1361,7 +1450,7 @@ function fillLayers() {
 function syncChrome() {
   const has = !!root, hasSel = sel.length > 0;
   const dis = {
-    undo: !hist.length, redo: !fut.length, save: !has,
+    undo: !hist.length, redo: !fut.length, save: !dirty,
     dup: !hasSel, copy: !has || !items().length, paste: !has || !clip || !clip.nodes || !clip.nodes.length,
     del: !hasSel, group: sel.length < 2,
     ungroup: !sel.some(el => el.tagName === 'g'),

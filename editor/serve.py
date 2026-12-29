@@ -11,8 +11,9 @@ renders it to the website's image with render-svg.py, as an edit by hand would.
 A part (svg/parts/) is one of our own compositions that several drawings link to, such as idea-pile. In a
 drawing it is one shape: open the part itself to change it, and saving it renders every drawing that uses it.
 
-The editor keeps the house rules: colours only from the palette, scaling without stretching, and no text
-tool; saving is refused when a drawing has more text than it had before.
+The editor keeps the house rules: colours only from the palette, and scaling without stretching.
+Text can be added and edited: select it and change its words under Properties.
+The icon gallery includes every Material Design Icon in vendor/mdi-svg. A drawing links to that submodule; svg/icons/ keeps our own icons.
 It only listens on 127.0.0.1, and only reads and writes files in svg/.
 """
 
@@ -70,12 +71,17 @@ def drawings():
 
 
 def icons():
-    """Every symbol in svg/icons/, as [file, id]: most files hold one symbol, a few hold variants."""
-    out = []
+    """Every symbol in svg/icons/, and every MDI icon that is not already one of those files, as [file, id, href]."""
+    out, have = [], set()
     for f in sorted(os.listdir(ICONS)):
         if f.endswith(".svg"):
+            have.add(f[:-4])
             for sid in re.findall(r'<symbol id="([\w-]+)"', open(os.path.join(ICONS, f)).read()):
-                out.append([f[:-4], sid])
+                out.append([f[:-4], sid, f"/svg/icons/{f[:-4]}.svg#{sid}"])
+    for name in lib.mdi_names():
+        if name not in have:
+            out.append([name, name, f"/vendor/mdi-svg/svg/{name}.svg#mdi-{name}"])
+    out.sort(key=lambda pair: pair[1])
     return out
 
 
@@ -107,12 +113,48 @@ def part_list():
     return out
 
 
+def embedded(s):
+    """The SVG with its linked icons and parts copied in, so a preview draws them. A browser does not load those
+    links when the SVG is shown as an image."""
+    if "<defs>" not in s:
+        s = re.sub(r"(<svg\b[^>]*>)", r"\1<defs></defs>", s, count=1)
+    try:
+        return lib.embed_parts(s)
+    except (OSError, AttributeError):
+        return s
+
+
+def drawing_preview(name):
+    return embedded(open(os.path.join(SVG, name + ".svg")).read())
+
+
+def part_preview(name):
+    """A part file holds one symbol and nothing that draws it. The preview draws that symbol, with its icons copied in."""
+    raw = open(os.path.join(PARTS, name + ".svg")).read()
+    sid = re.search(r'<symbol id="([\w-]+)"', raw)
+    s = embedded(raw)
+    root = re.search(r"<svg\b([^>]*)>", s)
+    sym = sid and re.search(rf'<symbol\b([^>]*\bid="{sid.group(1)}"[^>]*)>(.*?)</symbol>', s, re.S)
+    if not sym:
+        return s
+    vb = re.search(r'viewBox="([^"]+)"', sym.group(1)) or re.search(r'viewBox="([^"]+)"', root.group(1) if root else "")
+    defs = re.search(r"<defs\b[^>]*>.*?</defs>", s, re.S)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb.group(1) if vb else "0 0 100 100"}">'
+            f'{defs.group(0) if defs else ""}{sym.group(2)}</svg>')
+
+
 def for_browser(name):
-    """A part as the browser gets it when a drawing links to it. Its links are written as in a drawing (icons/…),
-    which rsvg-convert reads from the drawing's folder; a browser reads them from the part's own folder, svg/parts/."""
+    """A part as the browser gets it when a drawing links to it. Its links are written as in a drawing (icons/…,
+    ../vendor/mdi-svg/…), which rsvg-convert reads from the drawing's folder; a browser reads them from the
+    part's own folder, svg/parts/."""
     s = open(os.path.join(PARTS, name)).read()
     stamp = lambda m: f'href="../{m.group(1)}/{m.group(2)}.svg?v={int(os.stat(os.path.join(SVG, m.group(1), m.group(2) + ".svg")).st_mtime)}#'
-    return re.sub(r'href="(icons|parts)/([\w-]+)\.svg#', stamp, s)
+    s = re.sub(r'href="(icons|parts)/([\w-]+)\.svg#', stamp, s)
+    def mdi(m):
+        path = os.path.join(HERE, "vendor", "mdi-svg", "svg", m.group(1) + ".svg")
+        when = int(os.stat(path).st_mtime) if os.path.isfile(path) else 0
+        return f'href="../../vendor/mdi-svg/svg/{m.group(1)}.svg?v={when}#'
+    return re.sub(r'href="\.\./vendor/mdi-svg/svg/([\w-]+)\.svg#', mdi, s)
 
 
 def num(q, key, default):
@@ -120,6 +162,18 @@ def num(q, key, default):
         return float(q.get(key, [default])[0])
     except ValueError:
         return float(default)
+
+
+def icon_use(f, sid, x, y, w, c):
+    """A link to a house icon or an MDI icon, for a snippet the editor adds."""
+    if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid)):
+        return None
+    href = lib.icon_href(f, sid)
+    if not href:
+        return None
+    paint = f'color="{c}"' if lib.house_icon(f) else f'fill="{c}"'
+    disc = '' if lib.house_icon(f) else lib.cutout_disc(f, x, y, w, w)
+    return f'{disc}<use href="{href}" x="{lib._n(x)}" y="{lib._n(y)}" width="{lib._n(w)}" height="{lib._n(w)}" {paint}/>'
 
 
 def snippet(q):
@@ -146,21 +200,21 @@ def snippet(q):
         return f'<use href="parts/{f}.svg#{p["id"]}" x="{lib._n(x - w / 2)}" y="{lib._n(y - h / 2)}" width="{lib._n(w)}" height="{lib._n(h)}"/>'
     if kind == "icon":
         f, sid = q.get("file", [""])[0], q.get("id", [""])[0]
-        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(ICONS, f + ".svg"))):
-            return None
-        return f'<use href="icons/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/>'
+        use = icon_use(f, sid, x - w / 2, y - w / 2, w, c)
+        return use
     if kind == "disc":
         f = q.get("file", ["check-circle-solid"])[0]
-        if not re.match(r"^[\w-]+$", f) or not os.path.exists(os.path.join(ICONS, f + ".svg")):
+        if not re.match(r"^[\w-]+$", f) or not lib.icon_href(f):
             return None
         return lib.disc_badge(f, x, y, w / 2, c)
     if kind == "disc-icon":   # a white disc with a shadow and an icon on it
         f, sid = q.get("file", [""])[0], q.get("id", [""])[0]
-        if not (re.match(r"^[\w-]+$", f) and re.match(r"^[\w-]+$", sid) and os.path.exists(os.path.join(ICONS, f + ".svg"))):
+        use = icon_use(f, sid, x - w / 2, y - w / 2, w, c)
+        if not use:
             return None
         r = w * lib.DISC_R / lib.DISC_W
         return (f'<g><g filter="url(#sh)"><circle cx="{lib._n(x)}" cy="{lib._n(y)}" r="{lib._n(r)}" fill="#fff"/></g>'
-                f'<use href="icons/{f}.svg#{sid}" x="{lib._n(x - w / 2)}" y="{lib._n(y - w / 2)}" width="{lib._n(w)}" height="{lib._n(w)}" color="{c}"/></g>')
+                f'{use}</g>')
     if kind == "gauge":   # lib.gauge, in a group that keeps its numbers, so that the editor can draw it again
         pct = max(0.0, min(100.0, num(q, "pct", 50)))
         r = num(q, "r", 90)
@@ -174,37 +228,52 @@ def snippet(q):
     if kind == "timer":
         m = int(num(q, "m", 5))
         return lib.timer(x, y, m if m in (1, 2, 5, 8, 10, 15, 25, 30, 60) else 5, w / 2)
+    if kind == "text":
+        s = q.get("text", ["Text"])[0].replace("<", "&lt;").replace(">", "&gt;")
+        fs = max(1.0, num(q, "fs", 28))
+        return lib.allowed_text(x, y + fs * .35, s, fs, c)
     return None
-
-
-def texts(s):
-    return len(re.findall(r"<text\b", s))
 
 
 def symbols(s):
     return sorted(re.findall(r'<symbol id="([\w-]+)"', s))
 
 
-def save_part(name, body):
-    """Write svg/parts/<name>.svg and render every drawing that uses it."""
+def blank_part(name):
+    """A new part: one empty symbol, named as the file, that drawings will link to."""
+    vb = "0 0 640 640"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="{vb}">'
+            f'<defs>{lib.SH}{lib.AH}</defs><symbol id="{name}" viewBox="{vb}" overflow="visible"></symbol></svg>')
+
+
+def save_part(name, body, new=False):
+    """Write svg/parts/<name>.svg and render every drawing that uses it. A new part may be written once."""
     path = os.path.join(PARTS, name + ".svg")
-    if not re.match(r"^[\w-]+$", name) or not os.path.exists(path):
-        return {"ok": False, "error": f"No part svg/parts/{name}.svg: new parts are made in lib.py or by hand."}
+    if not re.match(r"^[\w-]+$", name):
+        return {"ok": False, "error": "Not a part name: letters, digits and hyphens."}
+    exists = os.path.exists(path)
+    if new and exists:
+        return {"ok": False, "error": f"svg/parts/{name}.svg exists already: open it, or choose another name."}
+    if not new and not exists:
+        return {"ok": False, "error": f"No part svg/parts/{name}.svg."}
     try:
         ET.fromstring(body)
     except ET.ParseError as e:
         return {"ok": False, "error": f"Not valid SVG: {e}"}
-    before = open(path).read()
-    if symbols(body) != symbols(before):
+    before = open(path).read() if exists else ""
+    ids = symbols(body)
+    if exists and ids != symbols(before):
         return {"ok": False, "error": "The part must keep its symbol and id: drawings link to it."}
-    if texts(body) > texts(before):
-        return {"ok": False, "error": "The part has more text than before. Drawings take no words."}
+    if not exists and ids != [name]:
+        return {"ok": False, "error": "A new part keeps one symbol, named as the part: drawings link to it."}
     open(path, "w").write(body)
     used = users().get(name, [])
     r = subprocess.run([sys.executable, os.path.join(HERE, "render-svg.py"), "--part", name],
                        cwd=HERE, capture_output=True, text=True)
     if r.returncode:
         return {"ok": False, "error": "Saved the part, but rendering failed: " + render_error(r)}
+    if not used:
+        return {"ok": True, "message": f"Saved svg/parts/{name}.svg."}
     return {"ok": True, "message": f"Saved svg/parts/{name}.svg and rendered the {len(used)} drawing{'s' * (len(used) != 1)} that use it: "
             + ", ".join(used) + "."}
 
@@ -212,7 +281,7 @@ def save_part(name, body):
 def save(name, body, new=False):
     """Write svg/<name>.svg and render it; the result as a dict for the editor."""
     if name.startswith("parts/"):
-        return save_part(name[6:], body)
+        return save_part(name[6:], body, new)
     if not NAME.match(name):
         return {"ok": False, "error": "Not a drawing name: it starts with hd_, pn_, st_, ex_ or ic_."}
     try:
@@ -222,9 +291,6 @@ def save(name, body, new=False):
     path = os.path.join(SVG, name + ".svg")
     if new and os.path.exists(path):
         return {"ok": False, "error": f"svg/{name}.svg exists already: open it, or choose another name."}
-    before = open(path).read() if os.path.exists(path) else ""
-    if texts(body) > texts(before):
-        return {"ok": False, "error": "The drawing has more text than before. Drawings take no words (lib.allowed_text is the one way past)."}
     open(path, "w").write(body)
     r = subprocess.run([sys.executable, os.path.join(HERE, "render-svg.py"), name],
                        cwd=HERE, capture_output=True, text=True)
@@ -266,6 +332,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.file(EDITOR, *STATIC[p])
         if p.startswith("/svg/icons/") and FILE.match(p[11:]):
             return self.file(ICONS, p[11:], "image/svg+xml")
+        if p.startswith("/vendor/mdi-svg/svg/") and FILE.match(p[20:]):
+            return self.file(os.path.join(HERE, "vendor", "mdi-svg", "svg"), p[20:], "image/svg+xml")
         if p.startswith("/svg/parts/") and FILE.match(p[11:]) and os.path.isfile(os.path.join(PARTS, p[11:])):
             return self.send(200, for_browser(p[11:]), "image/svg+xml")
         if p == "/api/part":   # a part as it is on disk, to edit it
@@ -276,6 +344,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {"svg": open(path).read(), "users": users().get(n, [])})
         if p.startswith("/svg/raster/") and RASTER.match(p[12:]):   # pictures that a few drawings link to
             return self.file(os.path.join(SVG, "raster"), p[12:], "image/" + p.rsplit(".", 1)[1].replace("jpg", "jpeg"))
+        if p.startswith("/preview/parts/") and FILE.match(p[15:]) and os.path.isfile(os.path.join(PARTS, p[15:])):
+            return self.send(200, part_preview(p[15:-4]), "image/svg+xml")
+        if p.startswith("/preview/") and FILE.match(p[9:]) and NAME.match(p[9:-4]) and os.path.isfile(os.path.join(SVG, p[9:])):
+            return self.send(200, drawing_preview(p[9:-4]), "image/svg+xml")
         if p.startswith("/svg/") and FILE.match(p[5:]):
             return self.file(SVG, p[5:], "image/svg+xml")
         if p == "/api/drawings":
@@ -289,8 +361,15 @@ class Handler(BaseHTTPRequestHandler):
         if p == "/api/blank":
             kind = q.get("kind", ["pn"])[0]
             board = BOARDS.get(q.get("board", [""])[0], "")
+            if kind == "part":
+                n = q.get("name", [""])[0]
+                if not re.match(r"^[\w-]+$", n):
+                    return self.send(400, {"error": "not a part name"})
+                return self.send(200, {"svg": blank_part(n)})
             blank = {"hd": lambda: lib.svg(1600, 1000, board), "pn": lambda: lib.svg(1200, 800, "", bg=False, white=True),
-                     "st": lambda: lib.svg(400, 260, "")}.get(kind)
+                     "st": lambda: lib.svg(400, 260, ""),
+                     "ex": lambda: lib.svg(1200, 800, "", bg=False, white=True),
+                     "ic": lambda: lib.svg(240, 240, f'<circle cx="120" cy="120" r="{lib.ICON_R}" fill="{lib.LIGHT[0]}"/>', bg=False)}.get(kind)
             return self.send(200, {"svg": blank()}) if blank else self.send(400, {"error": "unknown kind"})
         if p == "/api/snippet":
             s = snippet(q)

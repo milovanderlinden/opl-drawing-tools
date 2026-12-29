@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPL drawing editor</title>
+<script>
+(() => {
+  let theme = '';
+  try { theme = localStorage.getItem('theme') || ''; } catch (e) { theme = ''; }
+  if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+})();
+</script>
 <link rel="stylesheet" href="/editor.css">
 </head>
 <body>
@@ -13,24 +21,25 @@
     <span id="dirtybadge" hidden>Unsaved</span>
     <span id="partnote" hidden></span>
   </div>
+  <input id="find" type="search" placeholder="Search, e.g. human in the loop" autocomplete="off" title="Search drawings (/)">
   <div class="tools">
     <div class="toolgroup" title="History">
-      <button data-do="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
-      <button data-do="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+      <button class="icon" data-do="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/undo.svg#mdi-undo" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="redo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/redo.svg#mdi-redo" fill="currentColor"/></svg></button>
     </div>
     <div class="toolgroup" title="Edit the selection">
-      <button data-do="dup" title="Duplicate (Ctrl+D)" disabled>Duplicate</button>
-      <button data-do="copy" title="Copy the selection, or the whole drawing when nothing is selected (Ctrl+C)" disabled>Copy</button>
-      <button data-do="paste" title="Paste into this drawing (Ctrl+V)" disabled>Paste</button>
-      <button data-do="del" title="Delete (Del)" disabled>Delete</button>
-      <button data-do="group" title="Group (Ctrl+G)" disabled>Group</button>
-      <button data-do="ungroup" title="Ungroup (Ctrl+Shift+G)" disabled>Ungroup</button>
+      <button class="icon" data-do="dup" title="Duplicate (Ctrl+D)" aria-label="Duplicate" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/content-duplicate.svg#mdi-content-duplicate" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="copy" title="Copy the selection, or the whole drawing when nothing is selected (Ctrl+C)" aria-label="Copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/content-copy.svg#mdi-content-copy" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="paste" title="Paste into this drawing (Ctrl+V)" aria-label="Paste" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/content-paste.svg#mdi-content-paste" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="del" title="Delete (Del)" aria-label="Delete" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/delete.svg#mdi-delete" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="group" title="Group (Ctrl+G)" aria-label="Group" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/select-group.svg#mdi-select-group" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="ungroup" title="Ungroup (Ctrl+Shift+G)" aria-label="Ungroup" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/ungroup.svg#mdi-ungroup" fill="currentColor"/></svg></button>
     </div>
     <div class="toolgroup" title="Arrange">
-      <button data-do="lower" title="Lower (Page Down; Shift: to the back)" disabled>Lower</button>
-      <button data-do="raise" title="Raise (Page Up; Shift: to the front)" disabled>Raise</button>
-      <button data-do="flip" title="Mirror left to right (H)" disabled>Mirror</button>
-      <button data-do="reroll" title="Turn and write the stickies again, at random (R)" disabled>Re-roll</button>
+      <button class="icon" data-do="lower" title="Lower (Page Down; Shift: to the back)" aria-label="Lower" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/arrange-send-backward.svg#mdi-arrange-send-backward" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="raise" title="Raise (Page Up; Shift: to the front)" aria-label="Raise" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/arrange-bring-forward.svg#mdi-arrange-bring-forward" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="flip" title="Mirror left to right (H)" aria-label="Mirror" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/flip-horizontal.svg#mdi-flip-horizontal" fill="currentColor"/></svg></button>
+      <button class="icon" data-do="reroll" title="Turn and write the stickies again, at random (R)" aria-label="Re-roll" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/dice-multiple.svg#mdi-dice-multiple" fill="currentColor"/></svg></button>
     </div>
     <div class="toolgroup view" title="View">
       <label title="Snap to a grid (G)"><input type="checkbox" id="grid"> Grid</label>
@@ -41,41 +50,38 @@
         <label title="The wide crop of a header, 2.2 : 1, y 136–864: mobile and cards"><input type="checkbox" id="wide" checked> Wide crop</label>
       </span>
     </div>
-    <button type="button" id="helpbtn" title="How to use the editor">Help</button>
-    <button data-do="save" class="primary" title="Save the SVG and render the image (Ctrl+S)" disabled>Save and render</button>
+    <button class="icon" type="button" id="themebtn" title="Dark theme" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/weather-night.svg#mdi-weather-night" fill="currentColor"/></svg></button>
+    <button class="icon" type="button" id="helpbtn" title="How to use the editor" aria-label="Help"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/help-circle.svg#mdi-help-circle" fill="currentColor"/></svg></button>
+    <button type="button" id="newbtn" class="icon add" title="New drawing" aria-label="New drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/file-plus.svg#mdi-file-plus" fill="currentColor"/></svg></button>
+    <button class="icon primary" data-do="save" title="Save the SVG and render the image (Ctrl+S)" aria-label="Save and render" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/content-save.svg#mdi-content-save" fill="currentColor"/></svg></button>
   </div>
 </header>
 <main>
   <aside id="library">
     <div class="libhead">
       <h2>Drawings</h2>
-      <button type="button" id="newbtn" class="primary">New drawing</button>
     </div>
-    <input id="find" type="search" placeholder="Search, e.g. human in the loop" autocomplete="off">
     <div id="kinds" role="tablist" aria-label="Drawing kind">
-      <button type="button" data-kind="" class="on">All</button>
-      <button type="button" data-kind="hd">Headers</button>
-      <button type="button" data-kind="pn">Panels</button>
-      <button type="button" data-kind="st">Stages</button>
-      <button type="button" data-kind="ex">Examples</button>
-      <button type="button" data-kind="ic">Icons</button>
-      <button type="button" data-kind="parts/">Parts</button>
-    </div>
-    <div id="recentbox" hidden>
-      <h3>Recent</h3>
-      <div id="recent"></div>
+      <button type="button" class="icon on" data-kind="" title="All" aria-label="All"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/view-grid.svg#mdi-view-grid" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="recent" title="Recent" aria-label="Recent"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/history.svg#mdi-history" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="hd" title="Headers" aria-label="Headers"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/image-outline.svg#mdi-image-outline" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="pn" title="Panels" aria-label="Panels"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/card-outline.svg#mdi-card-outline" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="st" title="Stages" aria-label="Stages"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/view-carousel.svg#mdi-view-carousel" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="ex" title="Examples" aria-label="Examples"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/image-multiple.svg#mdi-image-multiple" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="ic" title="Icons" aria-label="Icons"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/shape.svg#mdi-shape" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" data-kind="parts/" title="Parts" aria-label="Parts"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/puzzle.svg#mdi-puzzle" fill="currentColor"/></svg></button>
     </div>
     <div id="list"></div>
-    <p class="hint">A file name says where the image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage. The website image drops the prefix.</p>
+    <p class="hint">A file name says where the image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage, <b>ex_</b> example, <b>ic_</b> icon. The website image drops the prefix. A part is <b>svg/parts/</b>.</p>
   </aside>
   <div id="stage">
     <div id="empty">
       <div class="welcome">
         <h1>Edit a drawing</h1>
-        <p>Open a drawing on the left, or start a new header, panel or stage. Click a shape to move, turn or recolour it. Add stickies, arrows, icons and parts from the right.</p>
+        <p>Open a drawing on the left, or start a new header, panel, stage, example, icon or part. Click a shape to move, turn or recolour it. Add stickies, arrows, icons and parts from the right.</p>
         <div class="welcome-actions">
-          <button type="button" id="welcomefind">Find a drawing</button>
-          <button type="button" id="welcomenew" class="primary">New drawing</button>
+          <button type="button" id="welcomefind" class="icon" title="Find a drawing" aria-label="Find a drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/magnify.svg#mdi-magnify" fill="currentColor"/></svg></button>
+          <button type="button" id="welcomenew" class="icon add" title="New drawing" aria-label="New drawing"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/file-plus.svg#mdi-file-plus" fill="currentColor"/></svg></button>
         </div>
         <p class="hint">Tip: press <kbd>/</kbd> to search, <kbd>Ctrl+C</kbd> to copy, <kbd>Ctrl+V</kbd> to paste into another drawing, <kbd>Ctrl+S</kbd> to save, <kbd>?</kbd> or Help for the keys.</p>
       </div>
@@ -86,31 +92,31 @@
       </div>
     </div>
     <div id="zoombar" hidden>
-      <button type="button" id="zoomout" title="Zoom out">−</button>
-      <button type="button" id="zoomfit" title="Fit the drawing in the window">Fit</button>
-      <button type="button" id="zoomin" title="Zoom in">+</button>
+      <button type="button" class="icon" id="zoomout" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/minus.svg#mdi-minus" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" id="zoomfit" title="Fit the drawing in the window" aria-label="Fit"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/fit-to-page.svg#mdi-fit-to-page" fill="currentColor"/></svg></button>
+      <button type="button" class="icon" id="zoomin" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/plus.svg#mdi-plus" fill="currentColor"/></svg></button>
       <span id="zoomlabel">Fit</span>
     </div>
   </div>
   <aside id="inspector">
     <div id="tabs" role="tablist">
-      <button type="button" data-tab="shape" class="on" role="tab">Shape</button>
-      <button type="button" data-tab="add" role="tab">Add</button>
-      <button type="button" data-tab="layers" role="tab">Layers</button>
+      <button type="button" data-tab="shape" class="on" role="tab" title="Shape" aria-label="Shape"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/shape.svg#mdi-shape" fill="currentColor"/></svg></button>
+      <button type="button" data-tab="add" role="tab" title="Add" aria-label="Add"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/plus.svg#mdi-plus" fill="currentColor"/></svg></button>
+      <button type="button" data-tab="layers" role="tab" title="Layers" aria-label="Layers"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/layers.svg#mdi-layers" fill="currentColor"/></svg></button>
     </div>
     <section id="tab-shape" class="tab">
       <section id="propsec">
         <h2>Properties</h2>
-        <p id="noprop" class="hint">Click a shape on the drawing to change it. Shift+click adds to the selection. Alt+click picks a shape inside a group.</p>
+        <p id="noprop" class="hint">Click a shape on the drawing to change it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Words on the selected shape can be edited here.</p>
         <div id="props"></div>
         <div class="grid3" id="centrebtns" hidden>
-          <button data-do="centreX" title="Centre the selection from left to right in the drawing">Centre ↔</button>
-          <button data-do="centreY" title="Centre the selection from top to bottom in the drawing">Centre ↕</button>
-          <button data-do="centre" title="Centre the selection in the drawing">Centre</button>
+          <button data-do="centreX" title="Centre the selection from left to right in the drawing" aria-label="Centre horizontally"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-horizontal-align-center.svg#mdi-format-horizontal-align-center" fill="currentColor"/></svg></button>
+          <button data-do="centreY" title="Centre the selection from top to bottom in the drawing" aria-label="Centre vertically"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-vertical-align-center.svg#mdi-format-vertical-align-center" fill="currentColor"/></svg></button>
+          <button data-do="centre" title="Centre the selection in the drawing" aria-label="Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/image-filter-center-focus.svg#mdi-image-filter-center-focus" fill="currentColor"/></svg></button>
         </div>
         <div id="segbox" class="grid2" hidden>
-          <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag">Curve</button>
-          <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends">Straight</button>
+          <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag" aria-label="Curve"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-curve.svg#mdi-vector-curve" fill="currentColor"/></svg></button>
+          <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends" aria-label="Straight"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-line.svg#mdi-vector-line" fill="currentColor"/></svg></button>
         </div>
         <div id="headbox" class="row" hidden title="The arrow head at the start or the end of the selected lines">Arrow head
           <label><input type="checkbox" id="headstart"> start</label>
@@ -120,15 +126,15 @@
         <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" autocomplete="off"> %</div>
         <div id="stickybox" hidden>
           <div class="grid4" title="The writing on the selected stickies">
-            <button data-lines="0">Blank</button><button data-lines="2">2 lines</button><button data-lines="3">3 lines</button><button data-lines="4">4 lines</button>
+            <button data-lines="0" title="Blank" aria-label="Blank"><svg viewBox="-50 -42 100 84" aria-hidden="true"><use href="/svg/icons/sticky-note-blank.svg#sticky-note-blank" fill="currentColor" fill-opacity=".28"/></svg></button><button data-lines="2" title="2 lines" aria-label="2 lines"><svg viewBox="-50 -42 100 84" aria-hidden="true"><use href="/svg/icons/sticky-note-two.svg#sticky-note-two" fill="currentColor" fill-opacity=".28"/></svg></button><button data-lines="3" title="3 lines" aria-label="3 lines"><svg viewBox="-50 -42 100 84" aria-hidden="true"><use href="/svg/icons/sticky-note.svg#sticky-note" fill="currentColor" fill-opacity=".28"/></svg></button><button data-lines="4" title="4 lines" aria-label="4 lines"><svg viewBox="-50 -42 100 84" aria-hidden="true"><use href="/svg/icons/sticky-note-four.svg#sticky-note-four" fill="currentColor" fill-opacity=".28"/></svg></button>
           </div>
-          <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre">Make 100:84</button>
+          <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre" aria-label="Make 100:84"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/aspect-ratio.svg#mdi-aspect-ratio" fill="currentColor"/></svg></button>
         </div>
-        <button data-do="openSelPart" id="openpart" class="part" hidden title="A part is one shape in a drawing. Open it to change it: saving it changes every drawing that uses it">Open the part to change it</button>
-        <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20">Make board</button>
+        <button data-do="openSelPart" id="openpart" class="part" hidden title="A part is one shape in a drawing. Open it to change it: saving it changes every drawing that uses it" aria-label="Open the part to change it"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/open-in-new.svg#mdi-open-in-new" fill="currentColor"/></svg></button>
+        <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20" aria-label="Make board"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/rectangle-outline.svg#mdi-rectangle-outline" fill="currentColor"/></svg></button>
         <div class="grid2" id="boardbtns" hidden>
-          <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower">Square board</button>
-          <button data-do="boardRect" title="1120 × 600, centred: our usual board">Rectangle board</button>
+          <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower" aria-label="Square board"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/square.svg#mdi-square" fill="currentColor"/></svg></button>
+          <button data-do="boardRect" title="1120 × 600, centred: our usual board" aria-label="Rectangle board"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/rectangle.svg#mdi-rectangle" fill="currentColor"/></svg></button>
         </div>
       </section>
       <section>
@@ -143,14 +149,15 @@
       <div class="grid2">
         <button data-add="sticky" title="One of our stickies, 100:84">Sticky</button>
         <select id="stickyvar" title="The writing on a new sticky"><option value="">random lines</option><option value="0">blank</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
-        <button data-add="arrow">Arrow</button>
-        <button data-add="card">Card</button>
+        <button data-add="arrow" title="Arrow">Arrow</button>
+        <button data-add="card" title="Card">Card</button>
         <button data-add="board" title="A header's board, behind everything">Board</button>
         <select id="board" title="The board's shape"><option value="rect">Rectangle</option><option value="square">Square</option></select>
         <button data-add="gauge" title="Our gauge, filled to the percentage">Gauge</button>
         <label class="pct" title="How far the gauge is filled"><input id="gaugepct" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" value="50" autocomplete="off"> %</label>
-        <button data-add="timer">Timer</button>
+        <button data-add="timer" title="Timer">Timer</button>
         <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
+        <button data-add="text" title="A line of text">Text</button>
       </div>
       <h3>Parts</h3>
       <div id="addparts" title="Our own compositions: one shape in a drawing; open the part to change it"></div>
@@ -171,18 +178,25 @@
   <form method="dialog" id="newform">
     <h2>New drawing</h2>
     <label>Kind
-      <select id="newkind"><option value="hd">Header: top of a page, 1600 × 1000</option><option value="pn" selected>Panel: in the text, 1200 × 800</option><option value="st">Stage: a step, 400 × 260</option></select>
+      <select id="newkind">
+        <option value="hd">Header: top of a page, 1600 × 1000</option>
+        <option value="pn" selected>Panel: in the text, 1200 × 800</option>
+        <option value="st">Stage: a step, 400 × 260</option>
+        <option value="ex">Example: a worked example, 1200 × 800</option>
+        <option value="ic">Icon: an element icon, 240 × 240</option>
+        <option value="part">Part: a composition drawings share, 640 × 640</option>
+      </select>
     </label>
     <label id="newboardrow">Board
       <select id="newboard" title="The white board that holds a header's drawing"><option value="rect">rectangle board, 1120 × 600</option><option value="square">square board, 740 × 600</option><option value="">without a board</option></select>
     </label>
-    <label>Image name
+    <label><span id="newnamelabel">Image name</span>
       <input id="newname" placeholder="e.g. my-practice-flow" title="Without the prefix: the editor adds it" autocomplete="off">
     </label>
-    <p class="hint">The editor adds the prefix, so a panel named <b>my-practice-flow</b> becomes <b>pn_my-practice-flow</b>.</p>
+    <p class="hint" id="newhint">The editor adds the prefix, so a panel named <b>my-practice-flow</b> becomes <b>pn_my-practice-flow</b>.</p>
     <div class="dlgbtns">
-      <button type="button" id="newcancel">Cancel</button>
-      <button type="button" id="newgo" class="primary">Create</button>
+      <button type="button" class="icon" id="newcancel" title="Cancel" aria-label="Cancel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/close.svg#mdi-close" fill="currentColor"/></svg></button>
+      <button type="button" class="icon primary" id="newgo" title="Create" aria-label="Create"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/check-bold.svg#mdi-check-bold" fill="currentColor"/></svg></button>
     </div>
   </form>
 </dialog>
@@ -192,16 +206,17 @@
     <div class="helpgrid">
       <div>
         <h3>Select and move</h3>
-        <p>Click a shape to select it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Drag on the background to select an area. A part has a lilac frame: open it to change it.</p>
+        <p>Click a shape to select it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Drag on the background to select an area. A part has a lilac frame: open it to change it. Select a shape to change its words under Properties.</p>
         <p>Drag a shape to move it. The round handle turns it; the corner square scales it. Drag the ends of a line or arrow. Orange dots are ends; white dots are curve control points.</p>
       </div>
       <div>
         <h3>Keys</h3>
+        <p>The moon or sun in the top bar switches the editor between light and dark. The drawing itself stays as it is.</p>
         <p>Arrows move 1 (Shift: 10; with the grid on: one grid step). G: grid. C: centre lines. [ ]: turn 1° (Shift: 15°). − =: scale 5%.</p>
         <p>Ctrl+Z / Ctrl+Shift+Z undo and redo. Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, also into another drawing. With nothing selected, copy takes the whole drawing. Ctrl+D duplicate. Del delete. Ctrl+G group, Ctrl+Shift+G ungroup. Page Up/Down raise and lower. H mirror. R re-roll stickies. Ctrl+A all. Esc none. Ctrl+S save. / search.</p>
       </div>
     </div>
-    <div class="dlgbtns"><button class="primary">Close</button></div>
+    <div class="dlgbtns"><button class="icon primary" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/close.svg#mdi-close" fill="currentColor"/></svg></button></div>
   </form>
 </dialog>
 <script src="/editor.js"></script>

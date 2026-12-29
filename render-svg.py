@@ -6,7 +6,8 @@ This only converts SVG files that already exist, with the same settings as lib.p
 
     render-svg.py --changed                    # every SVG in svg/ changed since the last commit
     render-svg.py hd_team-net-value-illustration st_team-net-value-survey.svg
-    render-svg.py --part user                  # every drawing that links to svg/icons/user.svg
+    render-svg.py --part sticky-note           # every drawing that links to svg/icons/sticky-note.svg
+    render-svg.py --part account               # every drawing that links to the MDI account icon
     render-svg.py --part idea-pile             # every drawing that uses svg/parts/idea-pile.svg
     render-svg.py --watch                      # render each drawing again when you save it
     render-svg.py --watch hd_x st_y            # only watch these drawings (and the icons and parts they use)
@@ -59,7 +60,7 @@ def users_of(name, seen=None):
     """The drawings in svg/ that link to svg/icons/<name>.svg or svg/parts/<name>.svg, also through a part that links
     to it (the stickies in svg/parts/idea-pile.svg)."""
     seen = seen if seen is not None else {name}
-    link = re.compile(rf'href="(icons|parts)/{re.escape(name)}\.svg#')
+    link = re.compile(rf'href="(?:(?:icons|parts)/{re.escape(name)}\.svg#|(?:\.\./)+vendor/mdi-svg/svg/{re.escape(name)}\.svg#)')
     out = [f for f in os.listdir(SVG) if f.endswith(".svg") and link.search(open(os.path.join(SVG, f)).read())]
     parts = os.path.join(SVG, "parts")
     for f in os.listdir(parts):

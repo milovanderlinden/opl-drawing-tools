@@ -1,0 +1,3 @@
+[submodule "vendor/mdi-svg"]
+	path = vendor/mdi-svg
+	url = https://github.com/Templarian/MaterialDesign-SVG.git

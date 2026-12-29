@@ -1,16 +1,15 @@
 # An Elephant in the Room: the header, a friendly elephant behind the meeting table of Blameless Postmortem
 # (lib.team_table), four people at it, a speech bubble and sticky notes; and the five
-# stages. Icons from Material Design Icons (the icons of these names): user, check, shield-check, question-mark and calendar; the elephant is our own part.
+# stages. Icons from Material Design Icons (the icons of these names): user, check, shield-check, question-mark, calendar and elephant.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 from lib import *
 
-LINE=1.5*150/24     # the elephant's line width in its own 560 wide box: that of the people next to it in the header
-def elephant(cx,bottom,w):
-    """The elephant part, w wide, centred at cx, the end of its trunk at bottom. Its lines scale with it: at 560
-    wide (the header) they are as wide as the lines of the people there."""
-    h=w*440/560; return part('elephant',cx-w/2,bottom-h,w,h,B)[:-2]+f' stroke-width="{LINE:.3f}"/>'
+def elephant(cx,bottom,w,c="#8aa0b8"):
+    """The MDI elephant, seen from the side, w wide and centred at cx, its feet at bottom. Its shape fills
+    x 2-22 and y 5-19 of the 24 wide icon box. In the header it is paler, so the people in front of it stand out."""
+    s=w/20; return part('elephant',cx-12*s,bottom-19*s,24*s,24*s,c)
 def bubble(x,y,w,h,tail_left=True):
     t=(f'L{x+38} {y+h+26} L{x+58} {y+h}' if tail_left else f'L{x+w-38} {y+h+26} L{x+w-58} {y+h}')
     o=f'<g filter="url(#sh)"><path d="M{x+10} {y} H{x+w-10} Q{x+w} {y} {x+w} {y+10} V{y+h-10} Q{x+w} {y+h} {x+w-10} {y+h} '
@@ -24,7 +23,7 @@ def bubble(x,y,w,h,tail_left=True):
 o=bubble(290,500,190,96,tail_left=False)   # above the person on the left, pointing at them
 for i,row in enumerate(((Y,BL,PK),(OR,Y,LG))):
     for j,c in enumerate(row): o+=sticky(1090+j*80,282+i*80,c,(-3,2,-2,3,-1,2)[i*3+j],(2,3,2,3,2,2)[i*3+j],NOTE,NOTE)
-o+=elephant(800,792,560)             # its ears end just above the heads, its trunk goes down behind the table
+o+=elephant(800,792,560,"#c7d3df")             # it stands behind the team, its feet on the table
 o+=team_table([(0,B),(1,"#5b7fa6"),(3,"#5b7fa6"),(4,B)])
 header('elephant-in-the-room-illustration',o)
 
@@ -54,7 +53,7 @@ o+=f'<rect x="{76+84-46}" y="{76-46}" width="92" height="92" rx="8" fill="none" 
 stage('elephant-in-the-room-prioritise',o)
 
 # Discuss: the elephant out in the open, between two people talking.
-o=elephant(200,200,150)+icon('user',70,196,110,B)+icon('user',330,196,110,"#5b7fa6")
+o=elephant(200,190,150)+icon('user',70,196,110,B)+icon('user',330,196,110,"#5b7fa6")
 o+=bubble(18,40,104,52)+bubble(278,40,104,52,tail_left=False)
 stage('elephant-in-the-room-discuss',o)
 

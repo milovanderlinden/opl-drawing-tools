@@ -28,27 +28,133 @@ HEAD='marker-end="url(#ah)"'
 SK=["phone","list","grid","chart","map","card","flow","star"]
 ICONS=os.path.join(SVG,'icons')+os.sep  # icons and shapes, one <symbol> each (a few hold variants), that drawings link to
 PARTS=os.path.join(SVG,'parts')+os.sep  # our own compositions of icons and shapes (idea-pile), that drawings link to too
+MDI=os.path.join(HERE,'vendor','mdi-svg')  # Material Design Icons, @mdi/svg 7.4.47, as the submodule vendor/mdi-svg
+MDI_HREF='../vendor/mdi-svg/svg/'  # from svg/ and from a part: rsvg-convert reads part links from the drawing folder
 def _n(v): return f"{v:.2f}".rstrip('0').rstrip('.')
+def mdi_names():
+    """Every icon name in the MDI submodule, or none if the submodule is not checked out."""
+    folder=os.path.join(MDI,'svg')
+    if not os.path.isdir(folder): return []
+    return sorted(f[:-4] for f in os.listdir(folder) if f.endswith('.svg') and re.fullmatch(r'[\w-]+', f[:-4]))
+def mdi_file(name):
+    """The MDI SVG for name, or None."""
+    if not re.fullmatch(r'[\w-]+', name or ''): return None
+    path=os.path.join(MDI,'svg',name+'.svg')
+    return path if os.path.isfile(path) else None
+def house_icon(name):
+    """True if svg/icons/<name>.svg is one of our own icons."""
+    return bool(re.fullmatch(r'[\w-]+', name or '')) and os.path.isfile(os.path.join(ICONS, name+'.svg'))
+# Older drawings and page scripts still name some icons as they were when each was a file in svg/icons/.
+MDI_ALIAS={
+    'apple-swift':'language-swift','chat-bubble':'comment-processing','chat-bubble-check':'comment-check',
+    'chat-bubble-empty':'comment','chat-bubble-xmark':'comment-remove','check':'check-bold',
+    'check-circle-solid':'check-circle','code-brackets':'code-braces','community':'account-group',
+    'compress':'arrow-collapse-vertical','computer':'monitor','copy':'content-copy','cycling':'bike',
+    'data-transfer-both':'swap-vertical','database-solid':'database','dice-five':'dice-5',
+    'download-circle-solid':'download-circle','edit-pencil':'pencil','emoji':'emoticon-happy',
+    'emoji-grin':'emoticon','emoji-grin-wide':'emoticon-excited','emoji-quite':'emoticon-neutral',
+    'emoji-really':'emoticon-confused','emoji-sad':'emoticon-sad','emoji-satisfied':'emoticon-happy',
+    'emoji-smile-small':'emoticon-happy','eye-solid':'eye','fire-flame':'fire','globe':'earth',
+    'graph-up':'chart-line','group':'account-multiple','half-cookie':'cookie','half-moon':'moon-waning-crescent',
+    'head-profile':'head','heart-solid':'heart','help-circle-solid':'help-circle','info-circle':'information',
+    'journal':'notebook','kick-scooter':'scooter','learning':'head-cog','light-bulb':'lightbulb',
+    'list':'format-list-bulleted','map-pin':'map-marker','minus-circle-solid':'minus-circle',
+    'motorcycle':'motorbike','multi-bubble':'forum','network':'lan','open-select-hand-gesture':'hand-pointing-up',
+    'page':'file-document','pause-solid':'pause','phone-xmark':'phone-off','plus-circle-solid':'plus-circle',
+    'profile-circle':'account-circle','question-mark':'help','refresh-double':'sync',
+    'rhombus-arrow-right-solid':'directions','rhombus':'rhombus-outline','running':'run','search':'magnify',
+    'send-diagonal':'send','settings':'cog','settings-filled':'cog','shirt':'tshirt-crew','shop':'store',
+    'smartphone-device':'cellphone','square-dashed':'selection','star-fill':'star','star-solid':'star',
+    'thumbs-down':'thumb-down','thumbs-up':'thumb-up','triangle-flag':'flag-triangle','user':'account',
+    'user-bag':'account-tie','user-circle':'account-circle','user-star':'account-star','video-camera':'video',
+    'warning-circle-solid':'alert-circle','warning-triangle':'alert','xmark-circle-solid':'close-circle',
+    'undo-circle-solid':'undo',
+}
+def mdi_name(name):
+    """The MDI icon name for a house name or an MDI name, or None."""
+    if mdi_file(name): return name
+    alias=MDI_ALIAS.get(name)
+    return alias if alias and mdi_file(alias) else None
+def icon_href(name, sid=None):
+    """The href a drawing uses for an icon, or None. A house icon keeps icons/…; an MDI icon links to the submodule."""
+    sid = sid or name
+    if house_icon(name): return f'icons/{name}.svg#{sid}'
+    mdi=mdi_name(name)
+    if mdi: return f'{MDI_HREF}{mdi}.svg#mdi-{mdi}'
+    return None
+def mdi_symbol(name):
+    """The MDI icon as a <symbol id="mdi-NAME">, so a drawing can be rendered with its icons copied in."""
+    src=mdi_file(name)
+    if not src: return None
+    m=re.search(r'<svg\b[^>]*>(.*)</svg>', open(src).read(), re.S)
+    if not m: return None
+    return f'<symbol id="mdi-{name}" viewBox="0 0 24 24" overflow="visible">{m.group(1).strip()}</symbol>'
+# MDI icons whose mark is a cut-out. The old house files put a white disc behind the cut-out, so the mark stays white.
+CUTOUT={'help-circle','alert-circle','check-circle','close-circle','plus-circle','minus-circle',
+        'information','account-circle','download-circle','refresh-circle',
+        'emoticon','emoticon-excited','emoticon-neutral','emoticon-confused','emoticon-sad','emoticon-happy'}
+CUTOUT_R=0.40   # disc radius as a fraction of the icon box; inside the MDI circle, covering the cut-out
+def cutout_disc(name,x,y,w,h):
+    """A white disc behind a cut-out MDI icon, or ''."""
+    mdi=mdi_name(name) or name
+    if mdi not in CUTOUT: return ''
+    return f'<circle cx="{_n(x+w/2)}" cy="{_n(y+h/2)}" r="{_n(min(w,h)*CUTOUT_R)}" fill="#fff"/>'
 def part(name,x,y,w,h,color,fill=None,stroke=None):
-    """A link to the symbol in svg/icons/<name>.svg, placed in the box x y w h. The icon is drawn in
-    currentColor, so color sets its main colour; fill and stroke set more colours where the icon has them."""
-    f=(f' fill="{fill}"' if fill else '')+(f' stroke="{stroke}"' if stroke else '')
-    return f'<use href="icons/{name}.svg#{name}" x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" color="{color}"{f}/>'
-_USE=re.compile(r'href="(icons|parts)/([\w-]+)\.svg#([\w-]+)"')
+    """A link to an icon, placed in the box x y w h. A house icon is drawn in currentColor, so color sets its
+    main colour and fill and stroke set more colours where the icon has them. An MDI icon has no currentColor,
+    so fill sets its colour. A cut-out circle gets a white disc behind it. undo-circle-solid is a filled circle
+    with the undo icon in white."""
+    if name=='undo-circle-solid':
+        href=icon_href('undo')
+        if not href: raise FileNotFoundError('No icon undo in vendor/mdi-svg.')
+        cx,cy,side=x+w/2,y+h/2,min(w,h)
+        uw=side*0.7189
+        return (f'<circle cx="{_n(cx)}" cy="{_n(cy)}" r="{_n(side*0.49814)}" fill="{color}"/>'
+                f'<use href="{href}" x="{_n(cx-uw/2)}" y="{_n(cy-uw/2)}" width="{_n(uw)}" height="{_n(uw)}" fill="#fff"/>')
+    href=icon_href(name)
+    if not href: raise FileNotFoundError(f'No icon {name}: not in svg/icons/ and not in vendor/mdi-svg.')
+    extra=(f' stroke="{stroke}"' if stroke else '')
+    if house_icon(name):
+        f=(f' fill="{fill}"' if fill else '')+extra
+        return f'<use href="{href}" x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" color="{color}"{f}/>'
+    pose=''
+    if name=='head-profile':   # the MDI head faces left; the drawings face it right
+        pose=f' transform="translate({_n(x+w)} {_n(y)}) scale(-1 1) translate({_n(-x)} {_n(-y)})"'
+    elif name=='send-diagonal':   # the MDI send points right; the drawings point it up and right
+        pose=f' transform="rotate(-45 {_n(x+w/2)} {_n(y+h/2)})"'
+    return cutout_disc(name,x,y,w,h)+f'<use href="{href}" x="{_n(x)}" y="{_n(y)}" width="{_n(w)}" height="{_n(h)}" fill="{color}"{extra}{pose}/>'
+_HOUSE=re.compile(r'href="(icons|parts)/([\w-]+)\.svg#([\w-]+)"')
+_MDI=re.compile(r'href="(?:\.\./)+vendor/mdi-svg/svg/([\w-]+)\.svg#mdi-\1"')
+def _linked(s):
+    """The icons, parts and MDI icons that s links to."""
+    out=[(d,n,i) for d,n,i in _HOUSE.findall(s)]
+    out += [('mdi', n, 'mdi-'+n) for n in _MDI.findall(s)]
+    return out
+def _local(s):
+    """The same links, pointing at symbols copied into the drawing."""
+    return _MDI.sub(r'href="#mdi-\1"', _HOUSE.sub(r'href="#\3"', s))
 def embed_parts(s):
-    """The drawing with its linked icons and parts copied in, for rendering it outside svg/:
-    rsvg-convert only follows links to files in the drawing's own folder or below.
+    """The drawing with its linked icons, parts and MDI icons copied in, for rendering it outside svg/
+    or when a link leaves svg/: rsvg-convert only follows links to files in the drawing's own folder or below.
     A part links to icons (idea-pile): those are copied in too."""
-    done,todo,syms=set(),{(d,n):i for d,n,i in _USE.findall(s)},[]
+    done,todo,syms=set(),{(d,n):i for d,n,i in _linked(s)},[]
     while todo:
         (d,n),i=todo.popitem()
         if (d,n) in done: continue
         done.add((d,n))
-        sym=re.search(rf'<symbol id="{i}".*?</symbol>',open(os.path.join(SVG,d,n+'.svg')).read(),re.S).group(0)
-        todo.update({(d2,n2):i2 for d2,n2,i2 in _USE.findall(sym) if (d2,n2) not in done})
-        syms.append(_USE.sub(r'href="#\3"',sym))
+        if d=='mdi':
+            sym=mdi_symbol(n)
+            if not sym: raise FileNotFoundError(f'No MDI icon vendor/mdi-svg/svg/{n}.svg')
+        else:
+            raw=open(os.path.join(SVG,d,n+'.svg')).read()
+            found=re.search(rf'<symbol id="{i}".*?</symbol>', raw, re.S)
+            if not found: raise FileNotFoundError(f'No symbol {i} in svg/{d}/{n}.svg')
+            sym=found.group(0)
+            todo.update({(d2,n2):i2 for d2,n2,i2 in _linked(sym) if (d2,n2) not in done})
+        syms.append(_local(sym))
     if not done: return s
-    return _USE.sub(r'href="#\3"',s).replace('<defs>','<defs>'+''.join(syms),1)
+    if '<defs>' not in s: s=re.sub(r'(<svg\b[^>]*>)', r'\1<defs></defs>', s, count=1)
+    return _local(s).replace('<defs>','<defs>'+''.join(syms),1)
 def st(w=7,c=B): return f'fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"'
 def svg(w,h,body,bg=True,white=False):
     g='<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#f5f7f9"/></linearGradient>'
@@ -59,26 +165,36 @@ def save_webp(png,out):
     if 'A' in im.getbands() and im.getchannel('A').getextrema()[0]<255: im.save(out,'WEBP',quality=88,method=6)
     else: im.convert('RGB').save(out,'WEBP',quality=88,method=6)
 def svg_to_png(src,dst):
-    """Render an SVG file to PNG. Uses rsvg-convert when it is installed, otherwise librsvg through Python."""
+    """Render an SVG file to PNG. Uses rsvg-convert when it is installed, otherwise librsvg through Python.
+    Linked icons, parts and MDI icons are copied in first: rsvg-convert does not follow a link outside svg/."""
     import shutil
-    if shutil.which('rsvg-convert'):
-        subprocess.run(['rsvg-convert',src,'-o',dst],check=True); return
+    raw=open(src).read()
+    tmp=None
+    if _HOUSE.search(raw) or _MDI.search(raw):
+        tmp=dst+'.embed.svg'
+        open(tmp,'w').write(embed_parts(raw))
+        src=tmp
     try:
-        import gi, cairo
-        gi.require_version('Rsvg','2.0')
-        from gi.repository import Rsvg
-    except (ImportError, ValueError) as e:
-        raise FileNotFoundError('Rendering needs rsvg-convert (package librsvg2-bin), or Python with gi, cairo and gir1.2-rsvg-2.0.') from e
-    handle=Rsvg.Handle.new_from_file(src)
-    ok,w,h=handle.get_intrinsic_size_in_pixels()
-    if not ok or w<=0 or h<=0:
-        dim=handle.get_dimensions(); w,h=dim.width,dim.height
-    w,h=max(1,int(round(w))),max(1,int(round(h)))
-    surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h)
-    ctx=cairo.Context(surface)
-    vp=Rsvg.Rectangle(); vp.x=0; vp.y=0; vp.width=w; vp.height=h
-    handle.render_document(ctx,vp)
-    surface.write_to_png(dst)
+        if shutil.which('rsvg-convert'):
+            subprocess.run(['rsvg-convert',src,'-o',dst],check=True); return
+        try:
+            import gi, cairo
+            gi.require_version('Rsvg','2.0')
+            from gi.repository import Rsvg
+        except (ImportError, ValueError) as e:
+            raise FileNotFoundError('Rendering needs rsvg-convert (package librsvg2-bin), or Python with gi, cairo and gir1.2-rsvg-2.0.') from e
+        handle=Rsvg.Handle.new_from_file(src)
+        ok,w,h=handle.get_intrinsic_size_in_pixels()
+        if not ok or w<=0 or h<=0:
+            dim=handle.get_dimensions(); w,h=dim.width,dim.height
+        w,h=max(1,int(round(w))),max(1,int(round(h)))
+        surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h)
+        ctx=cairo.Context(surface)
+        vp=Rsvg.Rectangle(); vp.x=0; vp.y=0; vp.width=w; vp.height=h
+        handle.render_document(ctx,vp)
+        surface.write_to_png(dst)
+    finally:
+        if tmp and os.path.isfile(tmp): os.remove(tmp)
 def kept(name):
     """True if svg/<name>.svg exists. A page script never overwrites a drawing: its SVG may have been edited
     by hand. To draw it again from code, delete the SVG first; to render an edited SVG, use render-svg.py."""
@@ -137,8 +253,8 @@ def flask(x,y,s=1,c=G):
 def screen(x,y,w,h):
     return f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{B}"/></g><rect x="{x+12}" y="{y+12}" width="{w-24}" height="{h-24}" rx="6" fill="#fff"/>'
 def person(x,y,s=1,c=SKIN[0]):
-    """A person with the head's centre at x y (svg/icons/user.svg, the user)."""
-    return part('user',x-36*s,y-22*s,72*s,102*s,c)
+    """A person with the head's centre at x y (the MDI account icon)."""
+    return part('account',x-36*s,y-36*s,72*s,72*s,c)
 def spark(x,y,w,h,vals,c,mark=None):
     n=len(vals); pts=' '.join(f'{x+w*i/(n-1):.0f},{y+h-h*v:.0f}' for i,v in enumerate(vals))
     o=f'<polyline points="{pts}" {st(5,c)}/>'
@@ -147,11 +263,11 @@ def spark(x,y,w,h,vals,c,mark=None):
     return o
 def cross(x,y,s=1,c="#fff",w=6): return f'<path d="M{x-10*s:.0f} {y-10*s:.0f} L{x+10*s:.0f} {y+10*s:.0f} M{x+10*s:.0f} {y-10*s:.0f} L{x-10*s:.0f} {y+10*s:.0f}" {st(w,c)}/>'
 def ok(x,y,r=16,c=G):
-    """A circle with a white check mark, centre x y, radius r (svg/icons/check-circle-solid.svg, the icon)."""
+    """A circle with a white check mark, centre x y, radius r (the MDI check-circle icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+check(x,y,r/28,"#fff",3)  # too small: keep the mark 3 wide
     return part('check-circle-solid',x-r,y-r,2*r,2*r,c)
 def bad(x,y,r=16,c=P):
-    """A circle with a white cross, centre x y, radius r (svg/icons/xmark-circle-solid.svg, the icon)."""
+    """A circle with a white cross, centre x y, radius r (the MDI close-circle icon)."""
     if r<12: return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'+cross(x,y,r/24,"#fff",3)  # too small: keep the cross 3 wide
     return part('xmark-circle-solid',x-r,y-r,2*r,2*r,c)
 def contract(x,y,s=1,seal=True):
@@ -246,7 +362,7 @@ def toggle(x,y,on,s=1):
     return f'<rect x="{x}" y="{y}" width="{90*s:.0f}" height="{48*s:.0f}" rx="{24*s:.0f}" fill="{c if on else "#e3e9f0"}" stroke="{c}" stroke-width="4"/><circle cx="{x+(66 if on else 24)*s:.0f}" cy="{y+24*s:.0f}" r="{17*s:.0f}" fill="#fff" stroke="{c}" stroke-width="3"/>'
 def group(x,y,c,s=1):
     """A group of people in colour c, where three overlapping people used to stand around x y
-    (svg/icons/group.svg, the group)."""
+    (the MDI account-multiple icon)."""
     return part('group',x-50.3*s,y-7.6*s,100.6*s,79.2*s,c)
 def window(x,y,w,h,star=True):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff"/></g><rect x="{x}" y="{y}" width="{w}" height="{h*.16:.0f}" rx="12" fill="{B}"/><rect x="{x}" y="{y+h*.1:.0f}" width="{w}" height="{h*.06:.0f}" fill="{B}"/>'
@@ -300,7 +416,7 @@ def gitline(x,y,s=1,c=B,hi=None):
     for k,cx in enumerate((x-60*s,x,x+60*s)): o+=commit(cx,y,22*s,hi if (hi and k==2) else c)
     return o
 def mag(x,y,r=40,c=B):
-    """A magnifying glass with the lens centre at x y and lens radius r (svg/icons/search.svg, the search icon).
+    """A magnifying glass with the lens centre at x y and lens radius r (the MDI magnify icon).
     The lens has no fill."""
     u=r/8
     return part('search',x-11*u,y-11*u,24*u,24*u,c)
@@ -320,7 +436,7 @@ def sheet2(x,y,w,h,filled=8,sw=None,dots=None):
         for j in range(n): o+=f'<circle cx="{x+pw*(k%4)+pw*(.75-j*.18):.0f}" cy="{y+ph*(k//4)+ph*.82:.0f}" r="{pw*.09:.0f}" fill="{R}"/>'
     return o
 def qmark(x,y,s=1,c=B):
-    """A question mark without a circle, with x y on its stem and the dot at y+38*s (svg/icons/question-mark.svg)."""
+    """A question mark without a circle, with x y on its stem and the dot at y+38*s (the MDI help icon)."""
     return part('question-mark',x-27.5*s,y-55.5*s,57*s,100.5*s,c)
 def bolt2(x,y,s=1,c=Y,edge=P): return f'<path d="M{x+10*s:.0f} {y-70*s:.0f} L{x-36*s:.0f} {y+8*s:.0f} H{x-2*s:.0f} L{x-14*s:.0f} {y+70*s:.0f} L{x+36*s:.0f} {y-12*s:.0f} H{x+2*s:.0f}Z" fill="{c}" stroke="{edge}" stroke-width="{5*s:.1f}" stroke-linejoin="round"/>'
 def cynicons(cx,cy,R0,s=1):
@@ -350,7 +466,7 @@ def plist(x,y,w,h,cols=(Y,PK,LG)):
         o+=f'<rect x="{x+w*.12:.0f}" y="{yy-w*.05:.0f}" width="{w*.1:.0f}" height="{w*.1:.0f}" rx="4" fill="{c}"/><rect x="{x+w*.3:.0f}" y="{yy-w*.03:.0f}" width="{w*.55:.0f}" height="{w*.06:.0f}" rx="{w*.03:.0f}" fill="#c7d3df"/>'
     return o
 def fire(x,y,s=1,c=R,core=Y):
-    """A flame, the fire-flame (svg/icons/fire-flame.svg), about 100*s wide with the tip at y-70*s:
+    """A flame, the MDI fire icon, about 100*s wide with the tip at y-70*s:
     the outer flame and lines in colour c, the inner flame in core."""
     u=6.4*s
     return part('fire-flame',x-12*u,y-70*s-3*u,24*u,24*u,c,core)
@@ -370,26 +486,30 @@ def gauge_tile(x,y,frac,c=G,w=300,h=210):
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="#fff" filter="url(#sh)"/>'
             +gauge(x+w/2,y+h*160/210,w/3,frac,c))
 def fire_alert(x,top,bottom,c=R):
-    """A flame with an exclamation mark (svg/icons/fire-alert.svg): the flame from top to bottom, centred on x, the mark
+    """A flame with an exclamation mark (the MDI fire-alert icon): the flame from top to bottom, centred on x, the mark
     to its right. The flame is 18 of the icon's 24 units tall, its middle 2 units left of the icon's centre."""
     u=(bottom-top)/18
     return icon('fire-alert',x+2*u,(top+bottom)/2,24*u,c)
 def map_marker(x,y,s=1,c=B):
-    """A map marker with a white hole and a drop shadow, the hole 14*s above x y and the tip at y+80*s
-    (svg/icons/map-marker.svg)."""
-    return '<g filter="url(#sh)">'+part('map-marker',x-60*s,y-81*s,120*s,161*s,c)+'</g>'
+    """The MDI map-marker, 120*s wide, with a drop shadow and the tip at y+80*s."""
+    w=120*s
+    tip=y+80*s
+    return '<g filter="url(#sh)">'+part('map-marker',x-w/2,tip-w*22/24,w,w,c)+'</g>'
 def lightbulb(x,y,s=1,c="#d9a400"):
-    """A light bulb, the light-bulb (svg/icons/light-bulb.svg), in colour c, with the centre of its glass at x y
+    """A light bulb, the MDI lightbulb icon, in colour c, with the centre of its glass at x y
     and the glass about 65*s wide."""
     u=5.4*s
     return part('light-bulb',x-12*u,y-8.6*u,24*u,24*u,c)
+def _cog(cx,cy,scale,c):
+    w=24*scale
+    return part('cog',cx-w/2,cy-w/2,w,w,c)
 def cogs(x,y,s=1):
-    """Three cogs in their own colours, orange, green and blue, around x y (svg/icons/cogs.svg)."""
-    return f'<use href="icons/cogs.svg#cogs" x="{_n(x+(-60.6)*s)}" y="{_n(y+(-66.5)*s)}" width="{_n(126.8*s)}" height="{_n(127*s)}"/>'
+    """Three cogs in their own colours, orange, green and blue, around x y (the MDI cog icon)."""
+    return _cog(x-20*s,y+5*s,3.96*s,R)+_cog(x+35*s,y-35*s,2.97*s,G)+_cog(x+28*s,y+35*s,2.38*s,B)
 def cogs_mono(x,y,s=1,c=B):
     """Two cogs in colour c, the large one (radius 50*s) centred at x y and a small one up to its right
-    (svg/icons/cogs-mono.svg), with their holes cut out. cogs() draws three in fixed colours."""
-    return part('cogs-mono',x+(-50.4)*s,y+(-84.9)*s,165.7*s,136.3*s,c)
+    (the MDI cog icon). cogs() draws three in fixed colours."""
+    return _cog(x,y,50*s/10.5,c)+_cog(x+62*s,y-48*s,28*s/10.5,c)
 
 def sticky(cx,cy,c=Y,r=0,lines=3,w=100,h=84,op=None,ink="#000",ink_op=.28,shadow=True,border=None,bw=2):
     """A sticky note w wide centred at cx cy, turned r degrees, with 0, 2, 3 or 4 lines of writing and a shadow
@@ -413,7 +533,7 @@ SEATS=(470,640,800,960,1130)            # the seats at the meeting table (lib.te
 def team_table(people,y=712,w=150,back=None):
     """People at a meeting table, as on Blameless Postmortem: people is a list of (seat, colour), seat an index in
     SEATS; each is the user icon w wide, centred at y, behind a brown table. back fills each person's shape
-    in that colour, to hide what stands behind them (the elephant of An Elephant in the Room)."""
+    in that colour, to hide what stands behind them."""
     o=''
     for k,c in people:
         x=SEATS[k]
@@ -426,7 +546,7 @@ def votes(x,y,n,r=6,gap=15,per=4,c=R):
     return ''.join(f'<circle cx="{_n(x+(k%per)*gap)}" cy="{_n(y-(k//per)*gap)}" r="{r}" fill="{c}" stroke="#fff" stroke-width="{r/3:.1f}"/>' for k in range(n))
 def pencil(x,y,a=0,s=PENCIL,c=B,f='#fff'):
     """A pencil about 200*s long with its point at x y, pointing at angle a (degrees, 0 = right, 90 = down), in colour c, filled with f
-    (svg/icons/edit-pencil.svg, the icon, which points down to the left at 135 degrees: it is turned by a-135
+    (the MDI pencil icon, which points down to the left at 135 degrees: it is turned by a-135
     around its point)."""
     u=9*s
     return (f'<g transform="rotate({_n(a-135)} {_n(x)} {_n(y)})">'+part('edit-pencil',x-4.1*u,y-20.2*u,24*u,24*u,c,f)+'</g>')
@@ -436,28 +556,28 @@ def timer(x,y,minutes,r=40):
     return f'<g filter="url(#sh)">'+part(f'timer-{minutes}',x-r,y-r,2*r,2*r,B)+'</g>'
 
 def icon(name,x,y,w=72,c=B):
-    """An icon from svg/icons/<name>.svg (such as the icons community, tools, refresh-double, computer,
-    multi-bubble, bank), w wide and centred at x y, in colour c."""
+    """An icon, w wide and centred at x y, in colour c: a house icon from svg/icons/<name>.svg, or an
+    MDI icon from vendor/mdi-svg."""
     return part(name,x-w/2,y-w/2,w,w,c)
 
 def rocket_part(x,y,s=1,c=R):
     """A rocket in lines, pointing up, in a box 76*s by 84*s centred at x y with the nose at y-50*s
-    (svg/icons/rocket.svg, the rocket). c is its colour. lib.rocket draws a filled one."""
-    return f'<use href="icons/rocket.svg#rocket" x="{_n(x-38*s)}" y="{_n(y-50*s)}" width="{_n(76*s)}" height="{_n(84*s)}" color="{c}"/>'
+    (the MDI rocket icon). c is its colour. lib.rocket draws a filled one."""
+    return part('rocket',x-38*s,y-42*s,76*s,76*s,c)
 def open_laptop(x,y,s=1,c=B,screen="#e3e9f0",base=None,shadow=False):
     """An open laptop in the box of an earlier laptop part: its lid was 180*s wide, centred at x y, and its base ended
-    78*s below that. It is now the laptop (svg/icons/laptop.svg), its screen .82 times as wide as that lid and
+    78*s below that. It is now the laptop (the MDI laptop icon), its screen .82 times as wide as that lid and
     its base ending at the same place; lines in c, the screen filled with screen. base and shadow change nothing."""
     u=.82*180*s/17.6   # the part keeps the box of the earlier Iconoir laptop: its screen is 17.6 of 24 units wide, centred on x, the base at 22 units
     return part('laptop',x-12*u,y+78*s-22*u,24*u,24*u,c,screen)
 def question_circle(x,y,r,c=B):
-    """A circle with a white question mark, centre x y, radius r (svg/icons/help-circle-solid.svg)."""
+    """A circle with a white question mark, centre x y, radius r (the MDI help-circle icon)."""
     return part('help-circle-solid',x-r,y-r,2*r,2*r,c)
 def plus_circle(x,y,r,c=G):
-    """A circle with a white plus, centre x y, radius r (svg/icons/plus-circle-solid.svg)."""
+    """A circle with a white plus, centre x y, radius r (the MDI plus-circle icon)."""
     return part('plus-circle-solid',x-r,y-r,2*r,2*r,c)
 def excl(x,y,r,c=P):
-    """A circle with a white exclamation mark, centre x y, radius r (svg/icons/warning-circle-solid.svg, the icon)."""
+    """A circle with a white exclamation mark, centre x y, radius r (the MDI alert-circle icon)."""
     return part('warning-circle-solid',x-r,y-r,2*r,2*r,c)
 def building(x,y,s=1,c=B): return f'<rect x="{x-34*s:.0f}" y="{y-40*s:.0f}" width="{68*s:.0f}" height="{80*s:.0f}" rx="{4*s:.0f}" fill="{c}"/>'+''.join(f'<rect x="{x-24*s+(k%3)*18*s:.0f}" y="{y-30*s+(k//3)*20*s:.0f}" width="{11*s:.0f}" height="{12*s:.0f}" fill="#fff"/>' for k in range(9))
 def network(x,y,s=1,c=B): return f'<path d="M{x} {y-28*s:.0f} L{x-30*s:.0f} {y+24*s:.0f} M{x} {y-28*s:.0f} L{x+30*s:.0f} {y+24*s:.0f} M{x-30*s:.0f} {y+24*s:.0f} H{x+30*s:.0f}" {st(7*s,c)}/>'+''.join(f'<circle cx="{x+dx*s:.0f}" cy="{y+dy*s:.0f}" r="{14*s:.0f}" fill="{c}"/>' for dx,dy in ((0,-28),(-30,24),(30,24)))
@@ -497,8 +617,8 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     else: o+=f'<rect x="{x+w*.12:.0f}" y="{y+w*.12:.0f}" width="{w*.76:.0f}" height="{h-w*.24:.0f}" rx="{w*.06:.0f}" fill="{c}"/>'
     return o+'</g>'
 def gear(x,y,r,c,n=9,hole='#fff'):
-    """A cog of radius r in colour c, centred at x y. With 9 teeth it links to svg/icons/settings-filled.svg
-    (the settings icon, filled), whose hole is cut out; other numbers of teeth are drawn in place, with a hole
+    """A cog of radius r in colour c, centred at x y. With 9 teeth it links to the MDI cog icon,
+    whose hole is cut out; other numbers of teeth are drawn in place, with a hole
     in colour hole."""
     if n==9: return part('settings-filled',x-1.03*r,y-1.03*r,2.06*r,2.06*r,c)
     pts=[]
@@ -601,9 +721,9 @@ def pcard(x,y,w,h,c,rot=0,back=False):
     return o+'</g>'
 
 def flag_pole(x,y,w=120,c=B,fill=G):
-    """The triangle-flag (svg/icons/triangle-flag.svg), w wide, with the foot of its pole at x y and the flag in fill
+    """The triangle flag (the MDI flag-triangle icon), w wide, with the foot of its pole at x y and the flag in fill
     (fill="none" for lines only)."""
-    return icon('triangle-flag',x+w/6,y-w*.375,w,c).replace('/>',f' fill="{fill}"/>',1)
+    return icon('triangle-flag',x+w/6,y-w*.375,w,c)
 def chart_area(x0,y0,x1,y1,cols=10,rows=5,w=8,ticks=False):
     """The empty chart of Burndown and Burnup Chart: a light grid of cols by rows and the two axes, from x0 y0 (top left)
     to x1 y1 (bottom right). ticks adds short bars in place of the numbers: at the top and bottom of the y axis and at each
@@ -634,8 +754,8 @@ def environment(x,y,c,s=1,label=None):
     on Canary Release) puts the server higher and the label under it."""
     w,h=150*s,112*s
     card_=f'<g filter="url(#sh)"><rect x="{_n(x-w/2)}" y="{_n(y-h/2)}" width="{_n(w)}" height="{_n(h)}" rx="{_n(12*s)}" fill="#fff" stroke="{c}" stroke-width="{_n(6*s)}"/></g>'
-    if label is None: return card_+icon('server',x,y,76*s,c).replace('/>',f' fill="{ENV_LIGHT[c]}"/>',1)
-    return card_+icon('server',x,y-15*s,58*s,c).replace('/>',f' fill="{ENV_LIGHT[c]}"/>',1)+allowed_text(x,y+38*s,label,round(28*s),c,True)
+    if label is None: return card_+icon('server',x,y,76*s,c)
+    return card_+icon('server',x,y-15*s,58*s,c)+allowed_text(x,y+38*s,label,round(28*s),c,True)
 def share(x,y,label,c,s=1):
     """A share of the traffic, such as 5%, on a white pill with a shadow, centred at x y."""
     w,h=(30+17*len(label))*s,34*s

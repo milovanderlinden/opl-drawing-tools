@@ -10,7 +10,7 @@ def note(x,y,c,w=70,h=52):
     """Our sticky note (lib.sticky) w by h with its top left at x y, shifted, turned and written on at random."""
     j=w*.04
     return sticky(round(x+w/2+rnd.uniform(-j,j),1),round(y+h/2+rnd.uniform(-j,j),1),c,round(rnd.uniform(-5,5),1),rnd.choice((2,3)),w,h)
-def cup(x,y,w=220,c=B): return icon('coffee',x,y,w,c)   # a cup on a saucer (svg/icons/coffee.svg)
+def cup(x,y,w=220,c=B): return icon('coffee',x,y,w,c)   # a cup on a saucer (the MDI coffee icon)
 def board(x,y,w,h,cards):
     o=f'<g filter="url(#sh)"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#fff"/></g>'
     cw=w/3
