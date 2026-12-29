@@ -1,6 +1,6 @@
 # Domain Storytelling: the header, a domain expert tells a story and a moderator draws it on a board; the panel, a domain
 # story of seven sentences in pictograms; and the five stages.
-# Icons from Material Design Icons (the icons of these names): user, chat-bubble, chat-bubble-empty, chat-bubble-question, page, laptop, info-circle and
+# Icons from Material Design Icons (the icons of these names): user, chat-bubble, chat-bubble-empty, comment-question, page, laptop, info-circle and
 # check-circle-solid. The pictograms are all drawn at the same scale, so their lines are the same width.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import math,os,sys
@@ -56,7 +56,7 @@ header('domain-storytelling-illustration',o)
 # The stages.
 SX,SY,SW=150,140,150   # the person in Pick an example and Check
 stage('domain-storytelling-example',icon('user',SX,SY,SW,B)+filled('chat-bubble',272,82,110,B,"#fff"))
-stage('domain-storytelling-questions',''.join(filled('chat-bubble-question',90+k*110,130,104,B,"#fff") for k in range(3)))
+stage('domain-storytelling-questions',''.join(filled('comment-question',90+k*110,130,104,B,"#fff") for k in range(3)))
 stage('domain-storytelling-draw',header_board(66,56,.5,True))
 stage('domain-storytelling-check',icon('user',SX-62,SY,SW,B)+header_board(166,52,.437)+icon('check-circle-solid',366,212,56,G))
 o=header_board(12,80,.307)+arrow(160,130,190,130,R,ARROW_ST)

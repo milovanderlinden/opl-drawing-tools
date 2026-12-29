@@ -22,6 +22,6 @@ panel('leaders-eat-last-umbrella',o)
 # five habit stages
 stage('leaders-eat-last-early', icon('weather-sunset-up',150,125,160,"#f6b93b")+leader(290,105,1.0))
 stage('leaders-eat-last-drink', icon('coffee',170,130,150,B)+group(320,140,B,.6))
-stage('leaders-eat-last-help', leader(115,95,1.0)+icon('chat-bubble-question',225,80,100,LEAD)+group(320,150,B,.6))
+stage('leaders-eat-last-help', leader(115,95,1.0)+icon('comment-question',225,80,100,LEAD)+group(320,150,B,.6))
 stage('leaders-eat-last-extra-hour', timer(155,130,60,72)+leader(300,105,1.0))
 stage('leaders-eat-last-credit', icon('trophy',150,130,150,"#f2b705")+arrow(232,130,270,130,R,ARROW_ST)+group(330,140,B,.65))

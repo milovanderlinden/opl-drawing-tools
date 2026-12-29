@@ -1,7 +1,7 @@
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
 # Dissent Cards: the header, a fan of cards (the cards-playing icon), with a person asking a question and a person in red who
 # dissents; the deal and the curious panels; and the four stages. Icons from Material Design Icons (the icons of these
-# names): user, cards-playing, chat-bubble-question (a question), comment-alert (the dissent, in red), light-bulb, and the playing
+# names): user, cards-playing, comment-question (a question), comment-alert (the dissent, in red), light-bulb, and the playing
 # cards cards-playing-diamond (dark), cards-playing-heart (the red card) and cards-playing (the fan in the header, and the deck); orange arrows.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 K=B; RED="#c2410c"
@@ -15,7 +15,7 @@ def card(x,y,w,h,c,rot=0):
     return f'<g transform="rotate({rot} {_n(cx)} {_n(cy)})"><g filter="url(#sh)">{back}</g>{icon(name,cx,cy,h*1.2,c)}</g>'
 def ask(x,y,s=1):
     """A speech bubble with a question mark, in the place of the earlier lib.speech bubble at x y, scale s."""
-    return f'<g filter="url(#sh)">{icon("chat-bubble-question",x,y+3*s,86*s,B)}</g>'
+    return f'<g filter="url(#sh)">{icon("comment-question",x,y+3*s,86*s,B)}</g>'
 def dissent(x,y,s=1):
     """A red speech bubble with an exclamation mark, in the place of the earlier lib.speech bubble at x y, scale s."""
     return f'<g filter="url(#sh)">{icon("comment-alert",x,y+3*s,86*s,RED)}</g>'

@@ -2,92 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPL drawing editor</title>
 <link rel="stylesheet" href="/editor.css">
 </head>
 <body>
 <header>
-  <strong id="title">OPL drawing editor</strong>
-  <span id="partnote" hidden></span>
-  <span class="tools">
-    <button data-do="undo" title="Undo (Ctrl+Z)">Undo</button>
-    <button data-do="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
-    <span class="sep"></span>
-    <button data-do="dup" title="Duplicate (Ctrl+D)">Duplicate</button>
-    <button data-do="del" title="Delete (Del)">Delete</button>
-    <button data-do="group" title="Group (Ctrl+G)">Group</button>
-    <button data-do="ungroup" title="Ungroup (Ctrl+Shift+G)">Ungroup</button>
-    <span class="sep"></span>
-    <button data-do="lower" title="Lower (Page Down; Shift: to the back)">Lower</button>
-    <button data-do="raise" title="Raise (Page Up; Shift: to the front)">Raise</button>
-    <button data-do="flip" title="Mirror left to right (H)">Mirror</button>
-    <button data-do="reroll" title="Turn and write the stickies again, at random (R)">Re-roll stickies</button>
-    <span class="sep"></span>
-    <label title="Snap to a grid (G)"><input type="checkbox" id="grid"> Grid</label>
-    <select id="gridsize" title="The grid's size, in drawing units"><option>10</option><option selected>20</option><option>25</option><option>40</option><option>50</option></select>
-    <label title="Lines through the centre of the drawing (C)"><input type="checkbox" id="mid"> <span class="key md"></span> Centre</label>
-    <span class="sep"></span>
-    <span id="zones">
-      <label title="The square safe zone of a header, x 420–1180, y 170–830: what every crop shows, also the half-width crop on a desktop"><input type="checkbox" id="safe" checked> <span class="key sq"></span> Square</label>
-      <label title="The wide crop of a header, 2.2 : 1, y 136–864 over the full width: mobile and cards"><input type="checkbox" id="wide" checked> <span class="key wd"></span> Rectangle</label>
-    </span>
-    <button data-do="save" class="primary" title="Save the SVG and render the image (Ctrl+S)">Save and render</button>
-  </span>
+  <div class="brand">
+    <strong id="title">OPL drawing editor</strong>
+    <span id="dirtybadge" hidden>Unsaved</span>
+    <span id="partnote" hidden></span>
+  </div>
+  <div class="tools">
+    <div class="toolgroup" title="History">
+      <button data-do="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+      <button data-do="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+    </div>
+    <div class="toolgroup" title="Edit the selection">
+      <button data-do="dup" title="Duplicate (Ctrl+D)" disabled>Duplicate</button>
+      <button data-do="copy" title="Copy the selection, or the whole drawing when nothing is selected (Ctrl+C)" disabled>Copy</button>
+      <button data-do="paste" title="Paste into this drawing (Ctrl+V)" disabled>Paste</button>
+      <button data-do="del" title="Delete (Del)" disabled>Delete</button>
+      <button data-do="group" title="Group (Ctrl+G)" disabled>Group</button>
+      <button data-do="ungroup" title="Ungroup (Ctrl+Shift+G)" disabled>Ungroup</button>
+    </div>
+    <div class="toolgroup" title="Arrange">
+      <button data-do="lower" title="Lower (Page Down; Shift: to the back)" disabled>Lower</button>
+      <button data-do="raise" title="Raise (Page Up; Shift: to the front)" disabled>Raise</button>
+      <button data-do="flip" title="Mirror left to right (H)" disabled>Mirror</button>
+      <button data-do="reroll" title="Turn and write the stickies again, at random (R)" disabled>Re-roll</button>
+    </div>
+    <div class="toolgroup view" title="View">
+      <label title="Snap to a grid (G)"><input type="checkbox" id="grid"> Grid</label>
+      <select id="gridsize" title="The grid's size, in drawing units"><option>10</option><option selected>20</option><option>25</option><option>40</option><option>50</option></select>
+      <label title="Lines through the centre of the drawing (C)"><input type="checkbox" id="mid"> Centre</label>
+      <span id="zones">
+        <label title="The square safe zone of a header, x 420–1180, y 170–830: what every crop shows"><input type="checkbox" id="safe" checked> Safe square</label>
+        <label title="The wide crop of a header, 2.2 : 1, y 136–864: mobile and cards"><input type="checkbox" id="wide" checked> Wide crop</label>
+      </span>
+    </div>
+    <button type="button" id="helpbtn" title="How to use the editor">Help</button>
+    <button data-do="save" class="primary" title="Save the SVG and render the image (Ctrl+S)" disabled>Save and render</button>
+  </div>
 </header>
 <main>
-  <aside>
-    <section id="propsec" hidden>
-      <h2>Properties</h2>
-      <div id="props"></div>
-      <div class="grid3">
-        <button data-do="centreX" title="Centre the selection from left to right in the drawing">Centre ↔</button>
-        <button data-do="centreY" title="Centre the selection from top to bottom in the drawing">Centre ↕</button>
-        <button data-do="centre" title="Centre the selection in the drawing">Centre</button>
-      </div>
-      <div id="segbox" class="grid2" hidden>
-        <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag">Curve</button>
-        <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends">Straight</button>
-      </div>
-      <div id="headbox" class="row" hidden title="The arrow head (our marker) at the start or the end of the selected lines">Arrow head
-        <label><input type="checkbox" id="headstart"> start</label>
-        <label><input type="checkbox" id="headend"> end</label>
-      </div>
-      <div id="discbox" class="row" hidden title="The width of the icon, sticky or part, its height in proportion, around its centre; on a disc, the disc follows it and its shadow keeps its size"><label for="discedit">Size</label><input id="discedit" class="num" inputmode="decimal" data-min="4" autocomplete="off"> wide<span id="discrow"> · disc radius <span id="discr"></span></span><label id="disctoggle" title="Put the icon on our white disc with a shadow (lib.icon_disc), or take it off"><input type="checkbox" id="ondiscsel"> on a disc</label></div>
-      <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" autocomplete="off"> %</div>
-      <div id="stickybox" hidden>
-        <div class="grid4" title="The writing on the selected stickies">
-          <button data-lines="0">Blank</button><button data-lines="2">2 lines</button><button data-lines="3">3 lines</button><button data-lines="4">4 lines</button>
+  <aside id="library">
+    <div class="libhead">
+      <h2>Drawings</h2>
+      <button type="button" id="newbtn" class="primary">New drawing</button>
+    </div>
+    <input id="find" type="search" placeholder="Search, e.g. human in the loop" autocomplete="off">
+    <div id="kinds" role="tablist" aria-label="Drawing kind">
+      <button type="button" data-kind="" class="on">All</button>
+      <button type="button" data-kind="hd">Headers</button>
+      <button type="button" data-kind="pn">Panels</button>
+      <button type="button" data-kind="st">Stages</button>
+      <button type="button" data-kind="ex">Examples</button>
+      <button type="button" data-kind="ic">Icons</button>
+      <button type="button" data-kind="parts/">Parts</button>
+    </div>
+    <div id="recentbox" hidden>
+      <h3>Recent</h3>
+      <div id="recent"></div>
+    </div>
+    <div id="list"></div>
+    <p class="hint">A file name says where the image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage. The website image drops the prefix.</p>
+  </aside>
+  <div id="stage">
+    <div id="empty">
+      <div class="welcome">
+        <h1>Edit a drawing</h1>
+        <p>Open a drawing on the left, or start a new header, panel or stage. Click a shape to move, turn or recolour it. Add stickies, arrows, icons and parts from the right.</p>
+        <div class="welcome-actions">
+          <button type="button" id="welcomefind">Find a drawing</button>
+          <button type="button" id="welcomenew" class="primary">New drawing</button>
         </div>
-        <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre">Make 100:84</button>
+        <p class="hint">Tip: press <kbd>/</kbd> to search, <kbd>Ctrl+C</kbd> to copy, <kbd>Ctrl+V</kbd> to paste into another drawing, <kbd>Ctrl+S</kbd> to save, <kbd>?</kbd> or Help for the keys.</p>
       </div>
-      <button data-do="openSelPart" id="openpart" class="part" hidden title="A part is one shape in a drawing. Open it to change it: saving it changes every drawing that uses it">Open the part to change it</button>
-      <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20 (lib.card)">Make board</button>
-      <div class="grid2" id="boardbtns" hidden>
-        <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower">Square board</button>
-        <button data-do="boardRect" title="1120 × 600, centred: our usual board">Rectangle board</button>
+    </div>
+    <div id="canvaswrap">
+      <div id="canvas">
+        <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
       </div>
+    </div>
+    <div id="zoombar" hidden>
+      <button type="button" id="zoomout" title="Zoom out">−</button>
+      <button type="button" id="zoomfit" title="Fit the drawing in the window">Fit</button>
+      <button type="button" id="zoomin" title="Zoom in">+</button>
+      <span id="zoomlabel">Fit</span>
+    </div>
+  </div>
+  <aside id="inspector">
+    <div id="tabs" role="tablist">
+      <button type="button" data-tab="shape" class="on" role="tab">Shape</button>
+      <button type="button" data-tab="add" role="tab">Add</button>
+      <button type="button" data-tab="layers" role="tab">Layers</button>
+    </div>
+    <section id="tab-shape" class="tab">
+      <section id="propsec">
+        <h2>Properties</h2>
+        <p id="noprop" class="hint">Click a shape on the drawing to change it. Shift+click adds to the selection. Alt+click picks a shape inside a group.</p>
+        <div id="props"></div>
+        <div class="grid3" id="centrebtns" hidden>
+          <button data-do="centreX" title="Centre the selection from left to right in the drawing">Centre ↔</button>
+          <button data-do="centreY" title="Centre the selection from top to bottom in the drawing">Centre ↕</button>
+          <button data-do="centre" title="Centre the selection in the drawing">Centre</button>
+        </div>
+        <div id="segbox" class="grid2" hidden>
+          <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag">Curve</button>
+          <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends">Straight</button>
+        </div>
+        <div id="headbox" class="row" hidden title="The arrow head at the start or the end of the selected lines">Arrow head
+          <label><input type="checkbox" id="headstart"> start</label>
+          <label><input type="checkbox" id="headend"> end</label>
+        </div>
+        <div id="discbox" class="row" hidden title="The width of the icon, sticky or part, its height in proportion, around its centre"><label for="discedit">Size</label><input id="discedit" class="num" inputmode="decimal" data-min="4" autocomplete="off"> wide<span id="discrow"> · disc radius <span id="discr"></span></span><label id="disctoggle" title="Put the icon on our white disc with a shadow, or take it off"><input type="checkbox" id="ondiscsel"> on a disc</label></div>
+        <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" autocomplete="off"> %</div>
+        <div id="stickybox" hidden>
+          <div class="grid4" title="The writing on the selected stickies">
+            <button data-lines="0">Blank</button><button data-lines="2">2 lines</button><button data-lines="3">3 lines</button><button data-lines="4">4 lines</button>
+          </div>
+          <button data-do="standardSticky" id="stdsticky" hidden title="Give the selected stickies our shape, 100:84, keeping their width and centre">Make 100:84</button>
+        </div>
+        <button data-do="openSelPart" id="openpart" class="part" hidden title="A part is one shape in a drawing. Open it to change it: saving it changes every drawing that uses it">Open the part to change it</button>
+        <button data-do="makeBoard" id="makeboard" hidden title="Make the selected rectangles boards: white, with our shadow, corner 20">Make board</button>
+        <div class="grid2" id="boardbtns" hidden>
+          <button data-do="boardSquare" title="740 × 600, centred: as 4Ls and Eisenhower">Square board</button>
+          <button data-do="boardRect" title="1120 × 600, centred: our usual board">Rectangle board</button>
+        </div>
+      </section>
+      <section>
+        <h2>Colour</h2>
+        <div id="palette"></div>
+        <p class="hint">Click a colour to use it for new shapes and to recolour the selection.</p>
+      </section>
     </section>
-    <section>
-      <h2>Open</h2>
-      <input id="find" type="search" placeholder="Filter drawings, e.g. st_event-modeling" autocomplete="off">
-      <div id="list"></div>
-      <p class="hint">The file name says where an image goes: <b>hd_</b> header, <b>pn_</b> panel, <b>st_</b> stage, <b>ex_</b> example, <b>ic_</b> icon. The image keeps the name without it: svg/st_x.svg becomes static/images/x.webp. <b>parts/</b> are our own compositions that drawings share: saving one renders every drawing that uses it.</p>
-    </section>
-    <section>
-      <h2>New</h2>
-      <div class="row">
-        <select id="newkind"><option value="hd">Header (hd_): top of a page, 1600 × 1000</option><option value="pn" selected>Panel (pn_): in the text, 1200 × 800</option><option value="st">Stage (st_): a step, 400 × 260</option></select>
-      </div>
-      <div class="row" id="newboardrow"><select id="newboard" title="The white board that holds a header's drawing"><option value="rect">on a rectangle board, 1120 × 600</option><option value="square">on a square board, 740 × 600</option><option value="">without a board</option></select></div>
-      <div class="row"><input id="newname" placeholder="image name, e.g. my-practice-flow" title="Without the prefix: the editor adds it"><button id="newgo">New</button></div>
-    </section>
-    <section>
-      <h2>Colour</h2>
-      <div id="palette"></div>
-      <p class="hint">Click a colour to use it for new shapes and to recolour the selection's main colour.</p>
-    </section>
-    <section>
+    <section id="tab-add" class="tab" hidden>
       <h2>Add</h2>
+      <p class="hint">New shapes land where you last clicked, or in the centre.</p>
       <div class="grid2">
         <button data-add="sticky" title="One of our stickies, 100:84">Sticky</button>
         <select id="stickyvar" title="The writing on a new sticky"><option value="">random lines</option><option value="0">blank</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
@@ -95,31 +147,63 @@
         <button data-add="card">Card</button>
         <button data-add="board" title="A header's board, behind everything">Board</button>
         <select id="board" title="The board's shape"><option value="rect">Rectangle</option><option value="square">Square</option></select>
-        <button data-add="gauge" title="Our gauge (lib.gauge), filled to the percentage">Gauge</button>
+        <button data-add="gauge" title="Our gauge, filled to the percentage">Gauge</button>
         <label class="pct" title="How far the gauge is filled"><input id="gaugepct" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" value="50" autocomplete="off"> %</label>
         <button data-add="timer">Timer</button>
         <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
       </div>
       <h3>Parts</h3>
-      <div id="addparts" title="Our own compositions (svg/parts/): one shape in a drawing; open the part to change it"></div>
+      <div id="addparts" title="Our own compositions: one shape in a drawing; open the part to change it"></div>
       <h3>Icons</h3>
       <label class="hint"><input type="checkbox" id="ondisc"> on a white disc with a shadow</label>
       <input id="pfind" type="search" placeholder="Filter icons, e.g. account" autocomplete="off">
       <div id="icons"></div>
     </section>
+    <section id="tab-layers" class="tab" hidden>
+      <h2>Layers</h2>
+      <p class="hint">Top of the list is in front. Click a layer to select it. Shift+click adds to the selection.</p>
+      <div id="layers"></div>
+    </section>
   </aside>
-  <div id="stage">
-    <p id="empty">Open a drawing on the left, or start a new one.</p>
-    <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
-  </div>
 </main>
 <footer><span id="status">Ready.</span><span id="info"></span></footer>
-<details id="keys">
-  <summary>Keys</summary>
-  <p>Click: select a shape · Shift+click: add to the selection · Alt+click: a shape inside a group · drag on the background: select an area · a part (lilac frame) is one shape: open it to change it</p>
-  <p>Arrows: move 1 (Shift: 10; with the grid on: one grid step, Shift: 1) · G: grid on or off · C: centre lines on or off · [ ]: turn 1° (Shift: 15°) · − =: scale 5% · corner square: scale · round handle: turn (Shift: 15° steps) · line and curve points: drag them; orange dots are ends, white ones Bézier control points (Shift: 15° steps)</p>
-  <p>Ctrl+Z / Ctrl+Shift+Z: undo, redo · Ctrl+D: duplicate · Del: delete · Ctrl+G, Ctrl+Shift+G: group, ungroup · Page Up/Down: raise, lower · H: mirror · R: re-roll stickies · Ctrl+A: all · Esc: none · Ctrl+S: save</p>
-</details>
+<dialog id="newdlg">
+  <form method="dialog" id="newform">
+    <h2>New drawing</h2>
+    <label>Kind
+      <select id="newkind"><option value="hd">Header: top of a page, 1600 × 1000</option><option value="pn" selected>Panel: in the text, 1200 × 800</option><option value="st">Stage: a step, 400 × 260</option></select>
+    </label>
+    <label id="newboardrow">Board
+      <select id="newboard" title="The white board that holds a header's drawing"><option value="rect">rectangle board, 1120 × 600</option><option value="square">square board, 740 × 600</option><option value="">without a board</option></select>
+    </label>
+    <label>Image name
+      <input id="newname" placeholder="e.g. my-practice-flow" title="Without the prefix: the editor adds it" autocomplete="off">
+    </label>
+    <p class="hint">The editor adds the prefix, so a panel named <b>my-practice-flow</b> becomes <b>pn_my-practice-flow</b>.</p>
+    <div class="dlgbtns">
+      <button type="button" id="newcancel">Cancel</button>
+      <button type="button" id="newgo" class="primary">Create</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="help">
+  <form method="dialog">
+    <h2>How to use the editor</h2>
+    <div class="helpgrid">
+      <div>
+        <h3>Select and move</h3>
+        <p>Click a shape to select it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Drag on the background to select an area. A part has a lilac frame: open it to change it.</p>
+        <p>Drag a shape to move it. The round handle turns it; the corner square scales it. Drag the ends of a line or arrow. Orange dots are ends; white dots are curve control points.</p>
+      </div>
+      <div>
+        <h3>Keys</h3>
+        <p>Arrows move 1 (Shift: 10; with the grid on: one grid step). G: grid. C: centre lines. [ ]: turn 1° (Shift: 15°). − =: scale 5%.</p>
+        <p>Ctrl+Z / Ctrl+Shift+Z undo and redo. Ctrl+C copy, Ctrl+X cut, Ctrl+V paste, also into another drawing. With nothing selected, copy takes the whole drawing. Ctrl+D duplicate. Del delete. Ctrl+G group, Ctrl+Shift+G ungroup. Page Up/Down raise and lower. H mirror. R re-roll stickies. Ctrl+A all. Esc none. Ctrl+S save. / search.</p>
+      </div>
+    </div>
+    <div class="dlgbtns"><button class="primary">Close</button></div>
+  </form>
+</dialog>
 <script src="/editor.js"></script>
 </body>
 </html>

@@ -46,7 +46,7 @@ for cx,cy,c,r in [(1060,250,Y,-9),(1196,268,BL,6),(1318,254,PK,-4),(996,748,LG,1
 header('action-steps-illustration',o)
 
 # The four stages, in the stage size: icons from Material Design Icons (user, chat-bubble, chat-bubble-empty,
-# chat-bubble-question), lib.pencil, our sticky notes, and the action card from the header, smaller.
+# comment-question), lib.pencil, our sticky notes, and the action card from the header, smaller.
 SOFT="#5d7a99"
 # 1 Talk: three people, two of them talking.
 o=''.join(icon('user',x,y,84) for x,y in ((90,182),(200,170),(310,182)))
@@ -56,7 +56,7 @@ stage('action-steps-talk',o)
 stage('action-steps-write',action_card(78,24,.4)+pencil(292,200,135,.5))
 # 3 Read: one person reads the card out, another asks a question.
 o=icon('user',90,184,92)+f'<g filter="url(#sh)">{icon("chat-bubble",96,64,72)}</g>'+action_card(150,70,.2)
-o+=icon('user',322,190,80,SOFT)+f'<g filter="url(#sh)">{icon("chat-bubble-question",330,82,60,SOFT)}</g>'
+o+=icon('user',322,190,80,SOFT)+f'<g filter="url(#sh)">{icon("comment-question",330,82,60,SOFT)}</g>'
 stage('action-steps-read',o)
 # 4 Review: two groups of sticky notes, each with its dot votes.
 o=''

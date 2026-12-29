@@ -5,7 +5,7 @@
 # Words kept, as asked (2026-12-25): the count, the questions, the goals, the average and the tally, and all the words
 # and numbers of the scale and the example vote.
 # The hands are svg/icons/hand-solid-0.svg to hand-solid-5.svg: the hand-front-left icon from Material Design Icons,
-# with the fingers that are not raised lowered to knuckles, and the thumb lowered except on 5. Icons from Material Design Icons (the icons of these names): user, chat-bubble-question, community and rhombus-arrow-right-solid.
+# with the fingers that are not raised lowered to knuckles, and the thumb lowered except on 5. Icons from Material Design Icons (the icons of these names): user, comment-question, community and rhombus-arrow-right-solid.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
@@ -40,9 +40,9 @@ header('confidence-voting-illustration',o)
 # 1 · Choose a goal: check in, gain consensus or move forward.
 def goal(cx,name,words,on=False):
     o=card(cx-52,62,104,140,rx=12)+(f'<rect x="{cx-52}" y="62" width="104" height="140" rx="12" fill="none" stroke="{OR}" stroke-width="5"/>' if on else '')
-    o+=icon(name,cx,104,46,OR if on else B).replace('/>',' fill="#fff"/>',1) if name=='chat-bubble-question' else icon(name,cx,104,46,OR if on else B)
+    o+=icon(name,cx,104,46,OR if on else B).replace('/>',' fill="#fff"/>',1) if name=='comment-question' else icon(name,cx,104,46,OR if on else B)
     return o+''.join(allowed_text(cx,152+i*20,l,15,B,True) for i,l in enumerate(words))
-stage('confidence-voting-goal',goal(86,'chat-bubble-question',['Check','in'])+goal(200,'community',['Gain','consensus'],True)
+stage('confidence-voting-goal',goal(86,'comment-question',['Check','in'])+goal(200,'community',['Gain','consensus'],True)
       +goal(314,'rhombus-arrow-right-solid',['Move','forward']))
 # 2 · State the question.
 stage('confidence-voting-question',icon('user',80,190,100,B)+bubble(140,40,220,96,['Should we do','this?'],22))

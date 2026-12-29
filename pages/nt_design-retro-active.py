@@ -1,6 +1,6 @@
 # Design Retro: Active: the header, the design journey on a card, with the designer and the Product Owner facing the
 # design guild; the panels, an example board and the four steps before the retro; and the four stages.
-# Icons from Material Design Icons (the icons of these names): user, thumbs-up, thumbs-down, chat-bubble, chat-bubble-question, journal, presentation, graph-up,
+# Icons from Material Design Icons (the icons of these names): user, thumbs-up, thumbs-down, chat-bubble, comment-question, journal, presentation, graph-up,
 # search, plus-circle-solid; the standard pencil; our sticky notes; orange arrows at the standard widths
 # (lib.ARROW_HD, ARROW_PN, ARROW_ST).
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
@@ -24,7 +24,7 @@ o=card(440,190,720,250)+journey((545,705,865,1025),315,140,x0=470,x1=1130)
 o+=icon('user',515,690,120,B)+icon('user',635,700,120,B)
 o+=arrow(712,658,858,658,R,ARROW_HD)+arrow(858,712,712,712,R,ARROW_HD)
 o+=''.join(icon('user',935+k*95,695+(k%2)*12,110,B) for k in range(3))
-o+=icon('thumbs-up',935,570,84,B)+filled('chat-bubble-question',1030,570,84,B,"#fff")+icon('thumbs-down',1125,570,84,B)
+o+=icon('thumbs-up',935,570,84,B)+filled('comment-question',1030,570,84,B,"#fff")+icon('thumbs-down',1125,570,84,B)
 header('design-retro-active-illustration',o)
 
 # Panel: an example board, redrawn without its words. The journey on top with two action notes under its first two

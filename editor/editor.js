@@ -2,20 +2,24 @@
 'use strict';
 const NS = 'http://www.w3.org/2000/svg';
 const $ = s => document.querySelector(s);
-const stage = $('#stage'), ov = $('#overlay');
+const stage = $('#stage'), canvas = $('#canvas'), wrap = $('#canvaswrap'), ov = $('#overlay');
 const r2 = v => Math.round(v * 100) / 100;
 const r3 = v => Math.round(v * 1000) / 1000;
 
 let cfg, names = [], icons = [], parts = [], partInfo = null, stamp = Date.now();
-let name = null, isNew = false, root = null, sel = [], hist = [], fut = [], dirty = false;
-let ink = '#154273', lastPt = null;
+let name = null, isNew = false, root = null, sel = [], hist = [], fut = [], dirty = false, saved = '';
+let ink = '#154273', lastPt = null, listKind = '', zoom = 1, tab = 'shape';
+let clip = null;
+try { clip = JSON.parse(sessionStorage.getItem('opl-clip') || 'null'); } catch (e) { clip = null; }
 
 // ---------- status ----------
 function status(msg, err = false) { const s = $('#status'); s.textContent = msg; s.className = err ? 'err' : ''; }
 function setDirty(d) {
-  dirty = d;
-  $('#title').textContent = name ? `${KIND_SHORT[kind()] || ''}: ${name}${dirty ? ' •' : ''}` : 'OPL drawing editor';
+  if (d === false) saved = root ? snapshot() : '';
+  dirty = isNew || (!!root && snapshot() !== saved);
+  $('#title').textContent = name ? `${KIND_SHORT[kind()] || ''}: ${pretty(name)}` : 'OPL drawing editor';
   $('#title').title = !name ? '' : partInfo ? `svg/${name}.svg, used by ${usedBy(partInfo.users)}` : `svg/${name}.svg → static/images/${name.slice(3)}.webp`;
+  $('#dirtybadge').hidden = !dirty;
 }
 const usedBy = us => us.length ? `${us.length} drawing${us.length > 1 ? 's' : ''}: ${us.join(', ')}` : 'no drawing yet';
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
@@ -58,48 +62,85 @@ const KINDS = {
   ic: 'Icons: an element icon, 240 × 240',
 };
 const KIND_SHORT = { hd: 'Header', pn: 'Panel', st: 'Stage', ex: 'Example', ic: 'Icon', part: 'Part' };
+const pretty = n => (n || '').replace(/^parts\//, '').replace(/^(hd|pn|st|ex|ic)_/, '').replace(/-/g, ' ');
+const thumbSrc = n => n.startsWith('parts/') ? `/svg/parts/${n.slice(6)}.svg` : `/svg/${n}.svg`;
+const matches = (n, f) => !f || n.toLowerCase().includes(f) || pretty(n).toLowerCase().includes(f);
 
-let openKinds = new Set();   // the groups the user opened
+let openKinds = new Set(['hd', 'pn', 'st', 'ex', 'ic', 'parts/']);   // the groups the user opened
+const thumbWatch = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    const img = e.target; img.src = img.dataset.src; thumbWatch.unobserve(img);
+  }
+}, { root: $('#library'), rootMargin: '80px' });
+function drawingBtn(n, pt) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'drawing';
+  b.dataset.name = n;
+  b.title = pt ? `svg/${n}.svg, used by ${usedBy(parts.find(p => 'parts/' + p.name === n).users)}` : `svg/${n}.svg → static/images/${n.slice(3)}.webp`;
+  b.classList.toggle('on', n === name);
+  const img = document.createElement('img');
+  img.alt = ''; img.dataset.src = thumbSrc(n); thumbWatch.observe(img);
+  const meta = document.createElement('span');
+  meta.className = 'meta';
+  meta.innerHTML = `<span class="pretty"></span><span class="file"></span>`;
+  meta.querySelector('.pretty').textContent = pretty(n);
+  meta.querySelector('.file').textContent = n;
+  b.append(img, meta);
+  b.addEventListener('click', () => openDrawing(n));
+  return b;
+}
+function fillRecent() {
+  const box = $('#recentbox'), rec = $('#recent');
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) { recent = []; }
+  recent = recent.filter(n => n.startsWith('parts/') ? parts.some(p => 'parts/' + p.name === n) : names.includes(n)).slice(0, 8);
+  box.hidden = !recent.length || !!$('#find').value.trim();
+  rec.innerHTML = '';
+  for (const n of recent) rec.appendChild(drawingBtn(n, n.startsWith('parts/')));
+}
+function remember(n) {
+  let recent = [];
+  try { recent = JSON.parse(localStorage.getItem('recent') || '[]'); } catch (e) { recent = []; }
+  localStorage.setItem('recent', JSON.stringify([n, ...recent.filter(x => x !== n)].slice(0, 12)));
+}
 function fillList() {
   const f = $('#find').value.trim().toLowerCase();
   const l = $('#list');
   l.innerHTML = '';
+  fillRecent();
+  document.querySelectorAll('#kinds button').forEach(b => b.classList.toggle('on', b.dataset.kind === listKind));
   const groups = { ...KINDS, 'parts/': 'Parts: our own compositions that drawings share' };
+  const flat = !!(f || listKind);
   for (const [k, label] of Object.entries(groups)) {
+    if (listKind && listKind !== k) continue;
     const pt = k === 'parts/';
-    const ns = pt ? parts.map(p => 'parts/' + p.name).filter(n => !f || n.includes(f)) : names.filter(n => n.startsWith(k + '_') && (!f || n.includes(f)));
+    const ns = pt ? parts.map(p => 'parts/' + p.name).filter(n => matches(n, f)) : names.filter(n => n.startsWith(k + '_') && matches(n, f));
     if (!ns.length) continue;
-    const d = document.createElement('details');
-    d.dataset.k = k;
-    d.open = openKinds.has(k) || (f && ns.length <= 40) || (name && name.startsWith(pt ? k : k + '_') && !f && openKinds.size === 0);
-    d.innerHTML = `<summary><b>${pt ? k : k + '_'}</b> ${label} <span class="n">${ns.length}</span></summary>`;
-    d.addEventListener('toggle', () => { if (d.open) openKinds.add(k); else openKinds.delete(k); });
     const ul = document.createElement('div');
     ul.className = 'names';
-    for (const n of ns) {
-      const b = document.createElement('button');
-      b.textContent = n;
-      b.title = pt ? `svg/${n}.svg, used by ${usedBy(parts.find(p => 'parts/' + p.name === n).users)}` : `svg/${n}.svg → static/images/${n.slice(3)}.webp`;
-      b.classList.toggle('on', n === name);
-      b.addEventListener('click', () => openDrawing(n));
-      ul.appendChild(b);
-    }
+    for (const n of ns) ul.appendChild(drawingBtn(n, pt));
+    if (flat) { l.appendChild(ul); continue; }
+    const d = document.createElement('details');
+    d.dataset.k = k;
+    d.open = openKinds.has(k);
+    d.innerHTML = `<summary><span>${pt ? 'Parts' : KIND_SHORT[k.slice(0, 2)] || k}</span> <span class="n">${ns.length}</span></summary>`;
+    d.addEventListener('toggle', () => { if (d.open) openKinds.add(k); else openKinds.delete(k); });
     d.appendChild(ul);
     l.appendChild(d);
   }
   if (!l.children.length) l.textContent = 'No drawing matches.';
-  // the open drawing: its group open, and the list scrolled so that it is the first name in view
-  const on = l.querySelector('.names button.on');
+  const on = l.querySelector('.drawing.on');
   if (on) {
     const d = on.closest('details');
-    if (!d.open) { d.open = true; openKinds.add(d.dataset.k); }
-    const list = on.parentElement;
-    list.scrollTop = on.offsetTop;   // .names is positioned, so offsetTop counts from its top
+    if (d && !d.open) { d.open = true; openKinds.add(d.dataset.k); }
+    on.scrollIntoView({ block: 'nearest' });
   }
 }
 $('#find').addEventListener('input', fillList);
-$('#find').addEventListener('keydown', e => { const b = $('#list .names button'); if (e.key === 'Enter' && b) openDrawing(b.textContent); });
+$('#find').addEventListener('keydown', e => { const b = $('#list .drawing'); if (e.key === 'Enter' && b) openDrawing(b.dataset.name); });
 $('#find').addEventListener('search', fillList);
+document.querySelectorAll('#kinds button').forEach(b => b.addEventListener('click', () => { listKind = b.dataset.kind; fillList(); }));
 
 async function openDrawing(n) {
   if (dirty && !confirm('Discard the changes to ' + name + '?')) return;
@@ -108,6 +149,7 @@ async function openDrawing(n) {
   if (!r.ok) return status('No drawing svg/' + n + '.svg', true);
   name = n; isNew = false; partInfo = null; location.hash = n;
   load(await r.text());
+  remember(n);
   fillList();
   status('Opened svg/' + n + '.svg');
 }
@@ -130,6 +172,7 @@ async function openPart(p) {
   sym.remove();
   name = 'parts/' + p; isNew = false; location.hash = name;
   load(new XMLSerializer().serializeToString(doc));
+  remember(name);
   fillList();
   status(`Opened the part svg/parts/${p}.svg, used by ${usedBy(j.users)}. Saving renders them again.`);
 }
@@ -154,8 +197,11 @@ function load(text) {
   if (doc.querySelector('parsererror')) return status('Not valid SVG', true);
   if (root) root.remove();
   root = document.importNode(doc.documentElement, true);
-  stage.insertBefore(root, ov);
+  canvas.insertBefore(root, ov);
   $('#empty').hidden = true;
+  $('#zoombar').hidden = false;
+  zoom = 1; applyZoom();
+  showTab(tab);
   ensureDefs();
   const g = groupDiscs();
   sel = []; hist = []; fut = []; lastPt = null;
@@ -269,6 +315,11 @@ function ensureDefs() {   // the shadow and arrow head of lib.svg, for shapes ad
 
 $('#newkind').addEventListener('change', () => { $('#newboardrow').hidden = $('#newkind').value !== 'hd'; });
 $('#newboardrow').hidden = $('#newkind').value !== 'hd';
+function openNew() { $('#newdlg').showModal(); $('#newname').focus(); }
+$('#newbtn').addEventListener('click', openNew);
+$('#welcomenew').addEventListener('click', openNew);
+$('#welcomefind').addEventListener('click', () => { $('#find').focus(); $('#find').select(); });
+$('#newcancel').addEventListener('click', () => $('#newdlg').close());
 $('#newgo').addEventListener('click', async () => {
   const k = $('#newkind').value, base = $('#newname').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '');
   if (!base) return status('Give the new drawing an image name.', true);
@@ -277,7 +328,9 @@ $('#newgo').addEventListener('click', async () => {
   if (dirty && !confirm('Discard the changes to ' + name + '?')) return;
   const j = await getJSON('/api/blank?kind=' + k + (k === 'hd' ? '&board=' + $('#newboard').value : ''));
   name = n; isNew = true; location.hash = n;
+  $('#newdlg').close();
   load(j.svg); setDirty(true);
+  remember(n);
   status('New drawing ' + n + ': save it to create svg/' + n + '.svg');
 });
 
@@ -380,11 +433,11 @@ function bake(rec, c, f) {   // scale by f about c (drawing coordinates), in eac
 
 // ---------- history ----------
 const snapshot = () => root.innerHTML;
-function commit(snap) { hist.push(snap); if (hist.length > 200) hist.shift(); fut = []; setDirty(true); }
+function commit(snap) { hist.push(snap); if (hist.length > 200) hist.shift(); fut = []; setDirty(true); status('Ready.'); }
 function change(fn) { if (!root) return; const s = snapshot(); if (fn() !== false) { commit(s); draw(); } }
 function restore(from, to) {
   if (!from.length) return;
-  to.push(snapshot()); root.innerHTML = from.pop(); sel = []; setDirty(true); draw();
+  to.push(snapshot()); root.innerHTML = from.pop(); sel = []; setDirty(true); draw(); status(dirty ? 'Ready.' : 'Back to the last saved drawing.');
 }
 
 // ---------- overlay ----------
@@ -442,6 +495,8 @@ function draw() {
   ov.innerHTML = o;
   info();
   props();
+  fillLayers();
+  syncChrome();
 }
 $('#safe').addEventListener('change', draw);
 $('#mid').checked = localStorage.getItem('mid') === '1';
@@ -618,12 +673,14 @@ function drag(e, move, end) {
 
 stage.addEventListener('pointerdown', e => {
   if (!root || e.button !== 0) return;
+  if (!wrap.contains(e.target)) return;
   const h = e.target.closest && e.target.closest('[data-h]');
   if (h) { e.preventDefault(); return handle(h.dataset.h, e); }
   const it = pick(e.target, e.altKey);
   if (!it) { lastPt = snapP(pt(e)); if (!e.shiftKey) sel = []; draw(); return band(e); }
   if (e.shiftKey) { sel = sel.includes(it) ? sel.filter(s => s !== it) : [...sel, it]; return draw(); }
   if (!sel.includes(it)) sel = [it];
+  showTab('shape');
   draw();
   move(e);
 });
@@ -765,7 +822,9 @@ function fieldsFor(el) {
 let propsFor = null, propsFields = [];
 function props() {
   const sec = $('#propsec'), box = $('#props');
-  sec.hidden = !sel.length;
+  sec.hidden = false;
+  $('#noprop').hidden = !!sel.length;
+  $('#centrebtns').hidden = !sel.length;
   $('#boardbtns').hidden = !(sel.length === 1 && isBoard(sel[0]));
   stickyProps();
   gaugeProps();
@@ -948,6 +1007,9 @@ const commands = {
     const d = 20 * (cfg.sizes[kind()] ? size().note / 100 : 1);
     sel = order(sel).map(el => { const c = el.cloneNode(true); c.removeAttribute('id'); el.parentNode.insertBefore(c, order(sel).at(-1).nextSibling); const v = vecLocal(c, d, d); setT(c, `translate(${r2(v.x)} ${r2(v.y)})`, c.getAttribute('transform')); tidy(c); return c; });
   }),
+  copy: copySel,
+  cut: () => { if (copySel() !== false) commands.del(); },
+  paste: pasteClip,
   group: () => change(() => {
     if (sel.length < 2) return false;
     const parent = sel[0].parentNode;
@@ -961,14 +1023,17 @@ const commands = {
     const gs = sel.filter(el => el.tagName === 'g');
     if (!gs.length) return false;
     const out = [];
+    let n = 0;
     for (const g of gs) {
-      const extra = [...g.attributes].map(a => a.name).filter(n => n !== 'transform');
+      const extra = [...g.attributes].map(a => a.name).filter(a => a !== 'transform' && a !== 'xmlns' && !a.startsWith('xmlns:'));
       if (extra.length) { status(`This group carries ${extra.join(', ')} (such as the shadow): it stays a group.`, true); out.push(g); continue; }
       const t = g.getAttribute('transform') || '';
       for (const c of [...g.children]) { if (t) { setT(c, t, c.getAttribute('transform')); tidy(c); } g.parentNode.insertBefore(c, g); out.push(c); }
       g.remove();
+      n++;
     }
     sel = out;
+    if (!n) return false;
   }),
   raise: e => change(() => { if (!sel.length) return false; for (const el of order(sel).reverse()) { const n = el.nextElementSibling; if (e && e.shiftKey) el.parentNode.appendChild(el); else if (n) n.after(el); } }),
   lower: e => change(() => {
@@ -1096,7 +1161,8 @@ function buildIcons() {
   for (const [f, id] of icons) {
     const b = document.createElement('button');
     b.title = id; b.dataset.id = id;
-    b.innerHTML = `<svg viewBox="0 0 24 24"><use href="/svg/icons/${f}.svg#${id}" width="24" height="24" color="#154273"/></svg>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24"><use href="/svg/icons/${f}.svg#${id}" width="24" height="24" color="#154273"/></svg><span></span>`;
+    b.querySelector('span').textContent = id;
     b.addEventListener('click', () => add({ kind: $('#ondisc').checked ? 'disc-icon' : 'icon', file: f, id, w: size().icon }));
     box.appendChild(b);
   }
@@ -1119,6 +1185,76 @@ $('#pfind').addEventListener('input', e => {
   const f = e.target.value.trim().toLowerCase();
   document.querySelectorAll('#icons button').forEach(b => { b.hidden = f && !b.dataset.id.includes(f); });
 });
+
+// ---------- clipboard ----------
+// Copy keeps the selection, or every shape when nothing is selected, so it can be pasted into another drawing.
+function stripIds(el) { el.removeAttribute('id'); el.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); }
+function copySel() {
+  if (!root) { status('Open a drawing first.', true); return false; }
+  const picked = sel.length ? sel : items();
+  if (!picked.length) { status('Nothing to copy.', true); return false; }
+  const chosen = order(picked.filter(el => !picked.some(o => o !== el && o.contains(el))));
+  const nodes = chosen.map(el => {
+    const c = el.cloneNode(true);
+    stripIds(c);
+    if (el.parentNode === root) return c;
+    const g = document.createElementNS(NS, 'g'), m = toRoot(el.parentNode);
+    g.setAttribute('transform', `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map(r3).join(' ')})`);
+    g.appendChild(c);
+    return g;
+  });
+  const vb = root.viewBox.baseVal;
+  clip = { from: name, n: 0, vb: { x: vb.x, y: vb.y, w: vb.width, h: vb.height }, box: union(chosen.map(box)), nodes: nodes.map(n => new XMLSerializer().serializeToString(n)) };
+  sessionStorage.setItem('opl-clip', JSON.stringify(clip));
+  syncChrome();
+  status(`Copied ${chosen.length} shape${chosen.length > 1 ? 's' : ''}${sel.length ? '' : ' of this drawing'}. Open another drawing and paste.`);
+  return true;
+}
+function redrawUses(els) {   // a pasted <use> has no size until its icon has loaded
+  const again = () => { if (root) draw(); };
+  for (const el of els) for (const u of el.tagName === 'use' ? [el] : [...el.querySelectorAll('use')]) u.addEventListener('load', again, { once: true });
+  setTimeout(again, 50);
+  setTimeout(again, 250);
+}
+function pasteClip() {
+  if (!root) return status('Open a drawing first.', true);
+  if (!clip || !clip.nodes || !clip.nodes.length) return status('Copy shapes first.', true);
+  const html = clip.nodes.join('');
+  if (kind() === 'part' && /\/parts\//.test(html)) return status('A part goes in a drawing, not in another part.', true);
+  change(() => {
+    ensureDefs();
+    const els = frag(html);
+    if (!els.length) return false;
+    els.forEach(el => root.appendChild(el));
+    const b = clip.box, vb = root.viewBox.baseVal;
+    let dx = 0, dy = 0;
+    if (clip.from === name) {
+      clip.n = (clip.n || 0) + 1;
+      const d = 20 * (cfg.sizes[kind()] ? size().note / 100 : 1) * clip.n;
+      dx = d; dy = d;
+    } else if (b && clip.vb) {
+      const same = clip.vb.w === vb.width && clip.vb.h === vb.height;
+      const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      if (!same) {
+        dx = vb.x + (cx - clip.vb.x) / clip.vb.w * vb.width - cx;
+        dy = vb.y + (cy - clip.vb.y) / clip.vb.h * vb.height - cy;
+      } else if (b.x + b.w < vb.x || b.y + b.h < vb.y || b.x > vb.x + vb.width || b.y > vb.y + vb.height) {
+        dx = vb.x + vb.width / 2 - cx;
+        dy = vb.y + vb.height / 2 - cy;
+      }
+    }
+    if (dx || dy) els.forEach(el => {
+      const v = vecLocal(el, dx, dy);
+      setT(el, `translate(${r2(v.x)} ${r2(v.y)})`, el.getAttribute('transform'));
+      tidy(el);
+    });
+    sel = els;
+    redrawUses(els);
+  });
+  sessionStorage.setItem('opl-clip', JSON.stringify(clip));
+  const before = (saved.match(/<text\b/g) || []).length, now = (snapshot().match(/<text\b/g) || []).length;
+  status(now > before ? 'Pasted. This drawing now has more text than it had: saving will be refused.' : 'Pasted. Drag the shapes into place.', now > before);
+}
 
 // ---------- saving ----------
 async function save() {
@@ -1144,6 +1280,9 @@ document.addEventListener('keydown', e => {
   if (ctrl && k.toLowerCase() === 'z') return run(e.shiftKey ? commands.redo : commands.undo);
   if (ctrl && k.toLowerCase() === 'y') return run(commands.redo);
   if (ctrl && k.toLowerCase() === 'd') return run(commands.dup);
+  if (ctrl && k.toLowerCase() === 'c') return run(commands.copy);
+  if (ctrl && k.toLowerCase() === 'x') return run(commands.cut);
+  if (ctrl && k.toLowerCase() === 'v') return run(commands.paste);
   if (ctrl && k.toLowerCase() === 'g') return run(e.shiftKey ? commands.ungroup : commands.group);
   if (ctrl && k.toLowerCase() === 'a') return run(() => { sel = items(); draw(); });
   if (ctrl) return;
@@ -1163,6 +1302,74 @@ document.addEventListener('keydown', e => {
   if (k.toLowerCase() === 'c' && !ctrl) return run(() => { $('#mid').checked = !$('#mid').checked; $('#mid').dispatchEvent(new Event('change')); });
   if (k.toLowerCase() === 'g') return run(() => { $('#grid').checked = !gridOn(); $('#grid').dispatchEvent(new Event('change')); status(gridOn() ? `Grid on, ${gridSize()}.` : 'Grid off.'); });
   if (k.toLowerCase() === 'r') return run(commands.reroll);
+  if (k === '/' && !ctrl) return run(() => { $('#find').focus(); $('#find').select(); });
+  if (k === '?' || (e.shiftKey && k === '/')) return run(() => $('#help').showModal());
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#help').open) $('#help').close();
 });
 
+function showTab(id) {
+  tab = id;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  for (const t of ['shape', 'add', 'layers']) $('#tab-' + t).hidden = t !== id;
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+$('#helpbtn').addEventListener('click', () => $('#help').showModal());
+
+function applyZoom() {
+  canvas.style.width = (zoom * 100) + '%';
+  canvas.style.height = (zoom * 100) + '%';
+  $('#zoomlabel').textContent = zoom === 1 ? 'Fit' : Math.round(zoom * 100) + '%';
+  if (root) draw();
+}
+function setZoom(z) { zoom = Math.min(4, Math.max(.5, Math.round(z * 20) / 20)); applyZoom(); }
+$('#zoomin').addEventListener('click', () => setZoom(zoom + .25));
+$('#zoomout').addEventListener('click', () => setZoom(zoom - .25));
+$('#zoomfit').addEventListener('click', () => { zoom = 1; applyZoom(); wrap.scrollTo(0, 0); });
+wrap.addEventListener('wheel', e => {
+  if (!root || !(e.ctrlKey || e.metaKey)) return;
+  e.preventDefault();
+  setZoom(zoom + (e.deltaY < 0 ? .1 : -.1));
+}, { passive: false });
+
+function fillLayers() {
+  const box = $('#layers');
+  if (!box) return;
+  box.innerHTML = '';
+  if (!root) { box.innerHTML = '<p class="hint">Open a drawing to see its layers.</p>'; return; }
+  const els = items().slice().reverse();
+  if (!els.length) { box.innerHTML = '<p class="hint">This drawing has no shapes yet. Add one from the Add tab.</p>'; return; }
+  for (const el of els) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.classList.toggle('on', sel.includes(el));
+    const left = document.createElement('span'); left.textContent = describe(el, false);
+    const right = document.createElement('span'); right.className = 'kind';
+    const full = describe(el), short = describe(el, false);
+    right.textContent = full.startsWith(short) ? full.slice(short.length).replace(/^, /, '') : full;
+    b.append(left, right);
+    b.addEventListener('click', e => {
+      sel = e.shiftKey ? (sel.includes(el) ? sel.filter(s => s !== el) : [...sel, el]) : [el];
+      showTab('layers');
+      draw();
+    });
+    box.appendChild(b);
+  }
+}
+
+function syncChrome() {
+  const has = !!root, hasSel = sel.length > 0;
+  const dis = {
+    undo: !hist.length, redo: !fut.length, save: !has,
+    dup: !hasSel, copy: !has || !items().length, paste: !has || !clip || !clip.nodes || !clip.nodes.length,
+    del: !hasSel, group: sel.length < 2,
+    ungroup: !sel.some(el => el.tagName === 'g'),
+    lower: !hasSel, raise: !hasSel, flip: !hasSel, reroll: !hasSel,
+  };
+  for (const [k, v] of Object.entries(dis)) document.querySelectorAll(`[data-do="${k}"]`).forEach(b => { b.disabled = v; });
+}
+
+$('#zones').hidden = true;
+syncChrome();
 init();

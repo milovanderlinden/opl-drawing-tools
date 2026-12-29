@@ -204,7 +204,7 @@ def save_part(name, body):
     r = subprocess.run([sys.executable, os.path.join(HERE, "render-svg.py"), "--part", name],
                        cwd=HERE, capture_output=True, text=True)
     if r.returncode:
-        return {"ok": False, "error": "Saved the part, but rendering failed: " + (r.stderr or r.stdout).strip()[-400:]}
+        return {"ok": False, "error": "Saved the part, but rendering failed: " + render_error(r)}
     return {"ok": True, "message": f"Saved svg/parts/{name}.svg and rendered the {len(used)} drawing{'s' * (len(used) != 1)} that use it: "
             + ", ".join(used) + "."}
 
@@ -229,8 +229,15 @@ def save(name, body, new=False):
     r = subprocess.run([sys.executable, os.path.join(HERE, "render-svg.py"), name],
                        cwd=HERE, capture_output=True, text=True)
     if r.returncode:
-        return {"ok": False, "error": "Saved the SVG, but rendering failed: " + (r.stderr or r.stdout).strip()[-400:]}
+        return {"ok": False, "error": "Saved the SVG, but rendering failed: " + render_error(r)}
     return {"ok": True, "message": (r.stdout.strip() or f"Saved svg/{name}.svg and rendered it.")}
+
+
+def render_error(r):
+    """A short reason from render-svg.py, without a Python traceback."""
+    text = (r.stderr or r.stdout or "").strip()
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.startswith(("Traceback", "File ", "^"))]
+    return (lines[-1] if lines else text)[-400:]
 
 
 class Handler(BaseHTTPRequestHandler):

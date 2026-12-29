@@ -1,6 +1,6 @@
 # Burndown: the header, a sprint burndown on a blank canvas: the work left (orange) follows the dashed target line
 # down to zero, where the flag marks the end of the sprint, with sticky notes and the pencil (edit-pencil)
-# next to it; the stages Draw the axes, Draw the target line, Burn it down and Talk about it (chat-bubble-question);
+# next to it; the stages Draw the axes, Draw the target line, Burn it down and Talk about it (comment-question);
 # and the four shapes. Bars stand in for the numbers and days. The example keeps its words (allowed_text); the photo is kept.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
@@ -29,7 +29,7 @@ stage('burndown-axes',base())
 stage('burndown-target',base()+TARGET)
 p=pts(SX0,SY0,SX1,SY1,LEFT[:5])
 stage('burndown-track',base()+TARGET+chart_line(p,R,5)+pencil(p[-1][0]+6,p[-1][1]+4,115,.32))
-stage('burndown-discuss',base()+TARGET+chart_line(pts(SX0,SY0,SX1,SY1,LEFT[:7]),R,5)+icon('chat-bubble-question',308,92,76,B).replace('/>',' fill="#fff"/>',1))
+stage('burndown-discuss',base()+TARGET+chart_line(pts(SX0,SY0,SX1,SY1,LEFT[:7]),R,5)+icon('comment-question',308,92,76,B).replace('/>',' fill="#fff"/>',1))
 
 # The shapes.
 def badge(name,x,y,r=19,c=P): return f'<g filter="url(#sh)"><circle cx="{x}" cy="{y}" r="{r}" fill="#fff"/></g>'+part(name,x-r,y-r,2*r,2*r,c)

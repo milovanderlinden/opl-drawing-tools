@@ -31,6 +31,8 @@ import time
 
 from PIL import Image
 
+import lib
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SVG = os.path.join(HERE, "svg")
 PREFIXES = ("hd_", "pn_", "st_", "ex_", "ic_")
@@ -79,7 +81,7 @@ def with_part_users(names):
 
 def render(base, images, png):
     """Render svg/<base>.svg to png and to the website's image."""
-    subprocess.run(["rsvg-convert", os.path.join(SVG, base + ".svg"), "-o", png], check=True, capture_output=True, text=True)
+    lib.svg_to_png(os.path.join(SVG, base + ".svg"), png)
     im = Image.open(png)                    # keep transparency where a drawing has it (icon images)
     if "A" in im.getbands() and im.getchannel("A").getextrema()[0] < 255:
         im.save(os.path.join(images, base[3:] + ".webp"), "WEBP", quality=88, method=6)

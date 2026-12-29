@@ -2,7 +2,7 @@
 # orange arrow to a flag; the panels compliance versus commitment and short loops with review points; and the stages
 # Give everyone a choice, Agree a review point, Keep it short and Review and adapt.
 # Icons from Material Design Icons (the icons of these names): user, chat-bubble-xmark, chat-bubble-check,
-# chat-bubble-question, bullhorn, triangle-flag, hand-solid-5 (raised hands, without people), check-circle-solid, search, refresh and
+# comment-question, bullhorn, triangle-flag, hand-solid-5 (raised hands, without people), check-circle-solid, search, refresh and
 # graph-up. The orange arrow and green flag of the header, also in the commitment panel; the grey arrow that goes nowhere.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os; __lib=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','lib.py'); exec(compile(open(__lib).read(),__lib,'exec'))
@@ -25,7 +25,7 @@ o=f'<rect x="30" y="60" width="550" height="680" rx="24" fill="#eef2f6"/><rect x
 o+=person(150,300,1.6,P)+icon('bullhorn',260,300,96,P)
 o+=''.join(f'<g transform="rotate(12 {360+k*70} 360)">{person(360+k*70,330,1.0,GREY)}</g>' for k in range(3))
 o+=big_arrow(90,580,270,580,GREY,ARROW_HD*.7)   # at the height of the arrow on the right, as far in from its box's edge
-for k,(name,c) in enumerate((('chat-bubble-check',G),('chat-bubble-xmark',P),('chat-bubble-question',B),('chat-bubble-check',G))):
+for k,(name,c) in enumerate((('chat-bubble-check',G),('chat-bubble-xmark',P),('comment-question',B),('chat-bubble-check',G))):
     x=700+k*115
     o+=person(x,330,1.1,SKIN[k])+say(name,x,240,74,c)
 o+=goal(680,580,1000,.7)   # the arrow and the flag of the header

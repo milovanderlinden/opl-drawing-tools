@@ -58,6 +58,27 @@ def save_webp(png,out):
     im=Image.open(png)
     if 'A' in im.getbands() and im.getchannel('A').getextrema()[0]<255: im.save(out,'WEBP',quality=88,method=6)
     else: im.convert('RGB').save(out,'WEBP',quality=88,method=6)
+def svg_to_png(src,dst):
+    """Render an SVG file to PNG. Uses rsvg-convert when it is installed, otherwise librsvg through Python."""
+    import shutil
+    if shutil.which('rsvg-convert'):
+        subprocess.run(['rsvg-convert',src,'-o',dst],check=True); return
+    try:
+        import gi, cairo
+        gi.require_version('Rsvg','2.0')
+        from gi.repository import Rsvg
+    except (ImportError, ValueError) as e:
+        raise FileNotFoundError('Rendering needs rsvg-convert (package librsvg2-bin), or Python with gi, cairo and gir1.2-rsvg-2.0.') from e
+    handle=Rsvg.Handle.new_from_file(src)
+    ok,w,h=handle.get_intrinsic_size_in_pixels()
+    if not ok or w<=0 or h<=0:
+        dim=handle.get_dimensions(); w,h=dim.width,dim.height
+    w,h=max(1,int(round(w))),max(1,int(round(h)))
+    surface=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h)
+    ctx=cairo.Context(surface)
+    vp=Rsvg.Rectangle(); vp.x=0; vp.y=0; vp.width=w; vp.height=h
+    handle.render_document(ctx,vp)
+    surface.write_to_png(dst)
 def kept(name):
     """True if svg/<name>.svg exists. A page script never overwrites a drawing: its SVG may have been edited
     by hand. To draw it again from code, delete the SVG first; to render an edited SVG, use render-svg.py."""
@@ -66,7 +87,7 @@ def kept(name):
     return False
 def render(name,s,out):
     if kept(name): return
-    open(SVG+name+'.svg','w').write(s); subprocess.run(['rsvg-convert',SVG+name+'.svg','-o',S+name+'.png'],check=True)
+    open(SVG+name+'.svg','w').write(s); svg_to_png(SVG+name+'.svg',S+name+'.png')
     save_webp(S+name+'.png',out)
 def t(x,y,s,fs,col=B,bold=False,anchor="middle",font=F):
     return f'<text x="{x:.1f}" y="{y:.1f}" {font} font-size="{fs}"{" font-weight=\"bold\"" if bold else ""} fill="{col}" text-anchor="{anchor}">{s.replace("&","&amp;")}</text>'
@@ -549,7 +570,7 @@ def fitstage(name,body,margin=16):
     if kept('st_'+name): return
     big=svg(1200,1060,body,bg=False).replace('viewBox="0 0 1200 1060"','viewBox="-400 -400 1200 1060"')
     tmp=S+'fit_'+name; open(tmp+'.svg','w').write(embed_parts(big))
-    subprocess.run(['rsvg-convert',tmp+'.svg','-o',tmp+'.png'],check=True)
+    svg_to_png(tmp+'.svg',tmp+'.png')
     x0,y0,x1,y1=Image.open(tmp+'.png').getchannel('A').point(lambda a:255 if a>8 else 0).getbbox()
     x0-=400; x1-=400; y0-=400; y1-=400
     sc=min(1,(400-2*margin)/(x1-x0),(260-2*margin)/(y1-y0))
