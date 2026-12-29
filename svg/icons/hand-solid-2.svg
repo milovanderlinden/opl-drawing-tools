@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="-36 -36 72 72">
-  <!-- A hand with two fingers up, solid, for confidence voting: made from the "hand-front-left" icon from Material Design Icons by
+  <!-- A hand with two fingers up: the index and middle fingers, the thumb across the palm, pointing in. For confidence voting: made from the "hand-front-left" icon from Material Design Icons by
        Pictogrammers (https://pictogrammers.com/library/mdi/icon/hand-front-left/), @mdi/svg 7.4.47, svg/hand-front-left.svg,
-       by Google. The palm stays, the index and middle fingers stay up, the thumb points in across the palm, and each finger that is not raised points down toward the palm, so that only the raised fingers count.
-       The palm uses the same bottom curve as that icon, drawn in the 72 by 72 box of the other icons.
+       by Google. Drawn on the 24 grid of that icon, with its finger widths, gaps and round tips; a finger that is not raised is a short knuckle, and a gap of 1 sets off the thumb, along its top, round its tip and on along its underside. Made by hands.py, three times the 24 grid.
        Apache License 2.0: see LICENSE-mdi.txt in this folder.
        Colour: color="…" for the hand. lib.icon places it. -->
   <symbol id="hand-solid-2" viewBox="-36 -36 72 72" overflow="visible">
-    <path d="M-27 3.75C-27 1.68 -25.32 0 -23.25 0H-16.5V-26.25C-16.5 -28.32 -14.82 -30 -12.75 -30C-10.68 -30 -9 -28.32 -9 -26.25V0H-6V-32.25C-6 -34.32 -4.32 -36 -2.25 -36C-0.18 -36 1.5 -34.32 1.5 -32.25V0.45C1.5 1.29 2.16 1.95 3 1.95C3.84 1.95 4.5 1.29 4.5 0.45V-10.2C4.5 -12.27 6.18 -13.95 8.25 -13.95C10.32 -13.95 12 -12.27 12 -10.2V0.45C12 1.29 12.66 1.95 13.5 1.95C14.34 1.95 15 1.29 15 0.45V-7.95C15 -10.02 16.68 -11.7 18.75 -11.7C20.82 -11.7 22.5 -10.02 22.5 -7.95V11.25C22.5 24.93 11.43 36 -2.25 36C-15.93 36 -27 24.93 -27 11.25V3.75ZM-17.1 3.75H2.1C5.67 3.75 8.55 6.63 8.55 10.2C8.55 13.77 5.67 16.65 2.1 16.65L2.1 13.65C4.02 13.65 5.55 12.12 5.55 10.2C5.55 8.28 4.02 6.75 2.1 6.75H-17.1Z" fill="currentColor" fill-rule="evenodd"/>
+    <path d="M-27 11.25V8.25A3.75 3.75 0 0 1 -23.25 4.5H-3A3.75 3.75 0 0 1 -3 12H-10.5V15H-3A6.75 6.75 0 0 0 -3 1.5H-16.5V-26.25A3.75 3.75 0 0 1 -9 -26.25V-3H-6V-32.25A3.75 3.75 0 0 1 1.5 -32.25V-5.25H4.5V-6.75A3.75 3.75 0 0 1 12 -6.75V-5.25H15V-3.75A3.75 3.75 0 0 1 22.5 -3.75V11.25C22.5 24.93 11.43 36 -2.25 36S-27 24.93 -27 11.25Z" fill="currentColor"/>
   </symbol>
   <use href="#hand-solid-2" x="-36" y="-36" width="72" height="72" color="#8c8c8c"/>
 </svg>

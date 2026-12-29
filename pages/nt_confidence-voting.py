@@ -5,7 +5,8 @@
 # Words kept, as asked (2026-12-25): the count, the questions, the goals, the average and the tally, and all the words
 # and numbers of the scale and the example vote.
 # The hands are svg/icons/hand-solid-0.svg to hand-solid-5.svg: the hand-front-left icon from Material Design Icons.
-# On 0 to 4 the thumb points in across the palm, and each finger that is not raised points in toward the palm. On 5 the hand is open.
+# On 0 to 4 the thumb lies across the palm, pointing in, and each finger that is not raised is a short knuckle. On 5 the hand is open.
+# hands.py draws them.
 # Icons from Material Design Icons (the icons of these names): user, comment-question, community and rhombus-arrow-right-solid.
 # Run from the website root. An SVG that already exists in svg/ is kept: delete it to draw it again.
 import os,sys
