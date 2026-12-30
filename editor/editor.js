@@ -587,15 +587,26 @@ function draw() {
     o += `<path d="M${cx} ${b.y - 3 * u} V${b.y - 26 * u}" stroke="#ec6624" stroke-width="${1.5 * u}"/>`;
     o += `<circle data-h="rot" cx="${cx}" cy="${b.y - 30 * u}" r="${h * .7}" fill="#fff" stroke="#ec6624" stroke-width="${2 * u}"/>`;
     o += `<rect data-h="scale" x="${b.x + b.w + 3 * u - h / 2}" y="${b.y + b.h + 3 * u - h / 2}" width="${h}" height="${h}" fill="#fff" stroke="#ec6624" stroke-width="${2 * u}"/>`;
-    const S = sel.length === 1 && seg(target(sel[0]));
-    if (S) {
-      const P = S.P;
-      if (S.type === 'C') for (const [e, c] of [[P[0], P[1]], [P[3], P[2]]])
-        o += `<path d="M${e.x} ${e.y} L${c.x} ${c.y}" stroke="#154273" stroke-width="${1.5 * u}" stroke-dasharray="${4 * u} ${3 * u}"/>`;
-      P.forEach((p, i) => {
-        const ctrl = S.type === 'C' && (i === 1 || i === 2);
-        o += ctrl ? `<circle data-h="pt${i}" cx="${p.x}" cy="${p.y}" r="${h * .75}" fill="#fff" stroke="#154273" stroke-width="${2.5 * u}"/>`
-                  : `<circle data-h="pt${i}" cx="${p.x}" cy="${p.y}" r="${h * .8}" fill="#ec6624" stroke="#fff" stroke-width="${2 * u}"/>`;
+    const L = sel.length === 1 && lineOf(target(sel[0]));
+    if (!L) { lineEl = null; activeNode = null; activeSect = null; }
+    if (L) {
+      const { NP, SP, S } = L, f = p => `${p.x} ${p.y}`;
+      if (target(sel[0]) !== lineEl) { lineEl = target(sel[0]); activeNode = null; activeSect = null; }
+      if (activeNode != null && activeNode >= NP.length) activeNode = null;
+      if (activeSect != null && activeSect >= S.length) activeSect = null;
+      const sd = i => `M${f(NP[i])} ${S[i].type === 'C' ? `C${f(SP[i].a)} ${f(SP[i].b)}` : 'L'} ${f(NP[i + 1])}`;
+      const sw = Math.max(14 * u, (+target(sel[0]).getAttribute('stroke-width') || 0) * Math.hypot(toRoot(target(sel[0])).a, toRoot(target(sel[0])).b));
+      if (activeSect != null)   // the selected section
+        o += `<path d="${sd(activeSect)}" fill="none" stroke="#2b8fd6" stroke-opacity=".45" stroke-width="${10 * u}" stroke-linecap="round" pointer-events="none"/>`;
+      S.forEach((s, i) => { o += `<path data-h="s${i}" d="${sd(i)}" fill="none" stroke="#000" stroke-opacity="0" stroke-width="${sw}" pointer-events="stroke"/>`; });   // a section to click
+      S.forEach((s, i) => {
+        if (s.type !== 'C') return;
+        o += `<path d="M${f(NP[i])} L${f(SP[i].a)} M${f(NP[i + 1])} L${f(SP[i].b)}" stroke="#154273" stroke-width="${1.5 * u}" stroke-dasharray="${4 * u} ${3 * u}" pointer-events="none"/>`;
+        for (const ab of ['a', 'b']) o += `<circle data-h="c${i}${ab}" cx="${SP[i][ab].x}" cy="${SP[i][ab].y}" r="${4.5 * u}" fill="#fff" stroke="#154273" stroke-width="${2 * u}"/>`;
+      });
+      NP.forEach((p, i) => {   // the points: small squares, the active one larger with a blue rim
+        const a = i === activeNode, w = (a ? 11 : 8) * u;
+        o += `<rect data-h="n${i}" x="${p.x - w / 2}" y="${p.y - w / 2}" width="${w}" height="${w}" fill="#ec6624" stroke="${a ? '#2b8fd6' : '#fff'}" stroke-width="${(a ? 2.5 : 1.5) * u}"/>`;
       });
     }
   }
@@ -611,64 +622,98 @@ $('#mid').addEventListener('change', () => { localStorage.setItem('mid', $('#mid
 $('#wide').addEventListener('change', draw);
 new ResizeObserver(() => draw()).observe(stage);
 
-// A path of one segment: a straight line (M … L, H or V: lib.arrow, ruled lines) or one Bézier curve (M … C: lib.curve;
-// M … Q, a quadratic one, read as the same curve in C form). Absolute or relative. Its points in its own coordinates (pts)
-// and in the drawing's (P): a line has its two ends, a curve its start, two control points and end. Editing it writes
-// it back as M … L or M … C.
-function segPts(d) {
-  const tok = (d || '').match(/[MmLlHhVvCcQq]|-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?/g);
+// A line is a path of one stroke: M, then sections L, H, V, C or Q (absolute or relative, no Z, arcs or second M):
+// lib.arrow, lib.curve and the bumps of Continuous Integration. Its points N and, per section, a type: straight (L)
+// or curved (C, with control points a and b; a Q is read as the same curve in C form). In its own numbers, and in the
+// drawing's (NP, and SP for the control points). Editing writes it back absolute, as M … L … C ….
+// A path of more than one section is a line only without a fill, so that drawn shapes stay shapes.
+function parsePath(d) {
+  const tok = (d || '').match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g);
   if (!tok || !/^[Mm]$/.test(tok[0])) return null;
-  const num = i => (i < tok.length && !/[A-Za-z]/.test(tok[i])) ? +tok[i] : NaN;
-  const x0 = num(1), y0 = num(2), c = tok[3], rel = c && c === c.toLowerCase();
-  if (!isFinite(x0) || !isFinite(y0) || !c) return null;
-  const a = { x: x0, y: y0 }, P = (x, y) => rel ? { x: x0 + x, y: y0 + y } : { x, y };
-  const args = tok.slice(4), n = args.length, v = args.map(Number);
-  if (args.some(t => /[A-Za-z]/.test(t)) || v.some(x => !isFinite(x))) return null;   // more than one segment
-  switch (c.toUpperCase()) {
-    case 'L': return n === 2 ? { type: 'L', pts: [a, P(v[0], v[1])] } : null;
-    case 'H': return n === 1 ? { type: 'L', pts: [a, { x: rel ? x0 + v[0] : v[0], y: y0 }] } : null;
-    case 'V': return n === 1 ? { type: 'L', pts: [a, { x: x0, y: rel ? y0 + v[0] : v[0] }] } : null;
-    case 'C': return n === 6 ? { type: 'C', pts: [a, P(v[0], v[1]), P(v[2], v[3]), P(v[4], v[5])] } : null;
-    case 'Q': {
-      if (n !== 4) return null;
-      const q = P(v[0], v[1]), e = P(v[2], v[3]), k = 2 / 3;
-      return { type: 'C', pts: [a, { x: a.x + k * (q.x - a.x), y: a.y + k * (q.y - a.y) }, { x: e.x + k * (q.x - e.x), y: e.y + k * (q.y - e.y) }, e] };
+  const N = [], S = [];
+  let i = 0, cmd = '', cur = { x: 0, y: 0 };
+  const isN = () => i < tok.length && !/[A-Za-z]/.test(tok[i]);
+  const num = () => { if (!isN()) throw 0; return +tok[i++]; };
+  try {
+    while (i < tok.length) {
+      if (!isN()) { cmd = tok[i++]; if (!/^[MmLlHhVvCcQq]$/.test(cmd) || (/[Mm]/.test(cmd) && N.length)) return null; }
+      const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase(), o = cur;
+      const P = () => { const x = num(), y = num(); return rel ? { x: o.x + x, y: o.y + y } : { x, y }; };
+      if (C === 'M') { cur = P(); N.push(cur); cmd = rel ? 'l' : 'L'; continue; }   // numbers after M are an L
+      if (C === 'L') { cur = P(); S.push({ type: 'L' }); }
+      else if (C === 'H') { const v = num(); cur = { x: rel ? o.x + v : v, y: o.y }; S.push({ type: 'L' }); }
+      else if (C === 'V') { const v = num(); cur = { x: o.x, y: rel ? o.y + v : v }; S.push({ type: 'L' }); }
+      else if (C === 'C') { const a = P(), b = P(); cur = P(); S.push({ type: 'C', a, b }); }
+      else { const q = P(), k = 2 / 3; cur = P();   // Q
+        S.push({ type: 'C', a: { x: o.x + k * (q.x - o.x), y: o.y + k * (q.y - o.y) }, b: { x: cur.x + k * (q.x - cur.x), y: cur.y + k * (q.y - cur.y) } }); }
+      N.push(cur);
     }
-  }
-  return null;
+  } catch (_) { return null; }
+  if (!S.length || N.some(p => !isFinite(p.x) || !isFinite(p.y))) return null;
+  return { N, S };
 }
-function seg(el) {
+function lineOf(el) {
   if (!el || el.tagName !== 'path') return null;
-  const S = segPts(el.getAttribute('d'));
-  if (!S) return null;
-  const M = toRoot(el);
-  return { type: S.type, pts: S.pts, P: S.pts.map(p => new DOMPoint(p.x, p.y).matrixTransform(M)) };
+  const L = parsePath(el.getAttribute('d'));
+  if (!L || (L.S.length > 1 && el.getAttribute('fill') !== 'none')) return null;
+  const M = toRoot(el), tr = p => { const q = new DOMPoint(p.x, p.y).matrixTransform(M); return { x: q.x, y: q.y }; };
+  return { ...L, NP: L.N.map(tr), SP: L.S.map(s => s.type === 'C' ? { a: tr(s.a), b: tr(s.b) } : null),
+           type: L.S.every(s => s.type === 'L') ? 'L' : 'C' };
 }
-function setSeg(el, type, pts) {
+const seg = lineOf;
+function writeLine(el, L) {
   const f = p => `${r2(p.x)} ${r2(p.y)}`;
-  el.setAttribute('d', type === 'L' ? `M${f(pts[0])} L${f(pts[1])}` : `M${f(pts[0])} C${f(pts[1])} ${f(pts[2])} ${f(pts[3])}`);
+  el.setAttribute('d', `M${f(L.N[0])}` + L.S.map((s, i) => s.type === 'C' ? ` C${f(s.a)} ${f(s.b)} ${f(L.N[i + 1])}` : ` L${f(L.N[i + 1])}`).join(''));
 }
-function curveIt() {   // a straight line becomes a Bézier curve, bent a little so the control points show
-  change(() => {
-    const el = sel.length === 1 && target(sel[0]), S = seg(el);
-    if (!S || S.type !== 'L') return false;
-    const [a, b] = S.pts, dx = b.x - a.x, dy = b.y - a.y, k = .2;
-    setSeg(el, 'C', [a, { x: a.x + dx / 3 - dy * k, y: a.y + dy / 3 + dx * k }, { x: a.x + 2 * dx / 3 - dy * k, y: a.y + 2 * dy / 3 + dx * k }, b]);
-    sel = [el.parentNode === root ? el : sel[0]];
-  });
+const lerp = (p, q, t) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
+const bez = (p, a, b, q, t) => lerp(lerp(lerp(p, a, t), lerp(a, b, t), t), lerp(lerp(a, b, t), lerp(b, q, t), t), t);
+const atSect = (N, S, i, t) => S[i].type === 'C' ? bez(N[i], S[i].a, S[i].b, N[i + 1], t) : lerp(N[i], N[i + 1], t);   // S: S or SP
+function moveNode(L, k, q) {   // a point to q, the control points beside it along with it
+  const d = { x: q.x - L.N[k].x, y: q.y - L.N[k].y }, by = p => ({ x: p.x + d.x, y: p.y + d.y });
+  if (k > 0 && L.S[k - 1].type === 'C') L.S[k - 1].b = by(L.S[k - 1].b);
+  if (k < L.S.length && L.S[k].type === 'C') L.S[k].a = by(L.S[k].a);
+  L.N[k] = q;
 }
-function straighten() {
-  change(() => {
-    const el = sel.length === 1 && target(sel[0]), S = seg(el);
-    if (!S || S.type !== 'C') return false;
-    setSeg(el, 'L', [S.pts[0], S.pts[3]]);
+function splitSect(L, i, t) {   // a new point on section i, at t from its start; a curve stays the same curve
+  const p = L.N[i], q = L.N[i + 1], s = L.S[i];
+  if (s.type === 'L') { L.N.splice(i + 1, 0, lerp(p, q, t)); L.S.splice(i + 1, 0, { type: 'L' }); return; }
+  const ab = lerp(p, s.a, t), bc = lerp(s.a, s.b, t), cd = lerp(s.b, q, t), abc = lerp(ab, bc, t), bcd = lerp(bc, cd, t);
+  L.N.splice(i + 1, 0, lerp(abc, bcd, t));
+  L.S.splice(i, 1, { type: 'C', a: ab, b: abc }, { type: 'C', a: bcd, b: cd });
+}
+function removeNode(L, k) {   // a point away; the sections beside it become one
+  if (L.S.length < 2) return false;
+  if (k === 0) { L.N.shift(); L.S.shift(); return true; }
+  if (k === L.N.length - 1) { L.N.pop(); L.S.pop(); return true; }
+  const s0 = L.S[k - 1], s1 = L.S[k];
+  const m = s0.type === 'L' && s1.type === 'L' ? { type: 'L' }
+    : { type: 'C', a: s0.a || lerp(L.N[k - 1], L.N[k], 2 / 3), b: s1.b || lerp(L.N[k + 1], L.N[k], 2 / 3) };
+  L.S.splice(k - 1, 2, m); L.N.splice(k, 1);
+  return true;
+}
+function setSectType(L, i, type) {   // straight, or curved: bent a little, so that the control points show
+  const p = L.N[i], q = L.N[i + 1], dx = q.x - p.x, dy = q.y - p.y, k = .2;
+  L.S[i] = type === 'L' ? { type: 'L' }
+    : { type: 'C', a: { x: p.x + dx / 3 - dy * k, y: p.y + dy / 3 + dx * k }, b: { x: p.x + 2 * dx / 3 - dy * k, y: p.y + 2 * dy / 3 + dx * k } };
+}
+// The selected line's active point (clicked, or just added: Delete removes it) or active section (clicked: under
+// Properties it gets a point in its middle, or is made curved or straight).
+let lineEl = null, activeNode = null, activeSect = null;
+function editLine(fn) {   // change the selected line: fn gets its numbers, false changes nothing
+  return change(() => { const el = target(sel[0]), L = lineOf(el); if (!L || fn(L) === false) return false; writeLine(el, L); });
+}
+function delPoint() {
+  editLine(L => {
+    if (activeNode == null || activeNode >= L.N.length) return false;
+    if (!removeNode(L, activeNode)) { status('A line keeps at least one section.', true); return false; }
+    activeNode = null; activeSect = null; status('Point removed.');
   });
 }
 
 // ---------- arrow heads ----------
 // Our head is the marker #ah of lib.AH. On a line's start it is turned round: orient="auto-start-reverse", which
 // draws a marker-end as orient="auto" does.
-const lineLike = t => t && (t.tagName === 'line' || t.tagName === 'polyline' || (t.tagName === 'path' && (t.getAttribute('fill') === 'none' || (segPts(t.getAttribute('d')) || {}).type === 'L')));
+const lineLike = t => t && (t.tagName === 'line' || t.tagName === 'polyline' || (t.tagName === 'path' && (t.getAttribute('fill') === 'none' || (lineOf(t) || {}).type === 'L')));
 const headLines = () => sel.map(target).filter(lineLike);
 function headProps() {
   const ls = headLines();
@@ -677,6 +722,29 @@ function headProps() {
   $('#headstart').checked = ls.every(t => t.getAttribute('marker-start'));
   $('#headend').checked = ls.every(t => t.getAttribute('marker-end'));
 }
+// The style of a line: continuous, dashed (dashes 2.5 and gaps 1.8 times the line width, as most of our dashed
+// lines) or dotted (round dots 2.2 line widths apart, as lib.py's dotted lines: dash 1 and a round cap).
+const dashOf = t => { const d = (t.getAttribute('stroke-dasharray') || '').trim().split(/[\s,]+/).map(Number).filter(isFinite);
+  return !d.length || d.every(v => !v) ? 'solid' : d[0] <= 1 ? 'dotted' : 'dashed'; };
+function dashLine(t, style) {
+  const w = +t.getAttribute('stroke-width') || 1;
+  if (style === 'solid') { t.removeAttribute('stroke-dasharray'); return; }
+  if (style === 'dotted') { t.setAttribute('stroke-dasharray', `1 ${r2(w * 2.2)}`); t.setAttribute('stroke-linecap', 'round'); }
+  else t.setAttribute('stroke-dasharray', `${r2(w * 2.5)} ${r2(w * 1.8)}`);
+}
+function dashProps() {
+  const ls = headLines();
+  $('#dashbox').hidden = !ls.length;
+  if (!ls.length) return;
+  const st = new Set(ls.map(dashOf));
+  document.querySelectorAll('#dashbox [data-dash]').forEach(b => b.classList.toggle('on', st.size === 1 && st.has(b.dataset.dash)));
+}
+document.querySelectorAll('#dashbox [data-dash]').forEach(b => b.addEventListener('click', () => change(() => {
+  const ls = headLines().filter(t => dashOf(t) !== b.dataset.dash);
+  if (!ls.length) return false;
+  ls.forEach(t => dashLine(t, b.dataset.dash));
+  status(`${ls.length} line${ls.length > 1 ? 's' : ''} ${b.dataset.dash === 'solid' ? 'continuous' : b.dataset.dash}.`);
+})));
 function setHead(at, on) {
   change(() => {
     const ls = headLines();
@@ -712,7 +780,7 @@ function info() {
 const COLOUR_NAMES = { '#154273': 'dark blue', '#ec6624': 'orange', '#76b82a': 'green', '#c2410c': 'dark orange', '#ffd166': 'yellow',
   '#8fd3f4': 'light blue', '#f7a8b8': 'pink', '#b8e08a': 'light green', '#ffb489': 'light orange', '#ffffff': 'white',
   '#8aa0b8': 'soft grey', '#c7d3df': 'light grey', '#5d7a99': 'skin', '#8aa2bb': 'skin', '#3f5f80': 'skin', '#7d93ab': 'skin',
-  '#3f9b3a': 'palm green', '#f59e0b': 'amber', '#e5484d': 'red', '#9b59b6': 'purple' };
+  '#3f9b3a': 'palm green', '#f59e0b': 'amber', '#e5484d': 'red', '#9b59b6': 'purple', '#9b2f12': 'dark rust' };
 const colourName = c => c ? (COLOUR_NAMES[norm(c)] || norm(c)) : '';
 const partName = u => ((u.getAttribute('href') || '').match(/#([\w-]+)/) || [, ''])[1].replace(/^mdi-/, '');
 const iconPaint = u => u.getAttribute('color') || u.getAttribute('fill');
@@ -750,7 +818,7 @@ function describe(el, detail = true) {
     const S = seg(t);
     if (t.getAttribute('marker-start') && t.getAttribute('marker-end')) return with_(S && S.type === 'L' ? 'Double arrow' : 'Curved double arrow', c);
     if (t.getAttribute('marker-end') || t.getAttribute('marker-start')) return with_(S && S.type === 'L' ? 'Arrow' : S ? 'Curved arrow (Bézier)' : 'Curved arrow', c);
-    if (S) return with_(S.type === 'L' ? 'Line' : 'Curve (Bézier)', c);
+    if (S) return with_(S.type === 'L' ? 'Line' : 'Curve (Bézier)', c, S.S.length > 1 && `${S.S.length} sections`);
     return with_('Path', c);
   }
   if (t.tagName === 'circle') return with_('Circle', colourName(t.getAttribute('fill')));
@@ -825,6 +893,7 @@ function band(e) {
 }
 
 function handle(k, e) {
+  if (/^s\d+$/.test(k)) { activeSect = +k.slice(1); activeNode = null; draw(); return move(e); }   // a section of the line: select it, and drag the line
   const b = selBox(), c = { x: b.x + b.w / 2, y: b.y + b.h / 2 }, p0 = pt(e);
   const orig = sel.map(el => el.getAttribute('transform')), s = snapshot();
   let done = false;
@@ -844,18 +913,22 @@ function handle(k, e) {
       sel.forEach((el, i) => setT(el, rotate(el, c, a), orig[i]));
       done = true; draw(); status(`Turn ${a}°`);
     }, end);
-  } else {   // a point of a line or curve: an end, or a control point
-    const el = target(sel[0]), S = seg(el), i = +k.slice(2), last = S.pts.length - 1;
-    // Shift: in 15° steps from the point it belongs to (a control point from its end, an end from the other end)
-    const anchor = S.type === 'C' && i === 1 ? S.P[0] : S.type === 'C' && i === 2 ? S.P[3] : S.P[i === 0 ? last : 0];
+  } else {   // a point of a line (n0, n1 …), or a control point of a curved section (c0a, c0b …)
+    const el = target(sel[0]), L0 = lineOf(el), m = k.match(/^([nc])(\d+)([ab]?)$/);
+    if (!L0 || !m) return;
+    const i = +m[2];
+    if (m[1] === 'n') { activeNode = i; activeSect = null; draw(); }
+    // Shift: in 15° steps from the point it belongs to (a control point from its point, a point from the one before)
+    const anchor = m[1] === 'c' ? L0.NP[m[3] === 'a' ? i : i + 1] : L0.NP[i === 0 ? 1 : i - 1];
+    const copy = () => ({ N: L0.N.map(p => ({ ...p })), S: L0.S.map(s => ({ ...s })) });
     drag(e, (p, ev) => {
       if (ev.shiftKey) {
         const a = Math.round(Math.atan2(p.y - anchor.y, p.x - anchor.x) / (Math.PI / 12)) * (Math.PI / 12), r = Math.hypot(p.x - anchor.x, p.y - anchor.y);
         p = { x: anchor.x + r * Math.cos(a), y: anchor.y + r * Math.sin(a) };
       } else p = snapP(p);
-      const q = new DOMPoint(p.x, p.y).matrixTransform(toRoot(el).inverse());
-      const pts = S.pts.slice(); pts[i] = { x: q.x, y: q.y };
-      setSeg(el, S.type, pts);
+      const q = new DOMPoint(p.x, p.y).matrixTransform(toRoot(el).inverse()), L = copy();
+      if (m[1] === 'n') moveNode(L, i, { x: q.x, y: q.y }); else L.S[i][m[3]] = { x: q.x, y: q.y };
+      writeLine(el, L);
       done = true; draw();
     }, () => { if (done) { commit(s); draw(); } });
     return;
@@ -892,15 +965,14 @@ const posF = el => [
   F('y', () => r2(centreOf(el).y), v => moveBy(el, 0, +v - centreOf(el).y), { neg: 1 })];
 const turnF = el => F('turn °', () => angleOf(el), v => { const c = centreOf(el); setT(el, rotate(el, c, +v - angleOf(el)), el.getAttribute('transform')); tidy(el); }, { neg: 1, min: -360, max: 360 });
 const opacityF = t => F('opacity', () => t.getAttribute('opacity') ?? '', v => t.setAttribute('opacity', r2(+v)), { max: 1, empty: () => t.removeAttribute('opacity'), placeholder: '1' });
-const widthF = t => F('line width', () => t.getAttribute('stroke-width') ?? '', v => t.setAttribute('stroke-width', r2(+v)), { min: .5 });
-function endF(t, i, label) {   // the start (0) or end of a line or curve, in the drawing's numbers
-  const S = () => seg(t), at = () => { const s = S(); return s.P[i === 0 ? 0 : s.P.length - 1]; };
+const widthF = t => F('line width', () => t.getAttribute('stroke-width') ?? '', v => { const d = lineLike(t) && dashOf(t); t.setAttribute('stroke-width', r2(+v)); if (d && d !== 'solid') dashLine(t, d); }, { min: .5 });
+function endF(t, i, label) {   // a point of a line (-1: its end), in the drawing's numbers; its control points go along
+  const idx = L => i < 0 ? L.N.length - 1 : i, at = () => { const L = lineOf(t); return L.NP[idx(L)]; };
   const set = (axis, v) => {
-    const s = S(), k = i === 0 ? 0 : s.pts.length - 1, p = at(), q = { x: axis === 'x' ? +v : p.x, y: axis === 'y' ? +v : p.y };
-    const l = new DOMPoint(q.x, q.y).matrixTransform(toRoot(t).inverse()), pts = s.pts.slice();
-    if (s.type === 'C') { const c = k === 0 ? 1 : 2; pts[c] = { x: pts[c].x + l.x - pts[k].x, y: pts[c].y + l.y - pts[k].y }; }   // its control point goes along
-    pts[k] = { x: l.x, y: l.y };
-    setSeg(t, s.type, pts);
+    const L = lineOf(t), k = idx(L), p = L.NP[k], q = { x: axis === 'x' ? +v : p.x, y: axis === 'y' ? +v : p.y };
+    const l = new DOMPoint(q.x, q.y).matrixTransform(toRoot(t).inverse());
+    moveNode(L, k, { x: l.x, y: l.y });
+    writeLine(t, L);
   };
   return [F(label + ' x', () => r2(at().x), v => set('x', v), { neg: 1 }), F(label + ' y', () => r2(at().y), v => set('y', v), { neg: 1 })];
 }
@@ -1003,17 +1075,85 @@ function shapeFields(el) {
     case 'Gauge': return posF(el);
     case 'Board': return [attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 })];
     case 'Card': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner')];
-    case 'Rectangle': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner'), opacityF(t)];
+    case 'Rectangle': return [...posF(el), sideF(t, 'width', 'w', { min: 1 }), sideF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner'), opacityF(t)];
     case 'Circle': return [...posF(el), attrF(t, 'r', 'radius', { min: .5 }), opacityF(t)];
-    case 'Ellipse': return [...posF(el), attrF(t, 'rx', 'rx', { min: .5 }), attrF(t, 'ry', 'ry', { min: .5 }), opacityF(t)];
+    case 'Ellipse': return [...posF(el), sideF(t, 'rx', 'rx', { min: .5 }), sideF(t, 'ry', 'ry', { min: .5 }), opacityF(t)];
     case 'Text': { const b = textBlocks(t)[0] || [t]; return [wordsF(b), sizeF(b), ...posF(el)]; }
   }
-  if (seg(t)) return [...endF(t, 0, 'start'), ...endF(t, 1, 'end'), widthF(t), opacityF(t)];
+  const L = lineOf(t);
+  if (L) return [...endF(t, 0, 'start'), ...endF(t, -1, 'end'),
+    ...(activeNode > 0 && activeNode < L.N.length - 1 ? endF(t, activeNode, `point ${activeNode + 1}`) : []), widthF(t), opacityF(t)];
   if (t.tagName === 'line') return [attrF(t, 'x1', 'start x', { neg: 1 }), attrF(t, 'y1', 'start y', { neg: 1 }), attrF(t, 'x2', 'end x', { neg: 1 }), attrF(t, 'y2', 'end y', { neg: 1 }), widthF(t), opacityF(t)];
   if (t.tagName === 'path') return [...posF(el), ...(t.getAttribute('stroke') && t.getAttribute('stroke') !== 'none' ? [widthF(t)] : []), opacityF(t),
     F('path', () => t.getAttribute('d') || '', v => t.setAttribute('d', v), { text: 1, wide: 1 })];
   return posF(el);
 }
+// A square or a circle: a rectangle with its width equal to its height, an ellipse with rx equal to ry. Square (Circle)
+// under Properties makes it one; while it is one, a side typed in sets the other too. Unticking lets the sides go apart.
+const unlocked = new WeakSet();
+const pairOf = t => t.tagName === 'rect' ? ['width', 'height'] : t.tagName === 'ellipse' ? ['rx', 'ry'] : null;
+const locked = t => { const p = pairOf(t); return !!p && +t.getAttribute(p[0]) === +t.getAttribute(p[1]) && !unlocked.has(t); };
+const sideF = (t, a, label, o = {}) => F(label, () => t.getAttribute(a) ?? '', v => { for (const n of locked(t) ? pairOf(t) : [a]) t.setAttribute(n, r2(+v)); }, o);
+function squareProps() {
+  const t = sel.length === 1 && target(sel[0]), k = t && describe(sel[0], false);
+  const on = k === 'Rectangle' || k === 'Ellipse';
+  $('#squarebox').hidden = !on;
+  if (!on) return;
+  $('#squarelabel').textContent = k === 'Rectangle' ? 'Square' : 'Circle';
+  $('#squaresel').checked = locked(t);
+}
+$('#squaresel').addEventListener('change', e => {
+  const t = target(sel[0]), p = pairOf(t);
+  if (!p) return;
+  if (!e.target.checked) { unlocked.add(t); return draw(); }
+  unlocked.delete(t);
+  change(() => { if (t.getAttribute(p[1]) === t.getAttribute(p[0])) return false; t.setAttribute(p[1], t.getAttribute(p[0])); });
+});
+// The active section of the selected line: a point in its middle, and curved or straight; or the active point: remove it.
+// Built again only when one of them changes.
+let sectSig = '';
+const mdi = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/${n}.svg#mdi-${n}" fill="currentColor"/></svg>`;
+function sectProps() {
+  const box = $('#sectbox'), L = sel.length === 1 && lineOf(target(sel[0]));
+  box.hidden = !L;
+  if (!L) { sectSig = ''; return; }
+  const t = activeSect != null && L.S[activeSect] ? L.S[activeSect].type : '';
+  const sig = `${t}|${activeSect}|${activeNode}|${L.S.length}`;
+  if (sig === sectSig) return;
+  sectSig = sig;
+  const b = (k, n, label, title, off) => `<button type="button" data-sect="${k}" title="${title}"${off ? ' disabled' : ''}>${mdi(n)} ${label}</button>`;
+  box.innerHTML = t ? `<span class="what">Section</span><div class="grid2">`
+      + b('split', 'vector-point-plus', 'Add point', 'A point in the middle of this section')
+      + (t === 'L' ? b('C', 'vector-curve', 'Curve', 'Bend this section: drag its two control points') : b('L', 'vector-line', 'Straight', 'Make this section straight')) + '</div>'
+    : activeNode != null ? `<span class="what">Point</span><div class="grid2">`
+      + b('del', 'vector-point-minus', 'Remove point', 'Remove this point (Delete): the sections beside it become one', L.S.length < 2) + '</div>'
+    : `<p class="hint">Click a section of the line to bend, straighten or split it; click a point to remove it. Double-click the line to add a point there.</p>`;
+}
+$('#sectbox').addEventListener('click', e => {
+  const bt = e.target.closest('[data-sect]'); if (!bt) return;
+  const k = bt.dataset.sect;
+  if (k === 'del') return delPoint();
+  editLine(L => {
+    const i = activeSect;
+    if (i == null || !L.S[i]) return false;
+    if (k === 'split') { splitSect(L, i, .5); activeNode = i + 1; activeSect = null; return; }
+    if (L.S[i].type === k) return false;
+    setSectType(L, i, k);
+  });
+});
+// Double-click on the selected line: a new point on it, there.
+stage.addEventListener('dblclick', e => {
+  const h = e.target.closest && e.target.closest('[data-h]');
+  if (!root || (h && !/^s\d+$/.test(h.dataset.h))) return;
+  const L = sel.length === 1 && lineOf(target(sel[0]));
+  if (!L) return;
+  const p = pt(e), u = 1 / root.getScreenCTM().a, SP = L.S.map((s, j) => L.SP[j] ? { ...s, ...L.SP[j] } : s);
+  let best = null;
+  L.S.forEach((s, i) => { for (let n = 1; n < 60; n++) { const t = n / 60, q = atSect(L.NP, SP, i, t), d = Math.hypot(q.x - p.x, q.y - p.y); if (!best || d < best.d) best = { i, t, d }; } });
+  if (!best || best.d > 16 * u + (+target(sel[0]).getAttribute('stroke-width') || 0)) return;
+  editLine(M => { splitSect(M, best.i, best.t); activeNode = best.i + 1; activeSect = null; });
+  status('Point added: drag it, or press Delete to remove it.');
+});
 let propsFor = null, propsFields = [];
 function props() {
   const sec = $('#propsec'), box = $('#props');
@@ -1025,15 +1165,16 @@ function props() {
   stickyProps();
   gaugeProps();
   headProps();
+  dashProps();
   discProps();
   alignProps();
-  const S = sel.length === 1 && seg(target(sel[0]));
-  $('#segbox').hidden = !S;
-  if (S) { $('#curveit').hidden = S.type !== 'L'; $('#straighten').hidden = S.type !== 'C'; }
+  sectProps();
+  squareProps();
   $('#openpart').hidden = !(sel.length === 1 && isPart(target(sel[0])));
   $('#makeboard').hidden = !sel.some(el => target(el).tagName === 'rect' && !boardLike(target(el)));
+  shadowProps();
   if (sel.length !== 1) { box.innerHTML = sel.length ? `<span class="what">${sel.length} shapes</span>` : ''; propsFor = null; return; }
-  const el = sel[0], k = describe(el, false);   // build the fields again for another shape, or when it became another kind
+  const el = sel[0], k = describe(el, false) + (lineOf(target(el)) ? `:${activeNode}:${activeSect}` : '');   // build the fields again for another shape, or when it became another kind
   if (propsFor !== el || box.dataset.kind !== k) {
     propsFor = el; box.dataset.kind = k;
     propsFields = fieldsFor(el);
@@ -1177,6 +1318,38 @@ function makeBoard() {   // the selected rectangles as boards: white, with our s
     status(`Made ${n} board${n > 1 ? 's' : ''}.`);
   });
 }
+// Our shadow (filter url(#sh), as lib.py puts it on a group) on the selected shapes, or off them. A shape has it when
+// it, or a group in it, carries the shadow; a shape inside a shadowed group (picked with Alt+click) shares the group's,
+// so the box shows it ticked and greyed: select the group to change it.
+const ownShadows = el => [el, ...el.querySelectorAll('[filter="url(#sh)"]')].filter(n => n.getAttribute('filter') === 'url(#sh)');
+const inShadow = el => el.parentNode && el.parentNode !== root && shadowed(el.parentNode);
+function shadowProps() {
+  const box = $('#shadowbox'), i = $('#shadowsel');
+  box.hidden = !sel.length;
+  if (!sel.length) return;
+  const on = sel.map(el => ownShadows(el).length > 0 || !!inShadow(el));
+  i.checked = on.every(Boolean); i.indeterminate = !i.checked && on.some(Boolean);
+  i.disabled = sel.every(inShadow);
+}
+$('#shadowsel').addEventListener('change', e => {
+  const on = e.target.checked;
+  change(() => {
+    let n = 0;
+    sel = sel.map(el => {
+      if (inShadow(el)) return el;
+      const own = ownShadows(el);
+      if (!on) { own.forEach(s => s.removeAttribute('filter')); n += own.length ? 1 : 0; return el; }
+      if (own.length) return el;
+      ensureDefs();
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('filter', 'url(#sh)');
+      el.parentNode.insertBefore(g, el); g.appendChild(el); n++;
+      return g;
+    });
+    if (!n) return false;
+    status(on ? `Our shadow on ${n} shape${n > 1 ? 's' : ''}.` : `Shadow taken off ${n} shape${n > 1 ? 's' : ''}.`);
+  });
+});
 function board(w, h) {   // a header's board in a standard size, centred
   change(() => {
     const t = target(sel[0]), vb = root.viewBox.baseVal;
@@ -1268,9 +1441,8 @@ const commands = {
   centre: () => centre(),
   makeBoard,
   standardSticky,
-  curveIt,
   openSelPart,
-  straighten,
+  delPoint,
   boardSquare: () => board(740, 600),
   boardRect: () => board(1120, 600),
 };
@@ -1361,12 +1533,14 @@ async function add(q) {
 }
 const ADD = {
   sticky: () => ({ kind: 'sticky', w: size().note, lines: $('#stickyvar').value }),
-  arrow: () => ({ kind: 'arrow', w: size().note * .8, lw: size().arrow, c: ink === '#154273' ? '#ec6624' : ink }),
+  line: () => ({ kind: 'line', w: size().note * .8, lw: size().arrow }),
   card: () => ({ kind: 'card', w: size().note * 1.6, h: size().note * 1.1, c: '#ffffff' }),
   board: () => ({ kind: 'board', board: $('#board').value }),
   gauge: () => ({ kind: 'gauge', r: r2(size().note * .9), pct: $('#gaugepct').value, c: ink === '#154273' ? '#76b82a' : ink }),
   timer: () => ({ kind: 'timer', w: size().icon * 1.2, m: $('#minutes').value }),
   text: () => ({ kind: 'text', text: 'Text', fs: r2(size().note * .28) }),
+  ellipse: () => ({ kind: 'ellipse', w: r2(size().note * 1.2), h: r2(size().note * .6) }),
+  rect: () => ({ kind: 'rect', w: r2(size().note * 1.4), h: r2(size().note) }),
 };
 document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
   const i = $('#gaugepct');
@@ -1511,7 +1685,7 @@ document.addEventListener('keydown', e => {
   if (ctrl && k.toLowerCase() === 'g') return run(e.shiftKey ? commands.ungroup : commands.group);
   if (ctrl && k.toLowerCase() === 'a') return run(() => { sel = items(); draw(); });
   if (ctrl) return;
-  if (k === 'Delete' || k === 'Backspace') return run(commands.del);
+  if (k === 'Delete' || k === 'Backspace') return run(activeNode != null && sel.length === 1 && lineOf(target(sel[0])) ? commands.delPoint : commands.del);
   if (k === 'Escape') return run(() => { sel = []; draw(); });
   if (k === 'ArrowLeft') return run(() => nudge(-big, 0));
   if (k === 'ArrowRight') return run(() => nudge(big, 0));

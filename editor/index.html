@@ -125,15 +125,19 @@
           <button data-align="middle" title="Centre" aria-label="Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-align-center.svg#mdi-format-align-center" fill="currentColor"/></svg></button>
           <button data-align="end" title="Align right" aria-label="Align right"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-align-right.svg#mdi-format-align-right" fill="currentColor"/></svg></button>
         </div>
-        <div id="segbox" class="grid2" hidden>
-          <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag" aria-label="Curve"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-curve.svg#mdi-vector-curve" fill="currentColor"/></svg></button>
-          <button data-do="straighten" id="straighten" title="Make the curve a straight line between its ends" aria-label="Straight"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-line.svg#mdi-vector-line" fill="currentColor"/></svg></button>
+        <div id="sectbox" hidden title="The sections of the line, each straight or curved"></div>
+        <div id="squarebox" class="row" hidden title="Equal sides: a square or a circle; while ticked, a side typed in sets the other too"><label><input type="checkbox" id="squaresel"> <span id="squarelabel">Square</span></label></div>
+        <div id="dashbox" class="grid3" hidden title="The selected lines: continuous, dashed or dotted, in steps that follow the line width">
+          <button data-dash="solid" title="Continuous" aria-label="Continuous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt"/></svg></button>
+          <button data-dash="dashed" title="Dashed" aria-label="Dashed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-dasharray="5 3.5"/></svg></button>
+          <button data-dash="dotted" title="Dotted: round dots" aria-label="Dotted"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H21" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".1 4.5"/></svg></button>
         </div>
         <div id="headbox" class="row" hidden title="The arrow head at the start or the end of the selected lines">Arrow head
           <label><input type="checkbox" id="headstart"> start</label>
           <label><input type="checkbox" id="headend"> end</label>
         </div>
         <div id="discbox" class="row" hidden title="The width of the icon, sticky or part, its height in proportion, around its centre"><label for="discedit">Size</label><input id="discedit" class="num" inputmode="decimal" data-min="4" autocomplete="off"> wide<span id="discrow"> · disc radius <span id="discr"></span></span><label id="disctoggle" title="Put the icon on our white disc with a shadow, or take it off"><input type="checkbox" id="ondiscsel"> on a disc</label></div>
+        <div id="shadowbox" class="row" hidden title="Our shadow under the selected shapes, as on cards, boards and discs; for shapes together under one shadow, group them first"><label><input type="checkbox" id="shadowsel"> Shadow</label></div>
         <div id="gaugebox" class="row" hidden><label for="gaugeedit">Gauge filled to</label><input id="gaugeedit" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" autocomplete="off"> %</div>
         <div id="stickybox" hidden>
           <div class="grid4" title="The writing on the selected stickies">
@@ -157,18 +161,17 @@
     <section id="tab-add" class="tab" hidden>
       <h2>Add</h2>
       <p class="hint">New shapes land where you last clicked, or in the centre.</p>
+      <div id="prims" title="Primitives: plain shapes in the chosen colour"><button type="button" class="icon" data-add="line" title="Line: our line width in the chosen colour; Arrow head under Properties puts a head on it" aria-label="Line"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-line.svg#mdi-vector-line" fill="currentColor"/></svg></button><button type="button" class="icon" data-add="text" title="Text: a line of text; its words, size and alignment under Properties" aria-label="Text"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-text.svg#mdi-format-text" fill="currentColor"/></svg></button><button type="button" class="icon" data-add="ellipse" title="Ellipse in the chosen colour; set its rx and ry under Properties, or tick Circle" aria-label="Ellipse"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/ellipse.svg#mdi-ellipse" fill="currentColor"/></svg></button><button type="button" class="icon" data-add="rect" title="Rectangle in the chosen colour; set its width, height and corner under Properties, or tick Square" aria-label="Rectangle"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/rectangle.svg#mdi-rectangle" fill="currentColor"/></svg></button></div>
       <div class="grid2">
         <button data-add="sticky" title="One of our stickies, 100:84">Sticky</button>
         <select id="stickyvar" title="The writing on a new sticky"><option value="">random lines</option><option value="0">blank</option><option value="2">2 lines</option><option value="3">3 lines</option><option value="4">4 lines</option></select>
-        <button data-add="arrow" title="Arrow">Arrow</button>
-        <button data-add="card" title="Card">Card</button>
         <button data-add="board" title="A header's board, behind everything">Board</button>
         <select id="board" title="The board's shape"><option value="rect">Rectangle</option><option value="square">Square</option></select>
         <button data-add="gauge" title="Our gauge, filled to the percentage">Gauge</button>
         <label class="pct" title="How far the gauge is filled"><input id="gaugepct" class="num" inputmode="numeric" data-min="0" data-max="100" data-int="1" value="50" autocomplete="off"> %</label>
         <button data-add="timer" title="Timer">Timer</button>
         <select id="minutes" title="Timer minutes"><option>1</option><option>2</option><option selected>5</option><option>8</option><option>10</option><option>15</option><option>25</option><option>30</option><option>60</option></select>
-        <button data-add="text" title="A line of text">Text</button>
+        <button data-add="card" title="A white card with our shadow">Card</button>
       </div>
       <h3>Parts</h3>
       <div id="addparts" title="Our own compositions: one shape in a drawing; open the part to change it"></div>
@@ -218,7 +221,7 @@
       <div>
         <h3>Select and move</h3>
         <p>Click a shape to select it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Drag on the background to select an area. A part has a lilac frame: open it to change it. Select a shape to change its words under Properties.</p>
-        <p>Drag a shape to move it. The round handle turns it; the corner square scales it. Drag the ends of a line or arrow. Orange dots are ends; white dots are curve control points.</p>
+        <p>Drag a shape to move it. The round handle turns it; the corner square scales it. Drag the points of a line or arrow: orange squares are its points, white dots the control points of a curved section. Click a section to add a point in it or to make it curved or straight, under Properties. Double-click a line to add a point; click a point and press Delete to remove it.</p>
       </div>
       <div>
         <h3>Keys</h3>

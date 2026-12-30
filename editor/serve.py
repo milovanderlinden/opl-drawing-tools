@@ -49,8 +49,8 @@ PALETTE = {
     "skin": lib.SKIN,
     "grey": ["#8aa0b8", "#c7d3df", "#ffffff"],
     # accents of a few pages: palm green, amber, red and purple (the bricks and palms of Build the Bridges,
-    # and the priorities of Kanban Priorities, among others)
-    "accent": ["#3f9b3a", "#f59e0b", "#e5484d", "#9b59b6"],
+    # and the priorities of Kanban Priorities, among others), and dark rust (the shaded side of lib.button)
+    "accent": ["#3f9b3a", "#f59e0b", "#e5484d", "#9b59b6", "#9b2f12"],
 }
 # Sizes per kind of drawing: a sticky's width and an arrow's line width (lib.ARROW_*), and an icon's width.
 SIZES = {
@@ -225,6 +225,14 @@ def snippet(q):
                 + lib.gauge(x, y, r, pct / 100, c) + '</g>')
     if kind == "board":
         return BOARDS.get(q.get("board", [""])[0])
+    if kind == "line":   # a plain line, our line width, without an arrow head (Arrow head in the editor adds one)
+        return f'<path d="M{round(x - w)} {round(y)} L{round(x + w)} {round(y)}" {lib.st(lib._n(num(q, "lw", lib.ARROW_PN)), c)}/>'
+    if kind == "rect":   # a plain rectangle (a square when w and h are equal), around the spot
+        h = num(q, "h", w)
+        return f'<rect x="{lib._n(x - w / 2)}" y="{lib._n(y - h / 2)}" width="{lib._n(w)}" height="{lib._n(h)}" fill="{c}"/>'
+    if kind == "ellipse":   # a plain ellipse, w wide and h high, around the spot
+        h = num(q, "h", w / 2)
+        return f'<ellipse cx="{lib._n(x)}" cy="{lib._n(y)}" rx="{lib._n(w / 2)}" ry="{lib._n(h / 2)}" fill="{c}"/>'
     if kind == "card":
         h = num(q, "h", w * .7)
         return lib.card(round(x - w / 2), round(y - h / 2), round(w), round(h), c)
