@@ -207,8 +207,14 @@ def render(name,s,out):
     save_webp(S+name+'.png',out)
 def t(x,y,s,fs,col=B,bold=False,anchor="middle",font=F):
     return f'<text x="{x:.1f}" y="{y:.1f}" {font} font-size="{fs}"{" font-weight=\"bold\"" if bold else ""} fill="{col}" text-anchor="{anchor}">{s.replace("&","&amp;")}</text>'
+def lines_text(x,ys,lines,fs,col=B,bold=False,anchor="middle",font=F,_t=t):
+    """Several lines as one <text>, a <tspan> per line with its own x and y (the baselines ys): one text to edit,
+    in the editor's text box. One line is a plain <text>."""
+    if len(lines)==1: return _t(x,ys[0],lines[0],fs,col,bold,anchor,font)
+    spans=''.join(f'<tspan x="{x:.1f}" y="{y:.1f}">{l.replace("&","&amp;")}</tspan>' for y,l in zip(ys,lines))
+    return _t(x,ys[0],'',fs,col,bold,anchor,font).replace('></text>','>'+spans+'</text>')
 def tl(x,y,lines,fs,col=B,bold=False,anchor="middle",lh=1.2):
-    return ''.join(t(x,y+(i-(len(lines)-1)/2)*fs*lh+fs*.35,l,fs,col,bold,anchor) for i,l in enumerate(lines))
+    return lines_text(x,[y+(i-(len(lines)-1)/2)*fs*lh+fs*.35 for i in range(len(lines))],lines,fs,col,bold,anchor)
 def box(x,y,w,h,c,label=None,fs=18,ribs=True,sh=True):
     """A shipping-container style box."""
     o=(f'<g filter="url(#sh)">' if sh else '<g>')+f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(w,h)*.06:.0f}" fill="{c}"/></g>'
@@ -658,10 +664,11 @@ def wrap(s,width,fs,bold=False):
     return out+([cur] if cur else [])
 def allowed_lines(x,y,lines,fs,col=B,bold=False,anchor="middle",lh=1.25):
     """Several lines of allowed text (see allowed_text), centred as a block on y."""
-    return ''.join(_t(x,y+(i-(len(lines)-1)/2)*fs*lh+fs*.35,l,fs,col,bold,anchor) for i,l in enumerate(lines))
+    return lines_text(x,[y+(i-(len(lines)-1)/2)*fs*lh+fs*.35 for i in range(len(lines))],lines,fs,col,bold,anchor)
 def allowed_para(x,y,s,width,fs,col=B,bold=False,lh=1.3,font=None,anchor="start"):
     """Allowed text (see allowed_text) wrapped to width, from baseline y down: for the paragraphs of templates."""
-    return ''.join(_t(x,y+i*fs*lh,l,fs,col,bold,anchor,font or F) for i,l in enumerate(wrap(s,width,fs,bold)))
+    ls=wrap(s,width,fs,bold)
+    return lines_text(x,[y+i*fs*lh for i in range(len(ls))],ls,fs,col,bold,anchor,font or F) if ls else ''
 def text_sticky(cx,cy,c,s,w=NOTE,fs=None,r=0,col="#1f2d3d",shadow=True):
     """One of our sticky notes (100:84, no lines) with the words s written on it, wrapped to fit: for the examples and
     templates whose words are their content."""

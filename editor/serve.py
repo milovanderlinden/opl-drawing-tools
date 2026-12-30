@@ -41,13 +41,16 @@ RASTER = re.compile(r"^[\w.-]+\.(webp|png|jpg)$")
 STATIC = {"/": ("index.html", "text/html"), "/editor.js": ("editor.js", "text/javascript"),
           "/editor.css": ("editor.css", "text/css")}
 
-# The palette the editor offers: the lib.py colours, the soft greys used for lines, and white.
+# The palette the editor offers: the lib.py colours, the soft greys used for lines, white, and page accents.
 PALETTE = {
     "house": [lib.B, lib.R, lib.G, lib.P],
     "notes": [lib.Y, lib.BL, lib.PK, lib.LG, lib.OR],
     "light": lib.LIGHT,
     "skin": lib.SKIN,
     "grey": ["#8aa0b8", "#c7d3df", "#ffffff"],
+    # accents of a few pages: palm green, amber, red and purple (the bricks and palms of Build the Bridges,
+    # and the priorities of Kanban Priorities, among others)
+    "accent": ["#3f9b3a", "#f59e0b", "#e5484d", "#9b59b6"],
 }
 # Sizes per kind of drawing: a sticky's width and an arrow's line width (lib.ARROW_*), and an icon's width.
 SIZES = {

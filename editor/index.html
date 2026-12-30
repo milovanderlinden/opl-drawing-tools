@@ -109,10 +109,21 @@
         <h2>Properties</h2>
         <p id="noprop" class="hint">Click a shape on the drawing to change it. Shift+click adds to the selection. Alt+click picks a shape inside a group. Words on the selected shape can be edited here.</p>
         <div id="props"></div>
+        <div id="bgbox" hidden title="The background of the whole drawing">
+          <span class="what">Background</span>
+          <div class="grid2">
+            <button data-bg="none" title="No background: transparent" aria-label="Transparent"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/checkerboard.svg#mdi-checkerboard" fill="currentColor"/></svg></button><button data-bg="colour" title="A colour from the colour set" aria-label="Colour"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-color-fill.svg#mdi-format-color-fill" fill="currentColor"/></svg></button>
+          </div>
+        </div>
         <div class="grid3" id="centrebtns" hidden>
           <button data-do="centreX" title="Centre the selection from left to right in the drawing" aria-label="Centre horizontally"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-horizontal-align-center.svg#mdi-format-horizontal-align-center" fill="currentColor"/></svg></button>
           <button data-do="centreY" title="Centre the selection from top to bottom in the drawing" aria-label="Centre vertically"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-vertical-align-center.svg#mdi-format-vertical-align-center" fill="currentColor"/></svg></button>
           <button data-do="centre" title="Centre the selection in the drawing" aria-label="Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/image-filter-center-focus.svg#mdi-image-filter-center-focus" fill="currentColor"/></svg></button>
+        </div>
+        <div id="alignbox" class="grid3" hidden title="The alignment of the text: its lines left, centred or right">
+          <button data-align="start" title="Align left" aria-label="Align left"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-align-left.svg#mdi-format-align-left" fill="currentColor"/></svg></button>
+          <button data-align="middle" title="Centre" aria-label="Centre"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-align-center.svg#mdi-format-align-center" fill="currentColor"/></svg></button>
+          <button data-align="end" title="Align right" aria-label="Align right"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/format-align-right.svg#mdi-format-align-right" fill="currentColor"/></svg></button>
         </div>
         <div id="segbox" class="grid2" hidden>
           <button data-do="curveIt" id="curveit" title="Bend the line: a Bézier curve with two control points to drag" aria-label="Curve"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/vendor/mdi-svg/svg/vector-curve.svg#mdi-vector-curve" fill="currentColor"/></svg></button>
@@ -140,7 +151,7 @@
       <section>
         <h2>Colour</h2>
         <div id="palette"></div>
-        <p class="hint">Click a colour to use it for new shapes and to recolour the selection.</p>
+        <p class="hint" id="palettehint">Click a colour to use it for new shapes and to recolour the selection.</p>
       </section>
     </section>
     <section id="tab-add" class="tab" hidden>

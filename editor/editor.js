@@ -444,13 +444,54 @@ const selBox = () => union(sel.map(box));
 function isBg(el) {
   if (el.tagName !== 'rect') return false;
   const vb = root.viewBox.baseVal;
-  return !+el.getAttribute('x') && !+el.getAttribute('y') && +el.getAttribute('width') === vb.width && +el.getAttribute('height') === vb.height;
+  return (+el.getAttribute('x') || 0) === vb.x && (+el.getAttribute('y') || 0) === vb.y && +el.getAttribute('width') === vb.width && +el.getAttribute('height') === vb.height;
 }
+// ---------- background ----------
+// The background is a rect over the whole viewBox, straight after the defs. It can't be clicked, so that it never
+// gets in the way of the shapes on it. Properties sets it when nothing is selected: transparent (no rect), or a
+// colour from the palette, the one palette of the editor. A drawing keeps our gradient (url(#bg), as lib.svg) until
+// another colour is picked; no swatch is ringed for it.
+const PALETTE_HINT = 'Click a colour to use it for new shapes and to recolour the selection.';
+const bgRect = () => [...root.children].find(isBg);
+const bgFill = () => { const r = bgRect(); return r ? norm(r.getAttribute('fill')) : null; };
+let bgPicking = false;   // Colour chosen on a transparent drawing: the palette sets the background once a colour is picked
+// With nothing selected and Background on Colour, the palette (the only one) sets the background.
+const bgByPalette = () => !!root && !sel.length && (!!bgFill() || bgPicking);
+function setBg(fill) {   // null: transparent
+  bgPicking = false;
+  change(() => {
+    let r = bgRect();
+    if (!fill) { if (!r) { bgProps(); return false; } r.remove(); return; }
+    if (!r) {
+      const vb = root.viewBox.baseVal;
+      r = document.createElementNS(NS, 'rect');
+      if (vb.x) r.setAttribute('x', vb.x);
+      if (vb.y) r.setAttribute('y', vb.y);
+      r.setAttribute('width', vb.width); r.setAttribute('height', vb.height);
+      const defs = [...root.children].filter(n => n.tagName === 'defs').at(-1);
+      root.insertBefore(r, defs ? defs.nextSibling : root.firstChild);
+    } else if (norm(r.getAttribute('fill')) === norm(fill)) return false;
+    r.setAttribute('fill', fill);
+  });
+}
+function bgProps() {
+  const show = !!root && !sel.length;
+  $('#bgbox').hidden = !show;
+  if (!show) { bgPicking = false; $('#palettehint').textContent = PALETTE_HINT; return; }
+  const f = bgFill(), colour = !!f || bgPicking;
+  $('#bgbox [data-bg="none"]').classList.toggle('on', !colour);
+  $('#bgbox [data-bg="colour"]').classList.toggle('on', colour);
+  $('#palettehint').textContent = colour ? 'Click a colour to set the background of the drawing.' : PALETTE_HINT;
+  markInk();
+}
+$('#bgbox [data-bg="none"]').addEventListener('click', () => setBg(null));
+$('#bgbox [data-bg="colour"]').addEventListener('click', () => { if (!bgFill()) { bgPicking = true; bgProps(); } });
 const items = () => [...root.children].filter(e => e.tagName !== 'defs' && !isBg(e));
 function topOf(t) { while (t && t.parentNode !== root) t = t.parentNode; return t; }
 function pick(t, deep) {
   if (!root || !root.contains(t) || t === root) return null;
-  const it = deep ? t : topOf(t);
+  let it = deep ? t : topOf(t);
+  if (it && it.tagName === 'tspan') it = it.closest('text');   // a line of a text: the whole text
   if (!it || it.tagName === 'defs' || isBg(it) || it.closest('defs')) return null;
   return it;
 }
@@ -670,7 +711,8 @@ function info() {
 // What a selected shape is, in words, for the status bar.
 const COLOUR_NAMES = { '#154273': 'dark blue', '#ec6624': 'orange', '#76b82a': 'green', '#c2410c': 'dark orange', '#ffd166': 'yellow',
   '#8fd3f4': 'light blue', '#f7a8b8': 'pink', '#b8e08a': 'light green', '#ffb489': 'light orange', '#ffffff': 'white',
-  '#8aa0b8': 'soft grey', '#c7d3df': 'light grey', '#5d7a99': 'skin', '#8aa2bb': 'skin', '#3f5f80': 'skin', '#7d93ab': 'skin' };
+  '#8aa0b8': 'soft grey', '#c7d3df': 'light grey', '#5d7a99': 'skin', '#8aa2bb': 'skin', '#3f5f80': 'skin', '#7d93ab': 'skin',
+  '#3f9b3a': 'palm green', '#f59e0b': 'amber', '#e5484d': 'red', '#9b59b6': 'purple' };
 const colourName = c => c ? (COLOUR_NAMES[norm(c)] || norm(c)) : '';
 const partName = u => ((u.getAttribute('href') || '').match(/#([\w-]+)/) || [, ''])[1].replace(/^mdi-/, '');
 const iconPaint = u => u.getAttribute('color') || u.getAttribute('fill');
@@ -715,7 +757,7 @@ function describe(el, detail = true) {
   if (t.tagName === 'ellipse') return with_('Ellipse', colourName(t.getAttribute('fill')));
   if (t.tagName === 'line') return with_('Line', colourName(t.getAttribute('stroke')));
   if (t.tagName === 'image') return with_('Picture', (t.getAttribute('href') || '').split('/').pop());
-  if (t.tagName === 'text') return with_('Text', JSON.stringify(t.textContent.slice(0, 30)));
+  if (t.tagName === 'text') return with_('Text', JSON.stringify(linesOf_(t).join(' ').slice(0, 30)));
   if (t.tagName === 'g') return with_('Group', `${t.children.length} parts`);
   return t.tagName;
 }
@@ -862,17 +904,89 @@ function endF(t, i, label) {   // the start (0) or end of a line or curve, in th
   };
   return [F(label + ' x', () => r2(at().x), v => set('x', v), { neg: 1 }), F(label + ' y', () => r2(at().y), v => set('y', v), { neg: 1 })];
 }
-const wordsF = (t, label = 'words') => F(label, () => t.textContent, v => { t.textContent = v; }, { text: 1, wide: 1, empty: () => { t.textContent = ''; } });
-const sizeF = (t, label = 'size') => F(label, () => t.getAttribute('font-size') ?? '', v => t.setAttribute('font-size', r2(+v)), { min: 1 });
+// ---------- text ----------
+// A text of several lines is one <text> with a <tspan> per line, each with its own x and y (as lib.tl writes it).
+// Older drawings have a <text> per line: lines of the same size, colour, alignment and x, one under the other, are
+// one block here, and become one <text> when their words, size or alignment change.
+const tspans = t => [...t.children].filter(n => n.tagName === 'tspan');
+const linesOf_ = t => { const ts = tspans(t); return ts.length ? ts.map(n => n.textContent) : [t.textContent]; };
+const ysOf = t => { const ts = tspans(t); return ts.length ? ts.map(n => +(n.getAttribute('y') ?? t.getAttribute('y'))) : [+t.getAttribute('y')]; };
+const textKey = t => ['font-size', 'text-anchor', 'fill', 'font-weight', 'font-family'].map(a => t.getAttribute(a) || '').join('|');
+function textBlocks(el) {   // the blocks of text in a shape, each a list of <text> elements from top to bottom
+  const ts = el.tagName === 'text' ? [el] : [...el.querySelectorAll('text')].filter(t => !t.closest('defs'));
+  const blocks = [];
+  for (const t of ts.sort((a, b) => ysOf(a)[0] - ysOf(b)[0])) {
+    const fs = +t.getAttribute('font-size') || 16;
+    const b = blocks.find(b => { const l = b.at(-1);
+      return l.parentNode === t.parentNode && textKey(l) === textKey(t) && Math.abs(+l.getAttribute('x') - +t.getAttribute('x')) < 1 &&
+        !tspans(t).length && ysOf(t)[0] - ysOf(l).at(-1) > 0 && ysOf(t)[0] - ysOf(l).at(-1) < fs * 2; });
+    if (b) b.push(t); else blocks.push([t]);
+  }
+  return blocks;
+}
+function joined(block) {   // the block as one <text>: the others are joined into the first
+  const t = block[0];
+  if (block.length > 1) {
+    const lines = block.flatMap(linesOf_), ys = block.flatMap(ysOf);
+    writeLines(t, lines, ys);
+    for (const o of block.slice(1)) o.remove();
+    block.length = 1;
+  }
+  return t;
+}
+function writeLines(t, lines, ys) {   // the lines of t at the baselines ys
+  const x = t.getAttribute('x');
+  t.textContent = '';
+  if (lines.length === 1) { t.textContent = lines[0]; t.setAttribute('y', r2(ys[0])); return; }
+  t.setAttribute('y', r2(ys[0]));
+  lines.forEach((l, i) => {
+    const n = document.createElementNS(NS, 'tspan');
+    n.setAttribute('x', x); n.setAttribute('y', r2(ys[i])); n.textContent = l; t.appendChild(n);
+  });
+}
+function lineGap(t) { const ys = ysOf(t); return ys.length > 1 ? (ys.at(-1) - ys[0]) / (ys.length - 1) : (+t.getAttribute('font-size') || 16) * 1.25; }
+function setWords(block, v) {   // new lines, around the same middle, at the same line spacing
+  const t = joined(block), ys = ysOf(t), mid = (ys[0] + ys.at(-1)) / 2, gap = lineGap(t);
+  const lines = v.split('\n').map(l => l.trimEnd());
+  writeLines(t, lines, lines.map((_, i) => mid + (i - (lines.length - 1) / 2) * gap));
+}
+function setSize(block, v) {   // a new font size; the line spacing grows or shrinks with it
+  const t = joined(block), f = +v / (+t.getAttribute('font-size') || +v), ys = ysOf(t), mid = (ys[0] + ys.at(-1)) / 2;
+  t.setAttribute('font-size', r2(+v));
+  writeLines(t, linesOf_(t), ys.map(y => mid + (y - mid) * f));
+}
+function align(block, a) {   // left, centred or right, the block staying where it is
+  const t = joined(block), b = t.getBBox();
+  const x = r2(a === 'start' ? b.x : a === 'end' ? b.x + b.width : b.x + b.width / 2);
+  t.setAttribute('text-anchor', a); t.setAttribute('x', x);
+  for (const n of tspans(t)) n.setAttribute('x', x);
+}
+const anchorOf = t => t.getAttribute('text-anchor') || 'start';
+const wordsF = (block, label = 'words') => F(label, () => block.flatMap(linesOf_).join('\n'), v => setWords(block, v), { text: 1, wide: 1, area: 1 });
+const sizeF = (block, label = 'size') => F(label, () => block[0].getAttribute('font-size') ?? '', v => setSize(block, v), { min: 1 });
 // Text that belongs to the selected shape, such as the lines on a sticky: click selects the shape, and these fields change the words.
 function textFields(el) {
   if (target(el).tagName === 'text') return [];
-  const ts = [...el.querySelectorAll('text')];
-  return ts.flatMap((t, i) => {
-    const n = ts.length > 1 ? ` ${i + 1}` : '';
-    return [wordsF(t, 'words' + n), sizeF(t, 'size' + n)];
+  const bs = textBlocks(el);
+  return bs.flatMap((b, i) => {
+    const n = bs.length > 1 ? ` ${i + 1}` : '';
+    return [wordsF(b, 'words' + n), sizeF(b, 'size' + n)];
   });
 }
+function alignProps() {
+  const bs = sel.length === 1 ? textBlocks(target(sel[0]).tagName === 'text' ? target(sel[0]) : sel[0]) : [];
+  $('#alignbox').hidden = !bs.length;
+  if (!bs.length) return;
+  const a = anchorOf(bs[0][0]);
+  document.querySelectorAll('#alignbox [data-align]').forEach(b => b.classList.toggle('on', b.dataset.align === a));
+}
+document.querySelectorAll('#alignbox [data-align]').forEach(b => b.addEventListener('click', () => change(() => {
+  if (sel.length !== 1) return false;
+  const el = target(sel[0]).tagName === 'text' ? target(sel[0]) : sel[0];
+  const bs = textBlocks(el); if (!bs.length) return false;
+  for (const bl of bs) align(bl, b.dataset.align);
+  propsFor = null;   // the fields again: the blocks may have been joined
+})));
 function fieldsFor(el) {
   return [...textFields(el), ...shapeFields(el)];
 }
@@ -892,7 +1006,7 @@ function shapeFields(el) {
     case 'Rectangle': return [...posF(el), attrF(t, 'width', 'w', { min: 1 }), attrF(t, 'height', 'h', { min: 1 }), attrF(t, 'rx', 'corner'), opacityF(t)];
     case 'Circle': return [...posF(el), attrF(t, 'r', 'radius', { min: .5 }), opacityF(t)];
     case 'Ellipse': return [...posF(el), attrF(t, 'rx', 'rx', { min: .5 }), attrF(t, 'ry', 'ry', { min: .5 }), opacityF(t)];
-    case 'Text': return [wordsF(t), sizeF(t), ...posF(el)];
+    case 'Text': { const b = textBlocks(t)[0] || [t]; return [wordsF(b), sizeF(b), ...posF(el)]; }
   }
   if (seg(t)) return [...endF(t, 0, 'start'), ...endF(t, 1, 'end'), widthF(t), opacityF(t)];
   if (t.tagName === 'line') return [attrF(t, 'x1', 'start x', { neg: 1 }), attrF(t, 'y1', 'start y', { neg: 1 }), attrF(t, 'x2', 'end x', { neg: 1 }), attrF(t, 'y2', 'end y', { neg: 1 }), widthF(t), opacityF(t)];
@@ -905,12 +1019,14 @@ function props() {
   const sec = $('#propsec'), box = $('#props');
   sec.hidden = false;
   $('#noprop').hidden = !!sel.length;
+  bgProps();
   $('#centrebtns').hidden = !sel.length;
   $('#boardbtns').hidden = !(sel.length === 1 && isBoard(sel[0]));
   stickyProps();
   gaugeProps();
   headProps();
   discProps();
+  alignProps();
   const S = sel.length === 1 && seg(target(sel[0]));
   $('#segbox').hidden = !S;
   if (S) { $('#curveit').hidden = S.type !== 'L'; $('#straighten').hidden = S.type !== 'C'; }
@@ -925,16 +1041,22 @@ function props() {
     propsFields.forEach((f, n) => {
       const o = [f.text ? '' : 'inputmode="decimal"', f.wide ? 'class="wide"' : '', f.neg ? 'data-neg="1"' : '',
         f.min !== undefined ? `data-min="${f.min}"` : '', f.max !== undefined ? `data-max="${f.max}"` : '', f.placeholder ? `placeholder="${f.placeholder}"` : ''].join(' ');
-      h += `<label for="pp-${n}">${f.label}</label><input id="pp-${n}" data-f="${n}" ${o} autocomplete="off">`;
+      h += f.area
+        ? `<label for="pp-${n}">${f.label}</label><textarea id="pp-${n}" data-f="${n}" class="wide" rows="3" spellcheck="false" title="One line per row"></textarea>`
+        : `<label for="pp-${n}">${f.label}</label><input id="pp-${n}" data-f="${n}" ${o} autocomplete="off">`;
     });
     box.innerHTML = h;
-    box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => setField(propsFields[+i.dataset.f], i)));
+    box.querySelectorAll('input, textarea').forEach(i => i.addEventListener('change', () => { setField(propsFields[+i.dataset.f], i); if (i.tagName === 'TEXTAREA') propsFor = null; }));
   }
   box.querySelector('.what').textContent = describe(el);
-  box.querySelectorAll('input').forEach(i => { if (document.activeElement !== i) i.value = propsFields[+i.dataset.f].get(); });
+  box.querySelectorAll('input, textarea').forEach(i => {
+    if (document.activeElement === i) return;
+    i.value = propsFields[+i.dataset.f].get();
+    if (i.tagName === 'TEXTAREA') i.rows = Math.max(2, Math.min(8, i.value.split('\n').length));
+  });
 }
 function setField(f, i) {
-  const v = i.value.trim();
+  const v = f.area ? i.value.replace(/^\s*\n|\s+$/g, '') : i.value.trim();   // a text keeps its lines
   if (v === '' && f.empty) return change(() => { f.empty(); });
   if (v === '' || (!f.text && !isNum(v, i))) { status(`${f.label}: ${f.text ? 'a value' : numHint(i)}, please.`, true); i.value = f.get(); return; }
   change(() => { if (String(f.get()) === v) return false; f.set(v); });
@@ -1156,7 +1278,11 @@ document.querySelectorAll('[data-do]').forEach(b => b.addEventListener('click', 
 
 // ---------- colour ----------
 const SKIP = /^(none|transparent|currentcolor|context-stroke|context-fill|inherit)$|^url\(/i;
-const norm = c => { c = (c || '').trim().toLowerCase(); if (c === 'white' || c === '#fff') return '#ffffff'; if (c === 'black' || c === '#000') return '#000000'; return c; };
+const norm = c => {   // a colour as #rrggbb in lower case, so that #FFF, #fff and white match the palette's #ffffff
+  c = (c || '').trim().toLowerCase();
+  if (c === 'white') return '#ffffff'; if (c === 'black') return '#000000';
+  return /^#[0-9a-f]{3}$/.test(c) ? '#' + [...c.slice(1)].map(h => h + h).join('') : c;
+};
 function paints(el) {
   const out = [];
   for (const n of [el, ...el.querySelectorAll('*')]) for (const a of ['color', 'fill', 'stroke']) {
@@ -1165,8 +1291,15 @@ function paints(el) {
   }
   return out;
 }
+// The paints that give a shape its colour: those of its shapes and icons, leaving its words aside (a sticky with
+// three lines of dark blue text is the colour of the sticky); a shape of words only keeps the colour of its words.
+const TEXT = new Set(['text', 'tspan', 'textPath']);
+function shapePaints(el) {
+  const ps = paints(el), own = ps.filter(([n]) => !TEXT.has(n.tagName));
+  return own.length ? own : ps;
+}
 function mainColour(el) {   // the most used colour of a shape, leaving white and black aside unless there is no other
-  const ps = paints(el), count = {};
+  const ps = shapePaints(el), count = {};
   for (const [, , v] of ps) count[v] = (count[v] || 0) + 1;
   const best = list => list.sort((a, b) => count[b] - count[a])[0];
   return best(Object.keys(count).filter(v => v !== '#ffffff' && v !== '#000000')) || best(Object.keys(count).filter(v => v === '#ffffff'));
@@ -1174,7 +1307,7 @@ function mainColour(el) {   // the most used colour of a shape, leaving white an
 function recolour(c) {
   change(() => {
     if (!sel.length) return false;
-    for (const el of sel) { const m = mainColour(el); if (m) for (const [n, a, v] of paints(el)) if (v === m) n.setAttribute(a, c); }
+    for (const el of sel) { const m = mainColour(el); if (m) for (const [n, a, v] of shapePaints(el)) if (v === m) n.setAttribute(a, c); }
   });
 }
 function buildPalette() {
@@ -1183,7 +1316,7 @@ function buildPalette() {
     for (const c of cs) {
       const b = document.createElement('button');
       b.style.background = c; b.title = c; b.dataset.c = c;
-      b.addEventListener('click', () => { ink = c; markInk(true); if (sel.length) recolour(c); });
+      b.addEventListener('click', () => { if (bgByPalette()) return setBg(c); ink = c; markInk(true); if (sel.length) recolour(c); });
       p.appendChild(b);
     }
     const g = document.createElement('span'); g.className = 'gap'; p.appendChild(g);
@@ -1191,7 +1324,10 @@ function buildPalette() {
   markInk(true);
 }
 function markInk(own) {
-  const c = !own && sel.length === 1 ? mainColour(sel[0]) : norm(ink);
+  // the colour of the selection (of every selected shape, if they share it), the background, or the colour for new shapes
+  let c = norm(ink);
+  if (bgByPalette()) c = bgFill();
+  else if (!own && sel.length) { const ms = new Set(sel.map(mainColour)); c = ms.size === 1 ? [...ms][0] : null; }
   document.querySelectorAll('#palette button').forEach(b => b.classList.toggle('on', norm(b.dataset.c) === c));
 }
 
